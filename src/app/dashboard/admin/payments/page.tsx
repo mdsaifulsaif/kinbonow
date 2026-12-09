@@ -34,6 +34,8 @@ const PaymentStatusBadge = ({ status }: { status: string }) => {
         pending: { bg: 'bg-yellow-50', text: 'text-yellow-700', border: 'border-yellow-100', icon: FiClock },
         failed: { bg: 'bg-red-50', text: 'text-red-700', border: 'border-red-100', icon: FiXCircle },
         refunded: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-100', icon: FiRotateCcw },
+        partially_refunded: { bg: 'bg-purple-50', text: 'text-purple-700', border: 'border-purple-100', icon: FiRotateCcw },
+        refund_pending: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200', icon: FiClock },
         cancelled: { bg: 'bg-gray-50', text: 'text-gray-700', border: 'border-gray-100', icon: FiXCircle },
     };
     const { bg, text, border, icon: Icon } = config[status.toLowerCase()] || config.pending;
@@ -41,7 +43,7 @@ const PaymentStatusBadge = ({ status }: { status: string }) => {
     return (
         <span className={`px-2.5 py-1 rounded-md text-[11px] font-bold capitalize border flex items-center gap-1.5 w-fit ${bg} ${text} ${border}`}>
             <Icon size={12} />
-            {status}
+            {status.replace(/_/g, ' ')}
         </span>
     );
 };
@@ -100,8 +102,12 @@ export default function PaymentsPage() {
         }
     };
 
-    const handleRefund = async (id: string) => {
-        if (!window.confirm('Are you sure you want to refund this payment?')) return;
+    const handleRefund = async (payment: any) => {
+        const id = payment._id;
+        const msg = payment.method === 'online'
+            ? `SSLCommerz থেকে ৳${payment.refundDue || payment.amount} customer কে ফেরত যাবে। নিশ্চিত?`
+            : `Customer কে নগদ ৳${payment.refundDue || payment.amount} ফেরত দেওয়া হয়েছে — রেকর্ড করবেন?`;
+        if (!window.confirm(msg)) return;
         try {
             await refund(id).unwrap();
             toast.success('Refund processed successfully');
@@ -126,9 +132,9 @@ export default function PaymentsPage() {
 
     const statCards = [
         { label: 'Total Revenue', value: `৳${stats.totalAmount?.toLocaleString()}`, icon: FiTrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-100' },
-        { label: 'Pending Payouts', value: `৳${stats.pendingAmount?.toLocaleString()}`, icon: FiClock, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-100' },
+        { label: 'To Collect (unpaid)', value: `৳${stats.pendingAmount?.toLocaleString()}`, icon: FiClock, color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-100' },
         { label: 'Completed', value: `৳${stats.completedAmount?.toLocaleString()}`, icon: FiCheckCircle, color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-100' },
-        { label: 'Total TXNs', value: stats.totalPayments?.toLocaleString(), icon: FiCreditCard, color: 'text-purple-600', bg: 'bg-purple-50', border: 'border-purple-100' },
+        { label: 'Refund Pending', value: `৳${(stats.refundPendingAmount || 0).toLocaleString()}`, icon: FiRotateCcw, color: 'text-orange-600', bg: 'bg-orange-50', border: 'border-orange-100' },
     ];
 
     return (
@@ -200,8 +206,9 @@ export default function PaymentsPage() {
                                 <option value="all">Status: All</option>
                                 <option value="paid">Paid</option>
                                 <option value="pending">Pending</option>
-                                <option value="failed">Failed</option>
+                                <option value="refund_pending">Refund Pending</option>
                                 <option value="refunded">Refunded</option>
+                                <option value="failed">Failed / Cancelled</option>
                             </select>
                         </div>
 
@@ -214,9 +221,7 @@ export default function PaymentsPage() {
                                 className="outline-none bg-transparent text-sm font-medium text-gray-700 min-w-[100px]"
                             >
                                 <option value="all">Method: All</option>
-                                <option value="sslcommerz">SSLCommerz</option>
-                                <option value="bkash">bKash</option>
-                                <option value="nagad">Nagad</option>
+                                <option value="online">Online (SSLCommerz)</option>
                                 <option value="cod">Cash on Delivery</option>
                             </select>
                         </div>
@@ -264,7 +269,7 @@ export default function PaymentsPage() {
                                     <tr key={payment._id} className="hover:bg-gray-50/50 transition-colors">
                                         <td className="px-6 py-4">
                                             <p className="text-sm font-bold text-gray-800">#{payment.transactionId || 'N/A'}</p>
-                                            <p className="text-[10px] text-gray-400 font-mono mt-0.5">ORDER ID: {payment.orderId?.slice(-8).toUpperCase()}</p>
+                                            <p className="text-[10px] text-gray-400 font-mono mt-0.5">ORDER: {payment.orderNumber || payment.orderId?.slice(-8).toUpperCase()}</p>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
@@ -279,6 +284,9 @@ export default function PaymentsPage() {
                                         </td>
                                         <td className="px-6 py-4">
                                             <p className="text-sm font-bold text-[#2C742F]">৳{payment.amount.toLocaleString()}</p>
+                                            {payment.refundDue > 0 && (
+                                                <p className="text-[11px] font-semibold text-orange-600">ফেরত বাকি ৳{payment.refundDue.toLocaleString()}</p>
+                                            )}
                                         </td>
                                         <td className="px-6 py-4">
                                             <MethodBadge method={payment.method} />
@@ -299,9 +307,9 @@ export default function PaymentsPage() {
                                                         MARK PAID
                                                     </button>
                                                 )}
-                                                {payment.status === 'paid' && (
+                                                {(payment.status === 'refund_pending' || (payment.status === 'paid' && payment.method === 'cod')) && (
                                                     <button
-                                                        onClick={() => handleRefund(payment._id)}
+                                                        onClick={() => handleRefund(payment)}
                                                         className="px-2 py-1 bg-purple-50 text-purple-600 border border-purple-100 rounded-md text-[10px] font-bold hover:bg-purple-100 transition-colors"
                                                     >
                                                         REFUND

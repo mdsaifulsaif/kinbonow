@@ -110,6 +110,12 @@ interface DashboardData {
 }
 
 // ===== Stat Card Component =====
+// ✅ % পরিবর্তন: কমলে "-12%" লাল, বাড়লে "+12%" সবুজ (আগে সবসময় "+" আর সবুজ)
+const fmtChange = (n?: number) => {
+  const v = Number(n) || 0;
+  return `${v > 0 ? "+" : ""}${v}%`;
+};
+
 const StatCard = ({
   title,
   value,
@@ -396,8 +402,8 @@ const AdminDashboard: React.FC = () => {
         <StatCard
           title="Total Revenue"
           value={formatCurrency(data?.summary.totalRevenue || 0)}
-          change={`+${data?.summary.changes.revenue || 0}%`}
-          trend="up"
+          change={fmtChange(data?.summary.changes.revenue)}
+          trend={(data?.summary.changes.revenue || 0) >= 0 ? "up" : "down"}
           icon={FiDollarSign}
           color="var(--color-primary)"
           bgColor="rgba(97, 157, 35, 0.15)"
@@ -406,8 +412,8 @@ const AdminDashboard: React.FC = () => {
         <StatCard
           title="Total Orders"
           value={(data?.summary.totalOrders || 0).toLocaleString()}
-          change={`+${data?.summary.changes.orders || 0}%`}
-          trend="up"
+          change={fmtChange(data?.summary.changes.orders)}
+          trend={(data?.summary.changes.orders || 0) >= 0 ? "up" : "down"}
           icon={FiShoppingCart}
           color="#3B82F6"
           bgColor="rgba(59, 130, 246, 0.15)"
@@ -416,8 +422,8 @@ const AdminDashboard: React.FC = () => {
         <StatCard
           title="Total Products"
           value={(data?.summary.totalProducts || 0).toLocaleString()}
-          change={`+${data?.summary.changes.products || 0}%`}
-          trend="up"
+          change={fmtChange(data?.summary.changes.products)}
+          trend={(data?.summary.changes.products || 0) >= 0 ? "up" : "down"}
           icon={FiShoppingBag}
           color="#F59E0B"
           bgColor="rgba(245, 158, 11, 0.15)"
@@ -426,8 +432,8 @@ const AdminDashboard: React.FC = () => {
         <StatCard
           title="Total Customers"
           value={(data?.summary.totalCustomers || 0).toLocaleString()}
-          change={`+${data?.summary.changes.customers || 0}%`}
-          trend="up"
+          change={fmtChange(data?.summary.changes.customers)}
+          trend={(data?.summary.changes.customers || 0) >= 0 ? "up" : "down"}
           icon={FiUsers}
           color="#EC4899"
           bgColor="rgba(236, 72, 153, 0.15)"

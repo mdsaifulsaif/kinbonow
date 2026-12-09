@@ -78,7 +78,14 @@ export default function AnalyticsPage() {
   const { data: logsResponse, isLoading: isLoadingLogs, refetch: refetchLogs } = useGetTrackingLogsQuery(8);
 
   const stats = statsResponse?.data;
-  const overview = stats?.overview;
+  // ✅ API তে "overview" নেই — summary থেকে বানাই (আগে সবসময় ৳0 / 0 দেখাতো)
+  const overview = stats?.summary
+    ? {
+        revenue: { total: stats.summary.totalRevenue, change: stats.summary.changes?.revenue },
+        orders: { total: stats.summary.totalOrders, change: stats.summary.changes?.orders },
+        customers: { total: stats.summary.totalCustomers, change: stats.summary.changes?.customers },
+      }
+    : undefined;
   const alerts = stats?.alerts;
   const revenueChart = stats?.revenueChart || [];
   const statusBreakdown = stats?.orderStatus || {};
@@ -90,10 +97,8 @@ export default function AnalyticsPage() {
     1
   );
 
-  const averageOrderValue =
-    overview && overview.orders?.total > 0
-      ? Math.round(overview.revenue?.total / overview.orders?.total)
-      : 0;
+  // ✅ backend থেকে: বিক্রি হওয়া order প্রতি গড় (pending/cancelled দিয়ে ভাগ না)
+  const averageOrderValue = Math.round(stats?.summary?.averageOrderValue || 0);
 
   return (
     <div className="space-y-8 pb-12">

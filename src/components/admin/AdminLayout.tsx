@@ -107,6 +107,8 @@ const menuItems = [
     submenu: [
       { name: "All Riders", href: "/dashboard/admin/riders" },
       { name: "Rider Applications", href: "/dashboard/admin/riders/rider-applications" },
+      { name: "Rider Payouts", href: "/dashboard/admin/riders/payouts" },
+      { name: "COD Cash", href: "/dashboard/admin/riders/cash" },
     ],
   },
   { name: "Orders", href: "/dashboard/admin/orders", icon: FiShoppingCart, badge: null as string | null, badgeColor: "bg-red-500" },
