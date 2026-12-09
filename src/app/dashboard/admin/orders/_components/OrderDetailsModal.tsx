@@ -48,6 +48,7 @@ const statusColor = (status?: string) => {
     case "confirmed":
     case "processing":
       return "bg-blue-100 text-blue-700";
+    case "assigned":
     case "shipped":
     case "out_for_delivery":
       return "bg-indigo-100 text-indigo-700";

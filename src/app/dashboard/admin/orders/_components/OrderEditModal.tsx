@@ -8,6 +8,7 @@ import { toast } from "react-hot-toast";
 const ORDER_STATUSES = [
   "pending",
   "confirmed",
+  "assigned",
   "processing",
   "shipped",
   "out_for_delivery",

@@ -46,6 +46,7 @@ const BRAND_DARK = "#4A9A7D";
 const ORDER_STATUSES = [
   "pending",
   "confirmed",
+  "assigned",
   "processing",
   "shipped",
   "out_for_delivery",
@@ -69,6 +70,7 @@ const StatusBadge = ({ status }: { status: string }) => {
   const config: Record<string, { bg: string; text: string; icon: any }> = {
     pending: { bg: "bg-yellow-50", text: "text-yellow-700", icon: FiClock },
     confirmed: { bg: "bg-blue-50", text: "text-blue-700", icon: FiCheckCircle },
+    assigned: { bg: "bg-cyan-50", text: "text-cyan-700", icon: FiTruck },
     processing: {
       bg: "bg-purple-50",
       text: "text-purple-700",
@@ -193,7 +195,11 @@ export default function OrdersPage() {
 
   // Riders you manage in-house (not a 3rd-party courier)
   // Actual response shape: { success, message, data: { stats, meta, data: [...] } }
-  const { data: ridersData } = useGetAllRidersQuery({}) as { data: any };
+  const { data: ridersData } = useGetAllRidersQuery({
+    // ✅ default limit 10 ছিল — সব active rider dropdown এ দেখাতে হবে
+    limit: 200,
+    isActive: "true",
+  }) as { data: any };
   const riders = Array.isArray(ridersData?.data?.data)
     ? ridersData.data.data
     : [];
@@ -284,6 +290,7 @@ export default function OrdersPage() {
       label: "On The Way",
       sub: "Processing or in transit",
       value:
+        (statusCounts.assigned || 0) +
         (statusCounts.processing || 0) +
         (statusCounts.shipped || 0) +
         (statusCounts.out_for_delivery || 0),
