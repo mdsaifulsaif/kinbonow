@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState } from "react";
 import { io, Socket } from "socket.io-client";
 import toast from "react-hot-toast";
-import { useSession } from "next-auth/react";
+import { getSession, useSession } from "next-auth/react";
 
 interface Notification {
   id: string;
@@ -132,6 +132,12 @@ export const useSocket = () => {
     const socket = io(socketUrl, {
       transports: ["polling", "websocket"],
       withCredentials: true,
+      // ✅ Backend socket এ JWT দিয়ে যাচাই হয় — প্রতিবার connect/reconnect এ fresh token
+      auth: (cb: (data: Record<string, unknown>) => void) => {
+        getSession()
+          .then((s) => cb({ token: (s as any)?.accessToken }))
+          .catch(() => cb({}));
+      },
       reconnection: true,
       reconnectionAttempts: 5,
       reconnectionDelay: 2000,
