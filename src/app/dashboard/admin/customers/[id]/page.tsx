@@ -1,36 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useState } from "react";
+import { useParams } from "next/navigation";
 import Link from "next/link";
-import {
-  FiArrowLeft,
-  FiMail,
-  FiPhone,
-  FiMapPin,
-  FiShoppingBag,
-  FiDollarSign,
-  FiCalendar,
-  FiCheckCircle,
-  FiAlertCircle,
-  FiShield,
-  FiEdit2,
-  FiCopy,
-  FiPackage,
-  FiCreditCard,
-  FiExternalLink,
-} from "react-icons/fi";
-import {
-  useGetCustomerByIdQuery,
-  useToggleCustomerStatusMutation,
-  CustomerItem,
-} from "@/redux/api/customerApi";
+import { FiArrowLeft, FiMail, FiPhone, FiMapPin, FiShoppingBag, FiDollarSign, FiCalendar, FiCheckCircle, FiAlertCircle, FiShield, FiEdit2, FiCopy, FiExternalLink } from "react-icons/fi";
+import { useGetCustomerByIdQuery, useToggleCustomerStatusMutation } from "@/redux/api/customerApi";
 import toast from "react-hot-toast";
 import CustomerEditModal from "../_components/CustomerEditModal";
 
 export default function CustomerProfilePage() {
   const params = useParams();
-  const router = useRouter();
   const customerId = (params?.id as string) || "";
 
   const [activeTab, setActiveTab] = useState<"orders" | "address" | "account">("orders");

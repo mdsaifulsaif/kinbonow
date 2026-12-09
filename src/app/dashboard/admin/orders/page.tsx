@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
-import Link from "next/link";
+import { useMemo, useState } from "react";
 import {
   FiSearch,
   FiDownload,
@@ -40,7 +39,6 @@ import OrderDetailsModal from "./_components/OrderDetailsModal";
 import CreateOrderModal from "./_components/CreateOrderModal";
 
 const BRAND = "#5CAF90";
-const BRAND_DARK = "#4A9A7D";
 
 // ---- These MUST mirror your Order model enums exactly (order.model.ts) ----
 const ORDER_STATUSES = [
@@ -62,7 +60,6 @@ const PAYMENT_STATUSES = [
   "refunded",
 ] as const;
 
-const DELIVERY_TYPES = ["local", "nationwide"] as const;
 
 // -----------------------------------------------------------------------
 
@@ -159,23 +156,10 @@ const formatDateOnly = (dateString?: string | null) => {
   }
 };
 
-const formatTimeOnly = (dateString?: string | null) => {
-  if (!dateString) return null;
-  try {
-    return new Date(dateString).toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return null;
-  }
-};
-
 export default function OrdersPage() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [paymentFilter, setPaymentFilter] = useState("all");
-  const [deliveryType, setDeliveryType] = useState("all");
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(10);
 
@@ -190,7 +174,6 @@ export default function OrdersPage() {
     status: statusFilter !== "all" ? statusFilter : undefined,
     paymentStatus: paymentFilter !== "all" ? paymentFilter : undefined,
     search: search || undefined,
-    deliveryType: deliveryType !== "all" ? deliveryType : undefined,
   });
 
   // Riders you manage in-house (not a 3rd-party courier)
@@ -422,22 +405,6 @@ export default function OrdersPage() {
               />
             </div>
 
-            <select
-              value={deliveryType}
-              onChange={(e) => {
-                setDeliveryType(e.target.value);
-                setPage(1);
-              }}
-              className="px-3 py-2.5 border border-gray-200 rounded-md focus:ring-1 focus:ring-[#5CAF90]/20 focus:border-[#5CAF90] transition-all outline-none text-sm bg-white"
-            >
-              <option value="all">All Delivery</option>
-              {DELIVERY_TYPES.map((t) => (
-                <option key={t} value={t} className="capitalize">
-                  {t}
-                </option>
-              ))}
-            </select>
-
             <button className="px-4 py-2.5 border border-gray-200 rounded-md text-sm font-medium hover:bg-gray-50 flex items-center gap-2 transition-all bg-white">
               <FiSliders size={16} />
               Filter
@@ -597,9 +564,6 @@ export default function OrdersPage() {
                             {ago}
                           </p>
                         )}
-                        <p className="text-[10px] text-gray-400 font-medium uppercase">
-                          {order?.deliveryType || "N/A"}
-                        </p>
                         <button
                           onClick={() => handleCopy(order?.orderNumber)}
                           className="mt-1 text-[11px] text-gray-400 hover:text-gray-600 flex items-center gap-1"

@@ -1,25 +1,7 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
-import {
-  FiMail,
-  FiSearch,
-  FiRefreshCw,
-  FiDownload,
-  FiCheckCircle,
-  FiXCircle,
-  FiCalendar,
-  FiChevronLeft,
-  FiChevronRight,
-  FiTrash2,
-  FiCopy,
-  FiCheck,
-  FiSend,
-  FiUsers,
-  FiAlertCircle,
-  FiToggleLeft,
-  FiToggleRight,
-} from "react-icons/fi";
+import { useState, useMemo } from "react";
+import { FiMail, FiSearch, FiRefreshCw, FiDownload, FiCheckCircle, FiXCircle, FiCalendar, FiChevronLeft, FiChevronRight, FiTrash2, FiCopy, FiCheck, FiSend, FiToggleLeft, FiToggleRight } from "react-icons/fi";
 import {
   useGetSubscribersQuery,
   useGetSubscriberStatsQuery,

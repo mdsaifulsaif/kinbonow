@@ -1,27 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  FiPlus,
-  FiSearch,
-  FiFilter,
-  FiEdit2,
-  FiTrash2,
-  FiBox,
-  FiPackage,
-  FiCheckCircle,
-  FiRefreshCw,
-  FiStar,
-  FiCheck,
-  FiX,
-} from "react-icons/fi";
-import {
-  useGetSubscriptionPackagesQuery,
-  useTogglePinnedPackageMutation,
-  useDeleteSubscriptionPackageMutation,
-  SubscriptionPackageItem,
-} from "@/redux/api/subscriptionApi";
+import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiBox, FiRefreshCw, FiStar, FiCheck } from "react-icons/fi";
+import { useGetSubscriptionPackagesQuery, useTogglePinnedPackageMutation, useDeleteSubscriptionPackageMutation } from "@/redux/api/subscriptionApi";
 import toast from "react-hot-toast";
 
 export default function SubscriptionPackagesAdminPage() {

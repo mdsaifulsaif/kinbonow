@@ -2,17 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import {
-    FiPlus,
-    FiEdit2,
-    FiTrash2,
-    FiSearch,
-    FiFilter,
-    FiChevronRight,
-    FiGrid,
-    FiEye,
-    FiMoreVertical
-} from 'react-icons/fi';
+import { FiPlus, FiEdit2, FiTrash2, FiSearch, FiGrid, FiMoreVertical } from 'react-icons/fi';
 import {
     useGetCategoriesQuery,
     useDeleteCategoryMutation

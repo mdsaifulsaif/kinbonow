@@ -3,43 +3,13 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import { FiMail, FiLock, FiLoader } from "react-icons/fi";
 import toast from "react-hot-toast";
 
 export default function LoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   setLoading(true);
-
-  //   try {
-  //     const res = await signIn("credentials", {
-  //       email,
-  //       password,
-  //       redirect: false,
-  //     });
-
-  //     if (res?.error) {
-  //       toast.error("লগিন ব্যর্থ হয়েছে: " + res.error);
-  //       setLoading(false);
-  //       return;
-  //     }
-
-  //     toast.success("Login Successful! Welcome back.");
-
-  //     // ✅ রাউটার পুশ না করে সরাসরি window.location ব্যবহার করুন
-  //     window.location.href = "/dashboard/admin"; // অথবা শুধু "/dashboard"
-  //   } catch (err) {
-  //     console.error("Login error:", err);
-  //     toast.error("কিছু একটা সমস্যা হয়েছে, আবার চেষ্টা করুন");
-  //     setLoading(false);
-  //   }
-  // };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

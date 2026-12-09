@@ -4,40 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import {
-  FiHome,
-  FiShoppingBag,
-  FiUsers,
-  FiShoppingCart,
-  FiPackage,
-  FiSettings,
-  FiBarChart2,
-  FiTag,
-  FiGrid,
-  FiFileText,
-  FiLogOut,
-  FiMenu,
-  FiX,
-  FiBell,
-  FiSearch,
-  FiChevronDown,
-  FiDroplet,
-  FiCreditCard,
-  FiTruck,
-  FiStar,
-  FiImage,
-  FiGlobe,
-  FiActivity,
-  FiMapPin,
-  FiLayers,
-  FiAward,
-  FiBox,
-  FiAlertCircle,
-  FiMail,
-  FiRepeat,
-  FiTarget,
-  FiMessageSquare,
-} from "react-icons/fi";
+import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiFileText, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiImage, FiGlobe, FiActivity, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
 
 interface AdminLayoutProps {
@@ -127,7 +94,6 @@ const menuItems = [
   { name: "Customers", href: "/dashboard/admin/customers", icon: FiUsers, badge: null as string | null },
   { name: "Subscribers", href: "/dashboard/admin/subscribers", icon: FiMail, badge: null as string | null },
   { name: "Payments", href: "/dashboard/admin/payments", icon: FiCreditCard, badge: null as string | null },
-  { name: "Shipping", href: "/dashboard/admin/shipping", icon: FiPackage, badge: null as string | null },
   { name: "Reviews", href: "/dashboard/admin/reviews", icon: FiStar, badge: "5", badgeColor: "bg-yellow-500" },
   { name: "Coupons", href: "/dashboard/admin/coupons", icon: FiTag, badge: null as string | null },
   { name: "Hero Banners", href: "/dashboard/admin/banners", icon: FiImage, badge: null as string | null },
@@ -208,11 +174,6 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       return "Just now";
     }
   };
-
-  // const handleLogout = async () => {
-  //   await signOut({ redirect: false });
-  //   router.push("/login");
-  // };
 
 const handleLogout = async () => {
   try {

@@ -61,13 +61,6 @@ export const reviewApi = baseApi.injectEndpoints({
         }),
 
         // Get a single review by ID
-        getSingleReview: builder.query({
-            query: (id) => ({
-                url: `/reviews/single/${id}`,
-                method: 'GET'
-            }),
-            providesTags: (result, error, id) => [{ type: 'Reviews', id }]
-        }),
 
         // Update an existing review content
         updateReview: builder.mutation({
@@ -96,7 +89,6 @@ export const {
     useAddAdminReplyMutation,
     useDeleteReviewMutation,
     useGetProductReviewsQuery,
-    useGetSingleReviewQuery,
     useUpdateReviewMutation,
       useToggleFeaturedReviewMutation,
 } = reviewApi;

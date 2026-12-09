@@ -1,25 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import {
-    FiPlus,
-    FiSearch,
-    FiFilter,
-    FiEdit2,
-    FiTrash2,
-    FiRefreshCw,
-    FiTag,
-    FiClock,
-    FiUsers,
-    FiCheckCircle,
-    FiXCircle,
-    FiPercent,
-    FiDollarSign,
-    FiCalendar,
-    FiX,
-    FiLayers,
-    FiPackage,
-} from 'react-icons/fi';
+import { FiPlus, FiSearch, FiEdit2, FiTrash2, FiRefreshCw, FiTag, FiUsers, FiPercent, FiCalendar, FiX, FiLayers, FiPackage } from 'react-icons/fi';
 import {
     useGetCouponsQuery,
     useCreateCouponMutation,

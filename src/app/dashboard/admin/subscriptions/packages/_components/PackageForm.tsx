@@ -1,25 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
-import { useRouter } from "next/navigation";
-import {
-  FiSave,
-  FiPlus,
-  FiTrash2,
-  FiBox,
-  FiArrowLeft,
-  FiImage,
-  FiUploadCloud,
-  FiCheckCircle,
-  FiRepeat,
-  FiShoppingBag,
-  FiStar,
-  FiInfo,
-  FiX,
-  FiLayers,
-  FiTag,
-  FiCalendar,
-} from "react-icons/fi";
+import { FiSave, FiPlus, FiTrash2, FiBox, FiArrowLeft, FiImage, FiUploadCloud, FiCheckCircle, FiRepeat, FiShoppingBag, FiStar, FiInfo, FiLayers, FiTag } from "react-icons/fi";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import {
@@ -40,7 +22,6 @@ export default function PackageForm({
   isLoading = false,
   isEdit = false,
 }: PackageFormProps) {
-  const router = useRouter();
   const [uploadImage, { isLoading: isUploadingImage }] = useUploadPackageImageMutation();
   const { data: categoriesRes } = useGetPackageCategoriesQuery();
 

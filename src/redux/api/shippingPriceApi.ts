@@ -1,18 +1,8 @@
-// src/redux/api/shippingApi.ts
 import { baseApi } from "./baseApi";
 
-const shippingApi = baseApi.injectEndpoints({
+// ✅ শুধু local shipping config (tier + rider commission)
+const shippingPriceApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
-    // Public - Checkout এ shipping price দেখানোর জন্য
-    getShippingConfigByType: builder.query({
-      query: (type: "local" | "nationwide") => ({
-        url: `/shipping/${type}`,
-        method: "GET",
-      }),
-      providesTags: (result, error, type) => [{ type: "Shipping", id: type }],
-    }),
-
-    // Admin - সব কনফিগ দেখার জন্য
     getAllShippingConfigs: builder.query({
       query: () => ({
         url: "/shipping/admin/all",
@@ -21,30 +11,20 @@ const shippingApi = baseApi.injectEndpoints({
       providesTags: ["Shipping"],
     }),
 
-    // Admin - Update
     updateShippingConfig: builder.mutation({
-      query: (data) => ({
+      query: (data: {
+        type: "local";
+        tiers: { min: number; max: number; charge: number }[];
+        riderCommission?: number;
+      }) => ({
         url: "/shipping/admin/update",
         method: "POST",
         body: data,
       }),
       invalidatesTags: ["Shipping"],
     }),
-
-    // Admin - Delete
-    deleteShippingConfig: builder.mutation({
-      query: (type: "local" | "nationwide") => ({
-        url: `/shipping/admin/${type}`,
-        method: "DELETE",
-      }),
-      invalidatesTags: ["Shipping"],
-    }),
   }),
 });
 
-export const {
-  useGetShippingConfigByTypeQuery,
-  useGetAllShippingConfigsQuery,
-  useUpdateShippingConfigMutation,
-  useDeleteShippingConfigMutation,
-} = shippingApi;
+export const { useGetAllShippingConfigsQuery, useUpdateShippingConfigMutation } =
+  shippingPriceApi;

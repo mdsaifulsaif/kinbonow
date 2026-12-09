@@ -2,30 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import Link from "next/link";
-import {
-  FiMapPin,
-  FiSearch,
-  FiRefreshCw,
-  FiDownload,
-  FiClock,
-  FiCheckCircle,
-  FiXCircle,
-  FiEye,
-  FiChevronLeft,
-  FiChevronRight,
-  FiUser,
-  FiPhone,
-  FiMail,
-  FiTrash2,
-  FiEdit3,
-  FiPlus,
-  FiCopy,
-  FiList,
-  FiGrid,
-  FiArrowUpRight,
-  FiX,
-  FiSave,
-} from "react-icons/fi";
+import { FiMapPin, FiSearch, FiRefreshCw, FiDownload, FiClock, FiCheckCircle, FiXCircle, FiEye, FiChevronLeft, FiChevronRight, FiUser, FiPhone, FiMail, FiTrash2, FiEdit3, FiPlus, FiList, FiGrid, FiX, FiSave } from "react-icons/fi";
 import {
   useGetAreaRequestsQuery,
   useGetAreaRequestStatsQuery,

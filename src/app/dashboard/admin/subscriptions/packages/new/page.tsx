@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { useRouter } from "next/navigation";
 import PackageForm from "../_components/PackageForm";
 import { useCreateSubscriptionPackageMutation } from "@/redux/api/subscriptionApi";

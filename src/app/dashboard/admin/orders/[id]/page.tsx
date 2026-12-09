@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Link from 'next/link';
 import {
     FiArrowLeft,
     FiTruck,
@@ -51,11 +50,11 @@ const StatusBadge = ({ status }: { status: string }) => {
 export default function OrderDetailsPage() {
     const { id } = useParams();
     const router = useRouter();
-    const { data: orderResponse, isLoading, refetch } = useGetAdminOrderByIdQuery(id);
+    const { data: orderResponse, isLoading } = useGetAdminOrderByIdQuery(id);
     const order = orderResponse?.data;
 
     const [updateStatus, { isLoading: isUpdatingStatus }] = useUpdateOrderStatusMutation();
-    const [updatePayment, { isLoading: isUpdatingPayment }] = useUpdatePaymentStatusMutation();
+    const [updatePayment] = useUpdatePaymentStatusMutation();
     const [addNote, { isLoading: isAddingNote }] = useAddAdminNoteMutation();
 
     const [adminNote, setAdminNote] = useState('');

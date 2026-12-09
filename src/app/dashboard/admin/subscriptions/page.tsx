@@ -22,16 +22,7 @@ import {
   FiPlus,
   FiX,
 } from "react-icons/fi";
-import {
-  useGetSubscriptionsQuery,
-  useGetSubscriptionStatsQuery,
-  useToggleSubscriptionStatusMutation,
-  useDeleteSubscriptionMutation,
-  useUpdateSubscriptionPaymentStatusMutation,
-  useAddSubscriptionPaymentRecordMutation,
-  SubscriptionItem,
-  SubscriptionPaymentRecord,
-} from "@/redux/api/subscriptionApi";
+import { useGetSubscriptionsQuery, useGetSubscriptionStatsQuery, useToggleSubscriptionStatusMutation, useDeleteSubscriptionMutation, useUpdateSubscriptionPaymentStatusMutation, useAddSubscriptionPaymentRecordMutation, SubscriptionItem } from "@/redux/api/subscriptionApi";
 import toast from "react-hot-toast";
 
 export default function SubscriptionsPage() {
@@ -45,7 +36,6 @@ export default function SubscriptionsPage() {
   // Deleting item modal state
   const [deletingItem, setDeletingItem] = useState<SubscriptionItem | null>(null);
   // View details modal state
-  const [selectedItem, setSelectedItem] = useState<SubscriptionItem | null>(null);
   // Payment tracking modal state
   const [paymentModalItem, setPaymentModalItem] = useState<SubscriptionItem | null>(null);
   const [newMonthName, setNewMonthName] = useState("");

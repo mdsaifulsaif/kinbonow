@@ -2,21 +2,9 @@
 
 "use client";
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
-import {
-    FiMessageSquare,
-    FiCheckCircle,
-    FiXCircle,
-    FiTrash2,
-    FiRefreshCw,
-    FiSend,
-    FiCornerDownRight,
-    FiUser,
-    FiClock,
-    FiEye,
-    FiX,
-} from 'react-icons/fi';
+import { FiMessageSquare, FiCheckCircle, FiXCircle, FiTrash2, FiRefreshCw, FiSend, FiUser, FiClock, FiEye, FiX } from 'react-icons/fi';
 import {
     useGetAllComplaintsQuery,
     useUpdateComplaintMutation,

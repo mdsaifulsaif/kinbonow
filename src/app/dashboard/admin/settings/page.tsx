@@ -1,92 +1,11 @@
-// "use client";
-
-// import React, { useState } from 'react';
-// import { FiSave, FiGlobe, FiTruck, FiCreditCard, FiMail, FiShield, FiCheck } from 'react-icons/fi';
-
-// import { Tab } from './components/Tab';
-// import { GeneralSettings } from './components/GeneralSettings';
-// import { ShippingSettings } from './components/ShippingSettings';
-// import { PaymentSettings } from './components/PaymentSettings';
-// import { NotificationSettings } from './components/NotificationSettings';
-// import { SecuritySettings } from './components/SecuritySettings';
-
-// export default function SettingsPage() {
-//   const [activeTab, setActiveTab] = useState('general');
-//   const [saving, setSaving] = useState(false);
-//   const [saved, setSaved] = useState(false);
-
-//   const [shippingConfigs, setShippingConfigs] = useState({
-//     local: { type: "local", tiers: [{ min: 0, max: 999, charge: 0 }, { min: 1000, max: 999999, charge: 50 }], isActive: true },
-//     nationwide: { type: "nationwide", tiers: [{ min: 0, max: 1499, charge: 80 }, { min: 1500, max: 999999, charge: 120 }], isActive: true },
-//   });
-
-//   const handleSave = async () => {
-//     setSaving(true);
-//     console.log("Saving Settings...", { shippingConfigs });
-//     await new Promise(resolve => setTimeout(resolve, 1200));
-//     setSaving(false);
-//     setSaved(true);
-//     setTimeout(() => setSaved(false), 2500);
-//   };
-
-//   const tabs = [
-//     { id: 'general', label: 'General', icon: FiGlobe },
-//     { id: 'shipping', label: 'Shipping', icon: FiTruck },
-//     { id: 'payment', label: 'Payment', icon: FiCreditCard },
-//     { id: 'notifications', label: 'Notifications', icon: FiMail },
-//     { id: 'security', label: 'Security', icon: FiShield },
-//   ];
-
-//   return (
-//     <div className="space-y-6">
-//       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-//         <div>
-//           <h1 className="text-3xl font-bold text-gray-800">Settings</h1>
-//           <p className="text-gray-500 mt-1">Manage your store configuration</p>
-//         </div>
-
-//         <button
-//           onClick={handleSave}
-//           disabled={saving}
-//           className="px-6 py-3 bg-gradient-to-r from-[#5CAF90] to-[#4A9A7D] text-white rounded-xl font-semibold flex items-center gap-2 disabled:opacity-70 hover:shadow-lg transition-all"
-//         >
-//           {saving ? "Saving..." : saved ? "✓ Saved!" : "Save All Changes"}
-//         </button>
-//       </div>
-
-//       <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-//         <div className="flex overflow-x-auto border-b border-gray-100">
-//           {tabs.map(tab => (
-//             <Tab
-//               key={tab.id}
-//               active={activeTab === tab.id}
-//               onClick={() => setActiveTab(tab.id)}
-//               icon={tab.icon}
-//             >
-//               {tab.label}
-//             </Tab>
-//           ))}
-//         </div>
-
-//         <div className="p-8">
-//           {activeTab === 'general' && <GeneralSettings />}
-//           {activeTab === 'shipping' && <ShippingSettings shippingConfigs={shippingConfigs} setShippingConfigs={setShippingConfigs} />}
-//           {activeTab === 'payment' && <PaymentSettings />}
-//           {activeTab === 'notifications' && <NotificationSettings />}
-//           {activeTab === 'security' && <SecuritySettings />}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
 
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FiGlobe, FiTruck, FiCreditCard, FiMail, FiShield } from 'react-icons/fi';
 import toast, { Toaster } from 'react-hot-toast';
 import { Tab } from './components/Tab';
-import { ShippingSettings } from './components/ShippingSettings';
+import { ShippingSettings, LocalShippingConfig } from './components/ShippingSettings';
 import { useGetAllShippingConfigsQuery, useUpdateShippingConfigMutation } from '@/redux/api/shippingPriceApi';
 import { PaymentSettings } from './components/PaymentSettings';
 import { NotificationSettings } from './components/NotificationSettings';
@@ -100,43 +19,53 @@ export default function SettingsPage() {
   
   const [activeTab, setActiveTab] = useState('shipping');
   
-  const [shippingConfigs, setShippingConfigs] = useState({
-    local: { type: "local", tiers: [], isActive: true },
-    nationwide: { type: "nationwide", tiers: [], isActive: true },
+  // ✅ শুধু local shipping config
+  const [shippingConfig, setShippingConfig] = useState<LocalShippingConfig>({
+    type: "local",
+    tiers: [],
+    riderCommission: 70,
+    isActive: true,
   });
 
-  // API থেকে আসা ডাটা স্টেটে লোড করা
   useEffect(() => {
-    if (apiResponse?.data) {
-      const formatted: any = { ...shippingConfigs };
-      apiResponse.data.forEach((item: any) => {
-        if (item.type === "local" || item.type === "nationwide") {
-          formatted[item.type] = item;
-        }
+    const local = apiResponse?.data?.find((item: any) => item.type === "local");
+    if (local) {
+      setShippingConfig({
+        type: "local",
+        tiers: local.tiers || [],
+        riderCommission: local.riderCommission ?? 70,
+        isActive: local.isActive ?? true,
       });
-      setShippingConfigs(formatted);
     }
   }, [apiResponse]);
 
   const handleSave = async () => {
-    try {
-      // ডাটা ক্লিন করে সার্ভারে পাঠানো
-      const cleanData = (config: any) => ({
-        type: config.type,
-        tiers: config.tiers.map((t: any) => ({
-          min: Number(t.min),
-          max: Number(t.max),
-          charge: Number(t.charge)
-        }))
-      });
+    const tiers = shippingConfig.tiers.map((t) => ({
+      min: Number(t.min),
+      max: Number(t.max),
+      charge: Number(t.charge),
+    }));
+    const riderCommission = Number(shippingConfig.riderCommission);
 
-      await updateShippingConfig(cleanData(shippingConfigs.local)).unwrap();
-      await updateShippingConfig(cleanData(shippingConfigs.nationwide)).unwrap();
-      
+    if (tiers.length === 0) {
+      toast.error("অন্তত একটা delivery charge tier দিন");
+      return;
+    }
+    if (tiers.some((t) => [t.min, t.max, t.charge].some((n) => !Number.isFinite(n) || n < 0) || t.min > t.max)) {
+      toast.error("Tier এর min/max/charge ঠিক করুন (min, max এর চেয়ে বড় হতে পারবে না)");
+      return;
+    }
+    if (shippingConfig.riderCommission === "" || !Number.isFinite(riderCommission) || riderCommission < 0 || riderCommission > 100) {
+      toast.error("Rider commission 0 থেকে 100 এর মধ্যে দিন");
+      return;
+    }
+
+    try {
+      await updateShippingConfig({ type: "local", tiers, riderCommission }).unwrap();
       toast.success("Shipping settings saved successfully!");
       refetch();
-    } catch (error) {
-      toast.error("Failed to save changes.");
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to save changes.");
     }
   };
 
@@ -175,7 +104,7 @@ export default function SettingsPage() {
         <div className="p-8">
            {activeTab === 'general' && <GeneralSettings />}
           {activeTab === 'shipping' && (
-            <ShippingSettings shippingConfigs={shippingConfigs} setShippingConfigs={setShippingConfigs} />
+            <ShippingSettings config={shippingConfig} setConfig={setShippingConfig} />
           )}
           {activeTab === 'payment' && <PaymentSettings />}
            {activeTab === 'notifications' && <NotificationSettings />}          {activeTab === 'security' && <SecuritySettings />}

@@ -14,10 +14,6 @@ import {
   FiSearch,
   FiActivity,
 } from "react-icons/fi";
-import { useGetProductsQuery } from "@/redux/api/productApi";
-import { useGetCategoriesQuery } from "@/redux/api/categoryApi";
-import { useGetAdminUsersQuery } from "@/redux/api/userApi";
-import { useGetDashboardSummaryQuery } from "@/redux/api/dashboardApiold";
 
 type TestStatus = "idle" | "running" | "success" | "failed";
 

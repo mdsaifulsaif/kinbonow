@@ -1,24 +1,8 @@
 "use client";
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
-import {
-    FiSearch,
-    FiDownload,
-    FiRefreshCw,
-    FiCreditCard,
-    FiDollarSign,
-    FiTrendingUp,
-    FiClock,
-    FiCheckCircle,
-    FiXCircle,
-    FiMoreVertical,
-    FiChevronLeft,
-    FiChevronRight,
-    FiEye,
-    FiRotateCcw,
-    FiFilter,
-} from 'react-icons/fi';
+import { FiSearch, FiDownload, FiRefreshCw, FiCreditCard, FiTrendingUp, FiClock, FiCheckCircle, FiXCircle, FiMoreVertical, FiChevronLeft, FiChevronRight, FiEye, FiRotateCcw, FiFilter } from 'react-icons/fi';
 import {
     useGetAdminPaymentsQuery,
     useGetPaymentStatsQuery,

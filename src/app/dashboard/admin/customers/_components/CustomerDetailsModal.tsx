@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import Link from "next/link";
 import {
   FiX,
@@ -32,7 +31,6 @@ interface CustomerDetailsModalProps {
   onEdit: (customer: CustomerItem) => void;
 }
 
-const BRAND = "#5CAF90";
 
 export default function CustomerDetailsModal({
   customerId,

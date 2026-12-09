@@ -1,6 +1,6 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { FiX, FiMapPin, FiShield, FiToggleLeft } from "react-icons/fi";
+import { useState, useEffect } from "react";
+import { FiX } from "react-icons/fi";
 import { toast } from "react-hot-toast";
 import {
   useUpdateAssignedAreasMutation,

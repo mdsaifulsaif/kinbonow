@@ -1,35 +1,3 @@
-// // components/settings/SecuritySettings.tsx
-// import React from 'react';
-// import { FiAlertCircle } from 'react-icons/fi';
-// import { Toggle } from './Toggle';
-// import { FormField } from './FormField';
-
-// export const SecuritySettings = () => {
-//   return (
-//     <div className="space-y-6">
-//       <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-4 flex items-start gap-3">
-//         <FiAlertCircle className="text-yellow-500 mt-0.5" size={20} />
-//         <p className="text-sm text-yellow-700">
-//           Security settings help protect your admin account. We recommend enabling two-factor authentication.
-//         </p>
-//       </div>
-
-//       <div className="space-y-4">
-//         <Toggle label="Two-Factor Authentication" description="Add an extra layer of security" checked={false} onChange={() => {}} />
-//         <Toggle label="Login Notifications" description="Receive email when someone logs into your account" checked={true} onChange={() => {}} />
-//       </div>
-
-//       <div className="pt-6 border-t">
-//         <h4 className="font-medium text-gray-800 mb-4">Change Password</h4>
-//         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-//           <FormField label="Current Password" name="currentPassword" type="password" placeholder="Enter current password" />
-//           <FormField label="New Password" name="newPassword" type="password" placeholder="Enter new password" />
-//           <FormField label="Confirm Password" name="confirmPassword" type="password" placeholder="Confirm new password" />
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
 
 // components/settings/SecuritySettings.tsx
 import React, { useState } from 'react'; // useState ইমপোর্ট করুন

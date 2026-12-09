@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { useGetThemeSettingsQuery } from "@/redux/api/themeApi";
 
 export const loadGoogleFont = (fontFamilyStr?: string) => {

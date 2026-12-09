@@ -5,30 +5,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import {
-  FiShoppingBag,
-  FiUsers,
-  FiShoppingCart,
-  FiDollarSign,
-  FiTrendingUp,
-  FiTrendingDown,
-  FiPackage,
-  FiEye,
-  FiMoreVertical,
-  FiArrowRight,
-  FiRefreshCw,
-  FiAlertCircle,
-  FiCheckCircle,
-  FiClock,
-  FiTruck,
-  FiStar,
-  FiCreditCard,
-  FiActivity,
-  FiCalendar,
-  FiMapPin,
-  FiPhone,
-  FiUser,
-} from "react-icons/fi";
+import { FiShoppingBag, FiUsers, FiShoppingCart, FiDollarSign, FiTrendingUp, FiTrendingDown, FiPackage, FiMoreVertical, FiArrowRight, FiRefreshCw, FiAlertCircle, FiCheckCircle, FiClock, FiTruck, FiCreditCard, FiActivity, FiPhone, FiUser } from "react-icons/fi";
 
 // ===== Import RTK Query Hook =====
 import { useGetDashboardStatsQuery } from "@/redux/api/dashboardApi";

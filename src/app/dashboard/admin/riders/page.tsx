@@ -1,20 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
-import {
-  FiPlus,
-  FiEdit2,
-  FiSearch,
-  FiFilter,
-  FiMoreVertical,
-  FiUser,
-  FiMapPin,
-  FiX,
-  FiEye,
-  FiShield,
-} from "react-icons/fi";
-import { toast } from "react-hot-toast";
+import { FiPlus, FiSearch, FiUser, FiMapPin, FiX, FiShield } from "react-icons/fi";
 import { useGetAllRidersQuery } from "@/redux/api/riderApi";
 import { useGetAllAreasQuery } from "@/redux/api/areaApi";
 import RiderActionModal from "./components/RiderActionModal";
@@ -44,10 +32,6 @@ const RidersPage = () => {
   const { data: areasData } = useGetAllAreasQuery({});
 
   const riders = (ridersResponse as any)?.data?.data || [];
-  const meta = (ridersResponse as any)?.data?.meta || {
-    total: 0,
-    totalPage: 1,
-  };
   const stats = (ridersResponse as any)?.data?.stats || {};
 
   const areas = areasData?.data || [];

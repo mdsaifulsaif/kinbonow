@@ -40,14 +40,6 @@ export const categoryApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['Categories'],
         }),
-        updateCategoryOrder: builder.mutation({
-            query: (data) => ({
-                url: '/categories/admin/order',
-                method: 'PATCH',
-                body: data,
-            }),
-            invalidatesTags: ['Categories'],
-        }),
     }),
 });
 
@@ -58,5 +50,4 @@ export const {
     useCreateCategoryMutation,
     useUpdateCategoryMutation,
     useDeleteCategoryMutation,
-    useUpdateCategoryOrderMutation,
 } = categoryApi;

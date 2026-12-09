@@ -1,5 +1,4 @@
 // components/settings/PaymentSettings.tsx
-import React from 'react';
 import { Toggle } from './Toggle';
 
 export const PaymentSettings = () => {

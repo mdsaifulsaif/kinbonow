@@ -2,7 +2,6 @@
 
 "use client";
 
-import React from "react";
 import {
   FiX,
   FiMapPin,
@@ -19,7 +18,6 @@ import {
 } from "react-icons/fi";
 import { useGetAdminOrderByIdQuery } from "@/redux/api/orderApi";
 
-const BRAND = "#5CAF90";
 
 interface Props {
   orderId: string;
@@ -173,11 +171,6 @@ export default function OrderDetailsModal({ orderId, onClose }: Props) {
                   <FiMapPin size={13} /> Delivery Address
                 </h3>
                 <div className="bg-gray-50 rounded-xl p-4 text-sm text-gray-700 space-y-1.5">
-                  <p className="font-medium">
-                    {order?.deliveryType === "local"
-                      ? "Local Delivery"
-                      : "Nationwide Delivery"}
-                  </p>
                   <p>
                     {[
                       order?.deliveryAddress?.area?.name,

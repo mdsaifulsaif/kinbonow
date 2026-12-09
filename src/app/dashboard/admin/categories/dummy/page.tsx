@@ -3,15 +3,7 @@
 import React, { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import {
-    FiArrowLeft,
-    FiSave,
-    FiImage,
-    FiX,
-    FiPlus,
-    FiInfo,
-    FiSettings,
-} from 'react-icons/fi';
+import { FiArrowLeft, FiSave, FiImage, FiX, FiInfo, FiSettings } from 'react-icons/fi';
 import {
     useCreateCategoryMutation,
     useUpdateCategoryMutation,

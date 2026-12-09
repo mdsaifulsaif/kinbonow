@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { FiX, FiUser, FiPhone, FiMapPin, FiSave, FiAlertCircle } from "react-icons/fi";
+import { FiX, FiUser, FiPhone, FiMapPin, FiSave } from "react-icons/fi";
 import { useUpdateCustomerMutation, CustomerItem } from "@/redux/api/customerApi";
 import toast from "react-hot-toast";
 

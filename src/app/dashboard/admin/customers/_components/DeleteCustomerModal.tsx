@@ -1,6 +1,5 @@
 "use client";
 
-import React from "react";
 import { FiAlertTriangle, FiTrash2, FiX } from "react-icons/fi";
 import { useDeleteCustomerMutation, CustomerItem } from "@/redux/api/customerApi";
 import toast from "react-hot-toast";

@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   FiDollarSign,
   FiShoppingCart,
@@ -75,7 +74,7 @@ const StatCard = ({
 export default function AnalyticsPage() {
   const [range, setRange] = useState<"today" | "7days" | "30days" | "year">("7days");
   const { data: statsResponse, isLoading, refetch } = useGetDashboardStatsQuery(range);
-  const { data: logsResponse, isLoading: isLoadingLogs, refetch: refetchLogs } = useGetTrackingLogsQuery(8);
+  const { data: logsResponse, refetch: refetchLogs } = useGetTrackingLogsQuery(8);
 
   const stats = statsResponse?.data;
   // ✅ API তে "overview" নেই — summary থেকে বানাই (আগে সবসময় ৳0 / 0 দেখাতো)

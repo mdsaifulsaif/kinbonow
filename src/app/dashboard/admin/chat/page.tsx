@@ -1,20 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import {
-  FiSend,
-  FiSearch,
-  FiRefreshCw,
-  FiUser,
-  FiPhone,
-  FiClock,
-  FiCheck,
-  FiMessageSquare,
-  FiCheckCircle,
-  FiExternalLink,
-  FiShield,
-  FiMail,
-} from "react-icons/fi";
+import { FiSend, FiSearch, FiRefreshCw, FiPhone, FiMessageSquare, FiShield, FiMail } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { RiCustomerService2Fill } from "react-icons/ri";
 import {
@@ -115,19 +102,6 @@ export default function AdminLiveChatPage() {
     try {
       const d = new Date(dateStr);
       return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    } catch {
-      return "";
-    }
-  };
-
-  const formatDate = (dateStr: string) => {
-    if (!dateStr) return "";
-    try {
-      const d = new Date(dateStr);
-      return d.toLocaleDateString("bn-BD", {
-        month: "short",
-        day: "numeric",
-      });
     } catch {
       return "";
     }

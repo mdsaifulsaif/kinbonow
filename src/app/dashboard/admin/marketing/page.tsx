@@ -1,21 +1,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import {
-  FiTarget,
-  FiCheck,
-  FiSave,
-  FiEye,
-  FiEyeOff,
-  FiActivity,
-  FiRefreshCw,
-  FiAlertCircle,
-  FiCheckCircle,
-  FiXCircle,
-  FiExternalLink,
-  FiZap,
-} from "react-icons/fi";
-import { FaFacebook, FaGoogle, FaTiktok } from "react-icons/fa";
+import { FiTarget, FiSave, FiEye, FiEyeOff, FiActivity, FiRefreshCw, FiCheckCircle, FiXCircle, FiZap } from "react-icons/fi";
+import { FaFacebook, FaTiktok } from "react-icons/fa";
 import { SiGoogleanalytics, SiGoogletagmanager } from "react-icons/si";
 import toast from "react-hot-toast";
 import {

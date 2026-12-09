@@ -1,20 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  FiPlus,
-  FiImage,
-  FiLink,
-  FiEdit2,
-  FiTrash2,
-  FiCheckCircle,
-  FiXCircle,
-  FiX,
-  FiUploadCloud,
-  FiEye,
-  FiSliders,
-  FiLayers,
-} from "react-icons/fi";
+import { FiPlus, FiLink, FiEdit2, FiTrash2, FiX, FiUploadCloud, FiLayers } from "react-icons/fi";
 import {
   useGetAdminPromotionalBannersQuery,
   useCreatePromotionalBannerMutation,
@@ -30,7 +17,7 @@ const PromotionalBannersPage = () => {
   const { data: categoriesResponse } = useGetCategoriesQuery({ limit: 100 });
   const [createBanner, { isLoading: isCreating }] = useCreatePromotionalBannerMutation();
   const [updateBanner, { isLoading: isUpdating }] = useUpdatePromotionalBannerMutation();
-  const [deleteBanner, { isLoading: isDeleting }] = useDeletePromotionalBannerMutation();
+  const [deleteBanner] = useDeletePromotionalBannerMutation();
 
   const banners: IPromotionalBanner[] = response?.data || [];
   const categories: any[] = categoriesResponse?.data || [];
