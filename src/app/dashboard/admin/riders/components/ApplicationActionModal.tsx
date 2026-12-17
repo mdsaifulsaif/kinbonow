@@ -51,7 +51,7 @@ const ApplicationActionModal: React.FC<ModalProps> = ({ type, app, onClose, onCo
                                     <label key={area._id} className="flex items-center gap-3 p-3 border rounded-xl cursor-pointer hover:bg-gray-50">
                                         <input type="checkbox" checked={selectedAreas.includes(area._id)} onChange={() => {
                                             setSelectedAreas(prev => prev.includes(area._id) ? prev.filter(id => id !== area._id) : [...prev, area._id]);
-                                        }} className="accent-[#5CAF90]" />
+                                        }} className="accent-[color:var(--color-primary)]" />
                                         {area.name}
                                     </label>
                                 ))}
@@ -71,7 +71,7 @@ const ApplicationActionModal: React.FC<ModalProps> = ({ type, app, onClose, onCo
                 </div>
                 <div className="p-4 border-t flex gap-3">
                     <button onClick={onClose} className="flex-1 py-3 border rounded-xl font-medium">Cancel</button>
-                    <button onClick={handleConfirm} disabled={isLoading} className={`flex-1 py-3 text-white rounded-xl font-bold ${type === 'approve' ? 'bg-[#5CAF90]' : 'bg-red-600'}`}>
+                    <button onClick={handleConfirm} disabled={isLoading} className={`flex-1 py-3 text-white rounded-xl font-bold ${type === 'approve' ? 'bg-[color:var(--color-primary)]' : 'bg-red-600'}`}>
                         {isLoading ? "Processing..." : `Confirm ${type}`}
                     </button>
                 </div>

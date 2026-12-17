@@ -48,7 +48,7 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4">
       <div className="w-full max-w-md bg-white rounded-xl shadow-lg p-8 border border-gray-100">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 mx-auto rounded-md bg-gradient-to-br from-[#5CAF90] to-[#4A9A7D] flex items-center justify-center font-bold text-2xl text-white shadow-md">
+          <div className="w-14 h-14 mx-auto rounded-md bg-gradient-to-br from-[color:var(--color-primary)] to-[color:var(--color-primary-dark)] flex items-center justify-center font-bold text-2xl text-white shadow-md">
             S
           </div>
           <h1 className="text-xl font-bold text-gray-800 mt-4">
@@ -75,7 +75,7 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@example.com"
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#5CAF90]/40 focus:border-[#5CAF90]"
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[color:var(--color-primary)]/40 focus:border-[color:var(--color-primary)]"
               />
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[#5CAF90]/40 focus:border-[#5CAF90]"
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-md text-sm outline-none focus:ring-2 focus:ring-[color:var(--color-primary)]/40 focus:border-[color:var(--color-primary)]"
               />
             </div>
           </div>
@@ -103,7 +103,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex items-center justify-center gap-2 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white font-medium py-2.5 rounded-md transition-colors disabled:opacity-60"
+            className="w-full flex items-center justify-center gap-2 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white font-medium py-2.5 rounded-md transition-colors disabled:opacity-60"
           >
             {loading ? (
               <>

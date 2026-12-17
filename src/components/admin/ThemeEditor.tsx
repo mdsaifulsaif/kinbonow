@@ -5,7 +5,7 @@ import { useAppSelector, useAppDispatch, updateTheme, resetTheme, toggleDarkMode
 import { useGetThemeSettingsQuery, useUpdateThemeSettingsMutation } from '@/redux/api/themeApi';
 import toast from 'react-hot-toast';
 import { FiRefreshCw, FiSave, FiRotateCcw } from 'react-icons/fi';
-import { loadGoogleFont } from '@/components/theme/DynamicAdminTheme';
+import { loadGoogleFont } from '@/components/theme/loadGoogleFont';
 
 const normalizeFontValue = (val?: string) => {
     if (!val) return "'Poppins', sans-serif";
@@ -115,7 +115,7 @@ const ThemeEditor: React.FC = () => {
     if (isFetchingTheme) {
         return (
             <div className="min-h-[400px] flex flex-col items-center justify-center">
-                <div className="w-12 h-12 border-4 border-[#619d23] border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-12 h-12 border-4 border-[color:var(--color-primary)] border-t-transparent rounded-full animate-spin"></div>
                 <p className="mt-4 text-sm font-medium text-gray-500">Loading store theme settings...</p>
             </div>
         );
@@ -136,7 +136,7 @@ const ThemeEditor: React.FC = () => {
                         type="button"
                         onClick={handleSaveTheme}
                         disabled={isSaving}
-                        className="px-6 py-3 bg-[#619d23] hover:bg-[#52841d] text-white rounded-xl font-bold shadow-lg shadow-[#619d23]/25 transition flex items-center gap-2 disabled:opacity-50"
+                        className="px-6 py-3 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl font-bold shadow-lg shadow-[color:var(--color-primary)]/25 transition flex items-center gap-2 disabled:opacity-50"
                     >
                         {isSaving ? <FiRefreshCw className="animate-spin" /> : <FiSave />}
                         {isSaving ? 'Saving...' : 'Save Theme'}
@@ -171,7 +171,7 @@ const ThemeEditor: React.FC = () => {
                                                     type="text"
                                                     value={(theme as any)[input.key] || ''}
                                                     onChange={(e) => handleColorChange(input.key, e.target.value)}
-                                                    className="w-full px-3 py-2 border rounded-xl text-sm font-mono uppercase bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[#619d23]"
+                                                    className="w-full px-3 py-2 border rounded-xl text-sm font-mono uppercase bg-gray-50 focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)]"
                                                 />
                                                 <p className="text-xs text-gray-400 mt-1">{input.description}</p>
                                             </div>
@@ -246,7 +246,7 @@ const ThemeEditor: React.FC = () => {
                                 <button
                                     type="button"
                                     onClick={() => dispatch(toggleDarkMode())}
-                                    className={`relative w-14 h-7 rounded-full transition-colors ${theme.darkMode ? 'bg-[#619d23]' : 'bg-gray-300'}`}
+                                    className={`relative w-14 h-7 rounded-full transition-colors ${theme.darkMode ? 'bg-[color:var(--color-primary)]' : 'bg-gray-300'}`}
                                 >
                                     <span
                                         className={`absolute top-1 w-5 h-5 bg-white rounded-full transition-transform shadow ${theme.darkMode ? 'translate-x-8' : 'translate-x-1'}`}
@@ -268,7 +268,7 @@ const ThemeEditor: React.FC = () => {
                                 type="button"
                                 onClick={handleSaveTheme}
                                 disabled={isSaving}
-                                className="px-8 py-3 bg-[#619d23] hover:bg-[#52841d] text-white rounded-xl font-bold shadow-lg shadow-[#619d23]/25 transition flex items-center gap-2 disabled:opacity-50"
+                                className="px-8 py-3 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl font-bold shadow-lg shadow-[color:var(--color-primary)]/25 transition flex items-center gap-2 disabled:opacity-50"
                             >
                                 {isSaving ? <FiRefreshCw className="animate-spin" /> : <FiSave />}
                                 {isSaving ? 'Saving...' : 'Save Theme'}

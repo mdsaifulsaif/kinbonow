@@ -179,7 +179,7 @@ const AreaFormInner = () => {
   if (isEditing && isFetching) {
     return (
       <div className="p-20 text-center">
-        <div className="animate-spin w-10 h-10 border-4 border-[#5CAF90] border-t-transparent rounded-full mx-auto mb-4"></div>
+        <div className="animate-spin w-10 h-10 border-4 border-[color:var(--color-primary)] border-t-transparent rounded-full mx-auto mb-4"></div>
         <p className="text-gray-500 font-medium">Loading area data...</p>
       </div>
     );
@@ -210,7 +210,7 @@ const AreaFormInner = () => {
         <button
           onClick={handleSubmit}
           disabled={isCreating || isUpdating}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5CAF90] text-white rounded-md font-bold hover:bg-[#4A9A7D] transition-all shadow-md disabled:opacity-50"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-bold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md disabled:opacity-50"
         >
           <FiSave size={20} />
           {isCreating || isUpdating
@@ -226,7 +226,7 @@ const AreaFormInner = () => {
         {/* Basic Information Card */}
         <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-6">
           <div className="flex items-center gap-2 pb-2 border-b border-gray-100">
-            <FiMapPin className="text-[#5CAF90]" size={20} />
+            <FiMapPin className="text-[color:var(--color-primary)]" size={20} />
             <h2 className="font-bold text-gray-800">Basic Area Details</h2>
           </div>
 
@@ -240,7 +240,7 @@ const AreaFormInner = () => {
                 name="name"
                 required
                 placeholder="e.g. Rupatoli, Bangla Bazar, Natullabad"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
                 value={formData.name}
                 onChange={handleChange}
               />
@@ -254,7 +254,7 @@ const AreaFormInner = () => {
                 type="text"
                 name="city"
                 placeholder="Barisal"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
                 value={formData.city}
                 onChange={handleChange}
               />
@@ -269,7 +269,7 @@ const AreaFormInner = () => {
               name="description"
               rows={2}
               placeholder="Short notes or landmark information for this delivery zone..."
-              className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm resize-y"
+              className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm resize-y"
               value={formData.description}
               onChange={handleChange}
             />
@@ -300,7 +300,7 @@ const AreaFormInner = () => {
                 />
                 <div
                   className={`w-11 h-6 rounded-full transition-colors ${
-                    formData.isActive ? "bg-[#5CAF90]" : "bg-gray-200"
+                    formData.isActive ? "bg-[color:var(--color-primary)]" : "bg-gray-200"
                   }`}
                 ></div>
                 <div
@@ -320,7 +320,7 @@ const AreaFormInner = () => {
         <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-2 border-b border-gray-100 gap-2">
             <div className="flex items-center gap-2">
-              <FiNavigation className="text-[#5CAF90]" size={20} />
+              <FiNavigation className="text-[color:var(--color-primary)]" size={20} />
               <div>
                 <h2 className="font-bold text-gray-800">
                   GPS Coordinates & Landing Page Map
@@ -337,7 +337,7 @@ const AreaFormInner = () => {
               disabled={isLocating}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-md transition-all self-start sm:self-auto disabled:opacity-50"
             >
-              <FiCrosshair size={14} className={isLocating ? "animate-spin text-[#5CAF90]" : ""} />
+              <FiCrosshair size={14} className={isLocating ? "animate-spin text-[color:var(--color-primary)]" : ""} />
               {isLocating ? "Detecting GPS..." : "Detect Current GPS"}
             </button>
           </div>
@@ -358,7 +358,7 @@ const AreaFormInner = () => {
                   key={preset.name}
                   type="button"
                   onClick={() => handleApplyPreset(preset)}
-                  className="px-2.5 py-1 text-xs bg-white text-gray-700 border border-emerald-200 rounded-md hover:bg-[#5CAF90] hover:text-white hover:border-[#5CAF90] transition-all font-medium shadow-2xs"
+                  className="px-2.5 py-1 text-xs bg-white text-gray-700 border border-emerald-200 rounded-md hover:bg-[color:var(--color-primary)] hover:text-white hover:border-[color:var(--color-primary)] transition-all font-medium shadow-2xs"
                 >
                   {preset.name}
                 </button>
@@ -378,7 +378,7 @@ const AreaFormInner = () => {
                 step="any"
                 name="latitude"
                 placeholder="22.6950"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm font-mono"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm font-mono"
                 value={formData.latitude}
                 onChange={handleChange}
               />
@@ -394,7 +394,7 @@ const AreaFormInner = () => {
                 step="any"
                 name="longitude"
                 placeholder="90.3690"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm font-mono"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm font-mono"
                 value={formData.longitude}
                 onChange={handleChange}
               />
@@ -410,7 +410,7 @@ const AreaFormInner = () => {
                 step="50"
                 name="radius"
                 placeholder="1500"
-                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm"
+                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
                 value={formData.radius}
                 onChange={handleChange}
               />
@@ -430,7 +430,7 @@ const AreaFormInner = () => {
                 href={`https://www.google.com/maps?q=${formData.latitude},${formData.longitude}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#5CAF90] font-semibold hover:underline"
+                className="inline-flex items-center gap-1.5 text-[color:var(--color-primary)] font-semibold hover:underline"
               >
                 <span>Verify on Google Maps</span>
                 <FiExternalLink size={13} />
@@ -454,7 +454,7 @@ const AreaForm = () => {
   return (
     <Suspense
       fallback={
-        <div className="p-20 text-center text-[#5CAF90]">
+        <div className="p-20 text-center text-[color:var(--color-primary)]">
           Initializing area form...
         </div>
       }

@@ -141,7 +141,7 @@ const CategoryFormInner = () => {
                 <button
                     onClick={handleSubmit}
                     disabled={isCreating || isUpdating}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5CAF90] text-white rounded-md font-bold hover:bg-[#4A9A7D] transition-all shadow-md disabled:opacity-50"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-bold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md disabled:opacity-50"
                 >
                     <FiSave size={20} />
                     {isCreating || isUpdating ? 'Saving...' : 'Save Category'}
@@ -152,22 +152,22 @@ const CategoryFormInner = () => {
                 <div className="lg:col-span-2 space-y-6">
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiInfo className="text-[#5CAF90]" size={18} />
+                            <FiInfo className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Basic Information</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Category Name *</label>
-                                <input type="text" name="name" required className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.name} onChange={handleChange} />
+                                <input type="text" name="name" required className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.name} onChange={handleChange} />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Slug (URL Key)</label>
-                                <input type="text" name="slug" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.slug} onChange={handleChange} />
+                                <input type="text" name="slug" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.slug} onChange={handleChange} />
                             </div>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Parent Category</label>
-                            <select name="parentCategory" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.parentCategory} onChange={handleChange}>
+                            <select name="parentCategory" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.parentCategory} onChange={handleChange}>
                                 <option value="">Root Category (None)</option>
                                 {categories.map((cat: any) => (
                                     cat._id !== categoryId && <option key={cat._id} value={cat._id}>{cat.name}</option>
@@ -176,28 +176,28 @@ const CategoryFormInner = () => {
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Description</label>
-                            <textarea name="description" rows={4} className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.description} onChange={handleChange}></textarea>
+                            <textarea name="description" rows={4} className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.description} onChange={handleChange}></textarea>
                         </div>
                     </div>
 
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiSettings className="text-[#5CAF90]" size={18} />
+                            <FiSettings className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Display & SEO</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Meta Title</label>
-                                <input type="text" name="metaTitle" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.metaTitle} onChange={handleChange} />
+                                <input type="text" name="metaTitle" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.metaTitle} onChange={handleChange} />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Display Order</label>
-                                <input type="number" name="order" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.order} onChange={handleChange} />
+                                <input type="number" name="order" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.order} onChange={handleChange} />
                             </div>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Meta Description</label>
-                            <textarea name="metaDescription" rows={3} className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.metaDescription} onChange={handleChange}></textarea>
+                            <textarea name="metaDescription" rows={3} className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.metaDescription} onChange={handleChange}></textarea>
                         </div>
                     </div>
                 </div>
@@ -205,7 +205,7 @@ const CategoryFormInner = () => {
                 <div className="space-y-6">
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiImage className="text-[#5CAF90]" size={18} />
+                            <FiImage className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Media & Icon</h2>
                         </div>
                         <div className="space-y-4">
@@ -221,19 +221,19 @@ const CategoryFormInner = () => {
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Icon URL</label>
-                                <input type="text" name="icon" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.icon} onChange={handleChange} />
+                                <input type="text" name="icon" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.icon} onChange={handleChange} />
                             </div>
                         </div>
                     </div>
 
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiSettings className="text-[#5CAF90]" size={18} />
+                            <FiSettings className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Status & Toggle</h2>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Status</label>
-                            <select name="status" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.status} onChange={handleChange}>
+                            <select name="status" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.status} onChange={handleChange}>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
                             </select>
@@ -252,7 +252,7 @@ const CategoryFormInner = () => {
 
 const CategoryForm = () => {
     return (
-        <Suspense fallback={<div className="p-20 text-center text-[#5CAF90]">Initializing...</div>}>
+        <Suspense fallback={<div className="p-20 text-center text-[color:var(--color-primary)]">Initializing...</div>}>
             <CategoryFormInner />
         </Suspense>
     );

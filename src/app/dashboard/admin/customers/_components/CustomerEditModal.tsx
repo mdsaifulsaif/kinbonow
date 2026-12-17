@@ -89,7 +89,7 @@ export default function CustomerEditModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gray-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#5CAF90]/10 flex items-center justify-center text-[#5CAF90]">
+            <div className="w-10 h-10 rounded-xl bg-[color:var(--color-primary)]/10 flex items-center justify-center text-[color:var(--color-primary)]">
               <FiUser size={20} />
             </div>
             <div>
@@ -117,7 +117,7 @@ export default function CustomerEditModal({
                 required
                 value={formData.firstName}
                 onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all"
+                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all"
                 placeholder="First name"
               />
             </div>
@@ -130,7 +130,7 @@ export default function CustomerEditModal({
                 required
                 value={formData.lastName}
                 onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all"
+                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all"
                 placeholder="Last name"
               />
             </div>
@@ -146,7 +146,7 @@ export default function CustomerEditModal({
                 type="text"
                 value={formData.phoneNumber}
                 onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
-                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all"
+                className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all"
                 placeholder="01XXXXXXXXX"
               />
             </div>
@@ -160,7 +160,7 @@ export default function CustomerEditModal({
               <select
                 value={formData.status}
                 onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white transition-all"
+                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white transition-all"
               >
                 <option value="active">Active</option>
                 <option value="blocked">Blocked</option>
@@ -173,7 +173,7 @@ export default function CustomerEditModal({
               <select
                 value={formData.isVerified ? "true" : "false"}
                 onChange={(e) => setFormData({ ...formData, isVerified: e.target.value === "true" })}
-                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white transition-all"
+                className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white transition-all"
               >
                 <option value="true">Verified</option>
                 <option value="false">Unverified</option>
@@ -183,7 +183,7 @@ export default function CustomerEditModal({
 
           <div className="pt-2 border-t border-gray-100">
             <h4 className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 flex items-center gap-1.5">
-              <FiMapPin className="text-[#5CAF90]" />
+              <FiMapPin className="text-[color:var(--color-primary)]" />
               Shipping Address
             </h4>
 
@@ -194,7 +194,7 @@ export default function CustomerEditModal({
                     type="text"
                     value={formData.houseNo}
                     onChange={(e) => setFormData({ ...formData, houseNo: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                     placeholder="House / Flat No."
                   />
                 </div>
@@ -203,7 +203,7 @@ export default function CustomerEditModal({
                     type="text"
                     value={formData.road}
                     onChange={(e) => setFormData({ ...formData, road: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                     placeholder="Road / Street / Block"
                   />
                 </div>
@@ -215,7 +215,7 @@ export default function CustomerEditModal({
                     type="text"
                     value={formData.city}
                     onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                     placeholder="City / Area"
                   />
                 </div>
@@ -224,7 +224,7 @@ export default function CustomerEditModal({
                     type="text"
                     value={formData.district}
                     onChange={(e) => setFormData({ ...formData, district: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                     placeholder="District"
                   />
                 </div>
@@ -233,7 +233,7 @@ export default function CustomerEditModal({
                     type="text"
                     value={formData.postalCode}
                     onChange={(e) => setFormData({ ...formData, postalCode: e.target.value })}
-                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                    className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                     placeholder="Postal Code"
                   />
                 </div>
@@ -252,7 +252,7 @@ export default function CustomerEditModal({
             <button
               type="submit"
               disabled={isLoading}
-              className="px-5 py-2 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
+              className="px-5 py-2 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
             >
               <FiSave size={16} />
               {isLoading ? "Saving..." : "Save Changes"}

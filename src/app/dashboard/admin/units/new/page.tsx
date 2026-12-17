@@ -78,7 +78,7 @@ const UnitFormInner = () => {
                 <button
                     onClick={handleSubmit}
                     disabled={isCreating || isUpdating}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5CAF90] text-white rounded-md font-bold hover:bg-[#4A9A7D] transition-all shadow-md disabled:opacity-50"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-bold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md disabled:opacity-50"
                 >
                     <FiSave size={20} />
                     {isCreating || isUpdating ? 'Saving...' : isEditing ? 'Update Unit' : 'Save Unit'}
@@ -89,7 +89,7 @@ const UnitFormInner = () => {
             <form onSubmit={handleSubmit}>
                 <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                     <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                        <FiInfo className="text-[#5CAF90]" size={18} />
+                        <FiInfo className="text-[color:var(--color-primary)]" size={18} />
                         <h2 className="font-bold text-gray-800">Basic Information</h2>
                     </div>
 
@@ -101,7 +101,7 @@ const UnitFormInner = () => {
                                 name="name"
                                 required
                                 placeholder="e.g. Kilogram, Liter, Piece"
-                                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm"
+                                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
                                 value={formData.name}
                                 onChange={handleChange}
                             />
@@ -113,7 +113,7 @@ const UnitFormInner = () => {
                                 name="shortName"
                                 required
                                 placeholder="e.g. kg, L, pcs"
-                                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] transition-all text-sm"
+                                className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
                                 value={formData.shortName}
                                 onChange={handleChange}
                             />
@@ -127,7 +127,7 @@ const UnitFormInner = () => {
 
 const UnitForm = () => {
     return (
-        <Suspense fallback={<div className="p-20 text-center text-[#5CAF90]">Initializing unit form...</div>}>
+        <Suspense fallback={<div className="p-20 text-center text-[color:var(--color-primary)]">Initializing unit form...</div>}>
             <UnitFormInner />
         </Suspense>
     );

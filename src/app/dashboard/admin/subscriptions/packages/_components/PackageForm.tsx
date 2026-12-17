@@ -203,7 +203,7 @@ export default function PackageForm({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-gray-200">
         <Link
           href="/dashboard/admin/subscriptions/packages"
-          className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#619d23] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[color:var(--color-primary)] transition-colors"
         >
           <FiArrowLeft size={16} /> Back to Package List
         </Link>
@@ -218,7 +218,7 @@ export default function PackageForm({
           <button
             type="submit"
             disabled={isLoading || isUploadingImage}
-            className="inline-flex items-center gap-2 px-7 py-2.5 bg-[#619d23] hover:bg-[#52861c] text-white rounded-xl font-bold text-sm shadow-md shadow-[#619d23]/25 transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-2.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl font-bold text-sm shadow-md shadow-[color:var(--color-primary)]/25 transition-all disabled:opacity-50 cursor-pointer"
           >
             <FiSave size={18} />
             {isLoading ? "Saving Package..." : isEdit ? "Update Package" : "Publish Package"}
@@ -233,7 +233,7 @@ export default function PackageForm({
           {/* 1. General Information Card */}
           <div className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-gray-100">
-              <span className="p-2 rounded-xl bg-[#619d23]/10 text-[#619d23]">
+              <span className="p-2 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)]">
                 <FiBox size={18} />
               </span>
               <div>
@@ -251,7 +251,7 @@ export default function PackageForm({
                 value={formData.name}
                 onChange={handleNameChange}
                 placeholder="e.g. Family Basic Hygiene Box"
-                className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23] transition-colors"
+                className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)] transition-colors"
                 required
               />
             </div>
@@ -266,7 +266,7 @@ export default function PackageForm({
                   value={formData.slug}
                   onChange={(e) => setFormData((p: any) => ({ ...p, slug: e.target.value }))}
                   placeholder="e.g. family-basic-hygiene-box"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-mono text-gray-600 focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-mono text-gray-600 focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                 />
               </div>
 
@@ -282,7 +282,7 @@ export default function PackageForm({
                         setIsCustomCategory(true);
                         setFormData((p: any) => ({ ...p, category: "", boxType: "custom" }));
                       }}
-                      className="text-[11px] text-[#619d23] hover:text-[#52861c] font-bold cursor-pointer"
+                      className="text-[11px] text-[color:var(--color-primary)] hover:text-[color:var(--color-primary-dark)] font-bold cursor-pointer"
                     >
                       + Add New Category
                     </button>
@@ -302,7 +302,7 @@ export default function PackageForm({
                         setFormData((p: any) => ({ ...p, category: val, boxType: slugType }));
                       }
                     }}
-                    className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                    className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                   >
                     {availableCategories.map((cat: string) => (
                       <option key={cat} value={cat}>
@@ -327,7 +327,7 @@ export default function PackageForm({
                           }));
                         }}
                         placeholder="e.g. Baby Care Box, Fitness Nutrition, Ramadan Pack..."
-                        className="flex-1 px-4 py-2.5 bg-white border border-[#619d23] rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-[#619d23]"
+                        className="flex-1 px-4 py-2.5 bg-white border border-[color:var(--color-primary)] rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
                       />
                       <button
                         type="button"
@@ -360,7 +360,7 @@ export default function PackageForm({
                 <select
                   value={formData.frequency}
                   onChange={(e) => handleFrequencyChange(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                 >
                   <option value="monthly">Monthly Cycle (1 Delivery / Month)</option>
                   <option value="weekly">Weekly Cycle (1 Delivery / Week)</option>
@@ -377,7 +377,7 @@ export default function PackageForm({
                   value={formData.frequencyText}
                   onChange={(e) => setFormData((p: any) => ({ ...p, frequencyText: e.target.value }))}
                   placeholder="e.g. Every Month (1x)"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                 />
               </div>
             </div>
@@ -392,7 +392,7 @@ export default function PackageForm({
                   value={formData.badge}
                   onChange={(e) => setFormData((p: any) => ({ ...p, badge: e.target.value }))}
                   placeholder="e.g. Popular Choice, 10% Off"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                 />
               </div>
 
@@ -405,7 +405,7 @@ export default function PackageForm({
                   value={formData.idealFor}
                   onChange={(e) => setFormData((p: any) => ({ ...p, idealFor: e.target.value }))}
                   placeholder="e.g. Ideal for 3–4 member households"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                 />
               </div>
             </div>
@@ -419,7 +419,7 @@ export default function PackageForm({
                 value={formData.shortDescription}
                 onChange={(e) => setFormData((p: any) => ({ ...p, shortDescription: e.target.value }))}
                 placeholder="Brief summary explaining what makes this package convenient and cost-saving..."
-                className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[#619d23]"
+                className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
               />
             </div>
           </div>
@@ -427,7 +427,7 @@ export default function PackageForm({
           {/* 2. Direct Cloudinary Image Upload Card */}
           <div className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-xs space-y-4">
             <div className="flex items-center gap-2.5 pb-3 border-b border-gray-100">
-              <span className="p-2 rounded-xl bg-[#619d23]/10 text-[#619d23]">
+              <span className="p-2 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)]">
                 <FiImage size={18} />
               </span>
               <div>
@@ -437,7 +437,7 @@ export default function PackageForm({
             </div>
 
             <div className="space-y-3">
-              <div className="relative border-2 border-dashed border-gray-200 hover:border-[#619d23] rounded-2xl p-6 text-center bg-gray-50/50 hover:bg-[#619d23]/5 transition-all cursor-pointer group">
+              <div className="relative border-2 border-dashed border-gray-200 hover:border-[color:var(--color-primary)] rounded-2xl p-6 text-center bg-gray-50/50 hover:bg-[color:var(--color-primary)]/5 transition-all cursor-pointer group">
                 <input
                   type="file"
                   accept="image/*"
@@ -446,7 +446,7 @@ export default function PackageForm({
                   disabled={isUploadingImage}
                 />
                 <div className="flex flex-col items-center justify-center space-y-2 pointer-events-none">
-                  <div className="w-12 h-12 rounded-2xl bg-white shadow-xs border border-gray-200 flex items-center justify-center text-[#619d23] group-hover:scale-110 transition-transform">
+                  <div className="w-12 h-12 rounded-2xl bg-white shadow-xs border border-gray-200 flex items-center justify-center text-[color:var(--color-primary)] group-hover:scale-110 transition-transform">
                     <FiUploadCloud size={24} />
                   </div>
                   <div>
@@ -471,7 +471,7 @@ export default function PackageForm({
                     />
                     <div>
                       <span className="text-xs font-bold text-gray-800 block">Current Thumbnail</span>
-                      <span className="text-[11px] text-[#619d23] font-mono break-all line-clamp-1 max-w-sm">
+                      <span className="text-[11px] text-[color:var(--color-primary)] font-mono break-all line-clamp-1 max-w-sm">
                         {formData.thumbnail}
                       </span>
                     </div>
@@ -488,7 +488,7 @@ export default function PackageForm({
           <div className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-xs space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100">
               <div className="flex items-center gap-2.5">
-                <span className="p-2 rounded-xl bg-[#619d23]/10 text-[#619d23]">
+                <span className="p-2 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)]">
                   <FiLayers size={18} />
                 </span>
                 <div>
@@ -502,7 +502,7 @@ export default function PackageForm({
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#619d23]/10 hover:bg-[#619d23]/20 text-[#619d23] rounded-xl font-bold text-xs transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[color:var(--color-primary)]/10 hover:bg-[color:var(--color-primary)]/20 text-[color:var(--color-primary)] rounded-xl font-bold text-xs transition-colors cursor-pointer"
               >
                 <FiPlus size={15} /> Add Item
               </button>
@@ -512,7 +512,7 @@ export default function PackageForm({
               {formData.items.map((item: any, idx: number) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-3 p-2 bg-gray-50/80 border border-gray-200/70 rounded-xl group hover:border-[#619d23]/50 transition-colors"
+                  className="flex items-center gap-3 p-2 bg-gray-50/80 border border-gray-200/70 rounded-xl group hover:border-[color:var(--color-primary)]/50 transition-colors"
                 >
                   <span className="w-6 h-6 rounded-full bg-white border border-gray-200 text-gray-400 text-xs font-bold flex items-center justify-center shrink-0">
                     {idx + 1}
@@ -523,7 +523,7 @@ export default function PackageForm({
                       placeholder="Item name (e.g. Surf Excel Detergent)"
                       value={item.itemName}
                       onChange={(e) => handleItemChange(idx, "itemName", e.target.value)}
-                      className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#619d23]"
+                      className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[color:var(--color-primary)]"
                       required
                     />
                   </div>
@@ -533,7 +533,7 @@ export default function PackageForm({
                       placeholder="Qty (e.g. 1 KG)"
                       value={item.quantity}
                       onChange={(e) => handleItemChange(idx, "quantity", e.target.value)}
-                      className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[#619d23]"
+                      className="w-full px-3 py-1.5 bg-white border border-gray-200 rounded-lg text-xs sm:text-sm focus:outline-none focus:border-[color:var(--color-primary)]"
                     />
                   </div>
                   <button
@@ -558,7 +558,7 @@ export default function PackageForm({
           {/* 4. Pricing & Visibility */}
           <div className="bg-white p-6 rounded-2xl border border-gray-200/80 shadow-xs space-y-5">
             <div className="flex items-center gap-2.5 pb-3 border-b border-gray-100">
-              <span className="p-2 rounded-xl bg-[#619d23]/10 text-[#619d23]">
+              <span className="p-2 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)]">
                 <FiTag size={18} />
               </span>
               <div>
@@ -577,7 +577,7 @@ export default function PackageForm({
                   value={formData.regularPrice}
                   onChange={(e) => setFormData((p: any) => ({ ...p, regularPrice: e.target.value }))}
                   placeholder="950"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-bold text-gray-800 focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-bold text-gray-800 focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                   required
                 />
               </div>
@@ -591,18 +591,18 @@ export default function PackageForm({
                   value={formData.subscriptionPrice}
                   onChange={(e) => setFormData((p: any) => ({ ...p, subscriptionPrice: e.target.value }))}
                   placeholder="875"
-                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-bold text-[#619d23] focus:bg-white focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-200 rounded-xl text-sm font-bold text-[color:var(--color-primary)] focus:bg-white focus:outline-none focus:border-[color:var(--color-primary)]"
                   required
                 />
               </div>
             </div>
 
             {/* Calculated Discount highlight */}
-            <div className="p-3.5 bg-[#619d23]/10 border border-[#619d23]/20 rounded-xl flex items-center justify-between text-xs font-bold text-[#619d23]">
+            <div className="p-3.5 bg-[color:var(--color-primary)]/10 border border-[color:var(--color-primary)]/20 rounded-xl flex items-center justify-between text-xs font-bold text-[color:var(--color-primary)]">
               <span className="flex items-center gap-1.5">
                 <FiInfo /> Subscriber Discount Calculated:
               </span>
-              <span className="text-base font-black bg-white px-2.5 py-0.5 rounded-lg border border-[#619d23]/20 shadow-2xs">
+              <span className="text-base font-black bg-white px-2.5 py-0.5 rounded-lg border border-[color:var(--color-primary)]/20 shadow-2xs">
                 {calculatedDiscount}% OFF + FREE DELIVERY
               </span>
             </div>
@@ -634,7 +634,7 @@ export default function PackageForm({
                   type="number"
                   value={formData.sortOrder}
                   onChange={(e) => setFormData((p: any) => ({ ...p, sortOrder: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-[color:var(--color-primary)]"
                 />
               </div>
 
@@ -646,7 +646,7 @@ export default function PackageForm({
                 <select
                   value={formData.status}
                   onChange={(e) => setFormData((p: any) => ({ ...p, status: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-[#619d23]"
+                  className="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-semibold focus:outline-none focus:border-[color:var(--color-primary)]"
                 >
                   <option value="active">Active (Visible)</option>
                   <option value="inactive">Inactive (Hidden)</option>
@@ -661,7 +661,7 @@ export default function PackageForm({
           <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-md">
             <div className="flex items-center justify-between pb-3 mb-4 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#619d23] animate-pulse"></span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[color:var(--color-primary)] animate-pulse"></span>
                 <span className="text-xs font-extrabold uppercase tracking-wider text-gray-700">
                   Live Customer Preview
                 </span>
@@ -672,7 +672,7 @@ export default function PackageForm({
             </div>
 
             {/* Render Exact Card Simulation */}
-            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden flex flex-col group hover:border-[#619d23] transition-all">
+            <div className="bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden flex flex-col group hover:border-[color:var(--color-primary)] transition-all">
               {/* Banner */}
               <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-gray-100">
                 <img
@@ -684,13 +684,13 @@ export default function PackageForm({
 
                 {/* Badge */}
                 {formData.badge && (
-                  <span className="absolute top-3 left-3 bg-[#619d23] text-white text-[11px] font-black px-3 py-1 rounded-full shadow-md">
+                  <span className="absolute top-3 left-3 bg-[color:var(--color-primary)] text-white text-[11px] font-black px-3 py-1 rounded-full shadow-md">
                     {formData.badge}
                   </span>
                 )}
 
                 {/* Frequency Pill */}
-                <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-[#619d23] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
+                <span className="absolute top-3 right-3 bg-white/95 backdrop-blur-md text-[color:var(--color-primary)] text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs flex items-center gap-1">
                   <FiRepeat size={11} /> {formData.frequencyText}
                 </span>
 
@@ -713,7 +713,7 @@ export default function PackageForm({
                     <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
                       Included in this box:
                     </p>
-                    <span className="text-[11px] text-[#619d23] font-bold">
+                    <span className="text-[11px] text-[color:var(--color-primary)] font-bold">
                       {formData.items.filter((it: any) => it.itemName.trim() !== "").length} items
                     </span>
                   </div>
@@ -724,7 +724,7 @@ export default function PackageForm({
                       .slice(0, 5)
                       .map((item: any, idx: number) => (
                         <li key={idx} className="flex items-start gap-2 text-xs text-gray-700">
-                          <FiCheckCircle className="text-[#619d23] shrink-0 mt-0.5 text-xs" />
+                          <FiCheckCircle className="text-[color:var(--color-primary)] shrink-0 mt-0.5 text-xs" />
                           <span className="line-clamp-1">
                             {item.itemName} {item.quantity ? `(${item.quantity})` : ""}
                           </span>
@@ -732,7 +732,7 @@ export default function PackageForm({
                       ))}
 
                     {formData.items.filter((it: any) => it.itemName.trim() !== "").length > 5 && (
-                      <li className="text-[11px] text-[#619d23] font-bold pl-4">
+                      <li className="text-[11px] text-[color:var(--color-primary)] font-bold pl-4">
                         + {formData.items.filter((it: any) => it.itemName.trim() !== "").length - 5} more items in full box
                       </li>
                     )}
@@ -740,11 +740,11 @@ export default function PackageForm({
                 </div>
 
                 {/* Pricing Strip */}
-                <div className="bg-[#619d23]/10 border border-[#619d23]/20 rounded-2xl p-3 flex items-center justify-between">
+                <div className="bg-[color:var(--color-primary)]/10 border border-[color:var(--color-primary)]/20 rounded-2xl p-3 flex items-center justify-between">
                   <div>
                     <span className="text-[10px] text-gray-500 block">Subscription Price</span>
                     <div className="flex items-baseline gap-1.5">
-                      <span className="text-xl font-black text-[#619d23]">
+                      <span className="text-xl font-black text-[color:var(--color-primary)]">
                         ৳{formData.subscriptionPrice || 0}
                       </span>
                       <span className="text-xs text-gray-400 line-through">
@@ -752,7 +752,7 @@ export default function PackageForm({
                       </span>
                     </div>
                   </div>
-                  <span className="bg-[#619d23] text-white text-xs font-extrabold px-2.5 py-1 rounded-xl shadow-xs">
+                  <span className="bg-[color:var(--color-primary)] text-white text-xs font-extrabold px-2.5 py-1 rounded-xl shadow-xs">
                     {calculatedDiscount}% OFF + FREE DELIVERY
                   </span>
                 </div>
@@ -763,7 +763,7 @@ export default function PackageForm({
                     <FiShoppingBag size={14} />
                     <span>Buy Once</span>
                   </div>
-                  <div className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#619d23] to-[#76b533] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[#619d23]/20">
+                  <div className="py-2.5 px-3 rounded-xl bg-gradient-to-r from-[color:var(--color-primary)] to-[#76b533] text-white font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-[color:var(--color-primary)]/20">
                     <FiRepeat size={14} />
                     <span>Subscribe</span>
                   </div>

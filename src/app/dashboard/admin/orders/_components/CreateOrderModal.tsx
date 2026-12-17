@@ -35,7 +35,7 @@ interface CartItem {
 }
 
 const inputClass =
-  "w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#5CAF90] focus:ring-2 focus:ring-[#5CAF90]/10 transition-all";
+  "w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[color:var(--color-primary)] focus:ring-2 focus:ring-[color:var(--color-primary)]/10 transition-all";
 
 export default function CreateOrderModal({ onClose }: Props) {
   const { data: productsData, isLoading: isLoadingProducts } = useGetProductsQuery({});
@@ -229,7 +229,7 @@ export default function CreateOrderModal({ onClose }: Props) {
                           ৳{p.salePrice && p.salePrice > 0 ? p.salePrice : p.regularPrice}
                         </p>
                       </div>
-                      <FiPlus size={16} className="text-[#5CAF90] flex-shrink-0" />
+                      <FiPlus size={16} className="text-[color:var(--color-primary)] flex-shrink-0" />
                     </button>
                   ))}
                 </div>
@@ -288,9 +288,9 @@ export default function CreateOrderModal({ onClose }: Props) {
             </h3>
 
             {selectedUser ? (
-              <div className="flex items-center justify-between bg-[#5CAF90]/10 border border-[#5CAF90]/20 rounded-lg px-4 py-3 mb-3">
+              <div className="flex items-center justify-between bg-[color:var(--color-primary)]/10 border border-[color:var(--color-primary)]/20 rounded-lg px-4 py-3 mb-3">
                 <div className="flex items-center gap-2">
-                  <FiUserCheck className="text-[#5CAF90]" size={16} />
+                  <FiUserCheck className="text-[color:var(--color-primary)]" size={16} />
                   <div>
                     <p className="text-sm font-semibold text-gray-800">
                       {selectedUser.fullName ||
@@ -515,7 +515,7 @@ export default function CreateOrderModal({ onClose }: Props) {
           <button
             onClick={handleSubmit}
             disabled={isSaving}
-            className="px-5 py-2.5 bg-[#5CAF90] text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-60"
+            className="px-5 py-2.5 bg-[color:var(--color-primary)] text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-60"
           >
             {isSaving ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

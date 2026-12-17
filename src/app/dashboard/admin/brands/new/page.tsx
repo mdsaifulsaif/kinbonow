@@ -115,7 +115,7 @@ const BrandFormInner = () => {
     };
 
     if (isEditing && isFetching) {
-        return <div className="p-20 text-center text-[#5CAF90]">Loading brand data...</div>;
+        return <div className="p-20 text-center text-[color:var(--color-primary)]">Loading brand data...</div>;
     }
 
     return (
@@ -141,7 +141,7 @@ const BrandFormInner = () => {
                 <button
                     onClick={handleSubmit}
                     disabled={isCreating || isUpdating}
-                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[#5CAF90] text-white rounded-md font-bold hover:bg-[#4A9A7D] transition-all shadow-md disabled:opacity-50"
+                    className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-bold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md disabled:opacity-50"
                 >
                     <FiSave size={20} />
                     {isCreating || isUpdating ? 'Saving...' : isEditing ? 'Update Brand' : 'Save Brand'}
@@ -154,44 +154,44 @@ const BrandFormInner = () => {
                     {/* Basic Info */}
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiInfo className="text-[#5CAF90]" size={18} />
+                            <FiInfo className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Basic Information</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Brand Name *</label>
-                                <input type="text" name="name" required placeholder="e.g. Apple, Samsung" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.name} onChange={handleChange} />
+                                <input type="text" name="name" required placeholder="e.g. Apple, Samsung" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.name} onChange={handleChange} />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Slug (URL Key)</label>
-                                <input type="text" name="slug" placeholder="apple-inc" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.slug} onChange={handleChange} />
+                                <input type="text" name="slug" placeholder="apple-inc" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.slug} onChange={handleChange} />
                             </div>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Description</label>
-                            <textarea name="description" rows={4} placeholder="Describe this brand..." className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.description} onChange={handleChange}></textarea>
+                            <textarea name="description" rows={4} placeholder="Describe this brand..." className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.description} onChange={handleChange}></textarea>
                         </div>
                     </div>
 
                     {/* SEO */}
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiSettings className="text-[#5CAF90]" size={18} />
+                            <FiSettings className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Display & SEO</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Meta Title</label>
-                                <input type="text" name="metaTitle" placeholder="SEO Page Title" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.metaTitle} onChange={handleChange} />
+                                <input type="text" name="metaTitle" placeholder="SEO Page Title" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.metaTitle} onChange={handleChange} />
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Display Order</label>
-                                <input type="number" name="order" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.order} onChange={handleChange} />
+                                <input type="number" name="order" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.order} onChange={handleChange} />
                             </div>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Meta Description</label>
-                            <textarea name="metaDescription" rows={3} placeholder="SEO Meta Description..." className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.metaDescription} onChange={handleChange}></textarea>
+                            <textarea name="metaDescription" rows={3} placeholder="SEO Meta Description..." className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.metaDescription} onChange={handleChange}></textarea>
                         </div>
                     </div>
                 </div>
@@ -201,7 +201,7 @@ const BrandFormInner = () => {
                     {/* Media */}
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiImage className="text-[#5CAF90]" size={18} />
+                            <FiImage className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Media & Icon</h2>
                         </div>
                         <div className="space-y-4">
@@ -236,7 +236,7 @@ const BrandFormInner = () => {
 
                             <div className="space-y-2">
                                 <label className="text-sm font-semibold text-gray-700">Icon URL (SVG/Font)</label>
-                                <input type="text" name="icon" placeholder="https://icon-url.svg" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.icon} onChange={handleChange} />
+                                <input type="text" name="icon" placeholder="https://icon-url.svg" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.icon} onChange={handleChange} />
                             </div>
                         </div>
                     </div>
@@ -244,27 +244,27 @@ const BrandFormInner = () => {
                     {/* Status */}
                     <div className="bg-white p-6 rounded-md border border-gray-200 shadow-sm space-y-5">
                         <div className="flex items-center gap-2 pb-2 border-b border-gray-50">
-                            <FiSettings className="text-[#5CAF90]" size={18} />
+                            <FiSettings className="text-[color:var(--color-primary)]" size={18} />
                             <h2 className="font-bold text-gray-800">Status & Toggle</h2>
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm font-semibold text-gray-700">Status</label>
-                            <select name="status" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm" value={formData.status} onChange={handleChange}>
+                            <select name="status" className="w-full px-4 py-2.5 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm" value={formData.status} onChange={handleChange}>
                                 <option value="active">Active</option>
                                 <option value="inactive">Inactive</option>
                             </select>
                         </div>
                         <div className="space-y-4 pt-2">
                             <label className="flex items-center gap-3 cursor-pointer">
-                                <input type="checkbox" name="isFeatured" className="accent-[#5CAF90]" checked={formData.isFeatured} onChange={handleChange} />
+                                <input type="checkbox" name="isFeatured" className="accent-[color:var(--color-primary)]" checked={formData.isFeatured} onChange={handleChange} />
                                 <span className="text-sm font-medium text-gray-700">Featured Brand</span>
                             </label>
                             <label className="flex items-center gap-3 cursor-pointer">
-                                <input type="checkbox" name="showInMenu" className="accent-[#5CAF90]" checked={formData.showInMenu} onChange={handleChange} />
+                                <input type="checkbox" name="showInMenu" className="accent-[color:var(--color-primary)]" checked={formData.showInMenu} onChange={handleChange} />
                                 <span className="text-sm font-medium text-gray-700">Show in Menu</span>
                             </label>
                             <label className="flex items-center gap-3 cursor-pointer">
-                                <input type="checkbox" name="showInHome" className="accent-[#5CAF90]" checked={formData.showInHome} onChange={handleChange} />
+                                <input type="checkbox" name="showInHome" className="accent-[color:var(--color-primary)]" checked={formData.showInHome} onChange={handleChange} />
                                 <span className="text-sm font-medium text-gray-700">Show on Homepage</span>
                             </label>
                         </div>
@@ -277,7 +277,7 @@ const BrandFormInner = () => {
 
 const BrandForm = () => {
     return (
-        <Suspense fallback={<div className="p-20 text-center text-[#5CAF90]">Initializing brand form...</div>}>
+        <Suspense fallback={<div className="p-20 text-center text-[color:var(--color-primary)]">Initializing brand form...</div>}>
             <BrandFormInner />
         </Suspense>
     );

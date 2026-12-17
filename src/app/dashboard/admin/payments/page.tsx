@@ -137,7 +137,7 @@ export default function PaymentsPage() {
                         <FiRefreshCw size={16} className={(isPaymentsFetching || isStatsLoading) ? 'animate-spin' : ''} />
                         Refresh
                     </button>
-                    <button className="px-4 py-2.5 bg-[#5CAF90] text-white rounded-md text-sm font-semibold hover:bg-[#4A9A7D] flex items-center gap-2 transition-all shadow-sm">
+                    <button className="px-4 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md text-sm font-semibold hover:bg-[color:var(--color-primary-dark)] flex items-center gap-2 transition-all shadow-sm">
                         <FiDownload size={16} />
                         Export Report
                     </button>
@@ -174,7 +174,7 @@ export default function PaymentsPage() {
                             placeholder="Search by Transaction ID or Customer..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            className="w-full pl-12 pr-4 py-2.5 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all bg-gray-50/30 text-sm"
+                            className="w-full pl-12 pr-4 py-2.5 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all bg-gray-50/30 text-sm"
                         />
                     </div>
 
@@ -301,7 +301,7 @@ export default function PaymentsPage() {
                                                 )}
                                                 <Link
                                                     href={`/dashboard/admin/orders/${payment.orderId}`}
-                                                    className="p-2 text-gray-400 hover:text-[#5CAF90] bg-gray-50 rounded-md border border-gray-100 hover:border-[#5CAF90]/30 transition-all"
+                                                    className="p-2 text-gray-400 hover:text-[color:var(--color-primary)] bg-gray-50 rounded-md border border-gray-100 hover:border-[color:var(--color-primary)]/30 transition-all"
                                                 >
                                                     <FiEye size={16} />
                                                 </Link>

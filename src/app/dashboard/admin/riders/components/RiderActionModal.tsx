@@ -107,7 +107,7 @@ const RiderActionModal = ({ rider, onClose, refetch }: any) => {
 
         <button
           onClick={handleUpdateAreas}
-          className="w-full py-3 bg-[#5CAF90] text-white rounded-xl font-bold"
+          className="w-full py-3 bg-[color:var(--color-primary)] text-white rounded-xl font-bold"
         >
           Save Changes
         </button>

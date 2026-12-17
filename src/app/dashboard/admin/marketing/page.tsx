@@ -107,7 +107,7 @@ export default function MarketingPage() {
   if (isFetching) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px]">
-        <div className="w-12 h-12 border-4 border-[#619d23] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-12 h-12 border-4 border-[color:var(--color-primary)] border-t-transparent rounded-full animate-spin"></div>
         <p className="mt-4 text-sm font-medium text-gray-500">Loading Marketing & Tracking Settings...</p>
       </div>
     );
@@ -160,7 +160,7 @@ export default function MarketingPage() {
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#619d23] hover:bg-[#52841d] text-white rounded-xl text-sm font-semibold shadow-lg shadow-[#619d23]/30 transition disabled:opacity-50"
+            className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-6 py-3 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold shadow-lg shadow-[color:var(--color-primary)]/30 transition disabled:opacity-50"
           >
             {isSaving ? (
               <>
@@ -206,7 +206,7 @@ export default function MarketingPage() {
                 }
                 className="sr-only peer"
               />
-              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#619d23]"></div>
+              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[color:var(--color-primary)]"></div>
               <span className="ml-3 text-sm font-semibold text-gray-700">
                 {form.meta.isEnabled ? "On" : "Off"}
               </span>
@@ -225,7 +225,7 @@ export default function MarketingPage() {
                   setForm({ ...form, meta: { ...form.meta, pixelId: e.target.value.trim() } })
                 }
                 placeholder="e.g. 123456789012345"
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition"
               />
               <p className="text-xs text-gray-400 mt-1.5">
                 Found under Events Manager &gt; Data Sources &gt; Settings &gt; Dataset ID / Pixel ID.
@@ -244,7 +244,7 @@ export default function MarketingPage() {
                     setForm({ ...form, meta: { ...form.meta, accessToken: e.target.value.trim() } })
                   }
                   placeholder="EAAG..."
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition pr-11"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition pr-11"
                 />
                 <button
                   type="button"
@@ -270,7 +270,7 @@ export default function MarketingPage() {
                   setForm({ ...form, meta: { ...form.meta, testEventCode: e.target.value.trim() } })
                 }
                 placeholder="e.g. TEST12345 (Leave empty in production)"
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition"
               />
               <p className="text-xs text-gray-400 mt-1.5">
                 Found in Meta Events Manager &gt; "Test Events" tab. Use to verify live CAPI dispatches in real-time.
@@ -308,7 +308,7 @@ export default function MarketingPage() {
                 }
                 className="sr-only peer"
               />
-              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#619d23]"></div>
+              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[color:var(--color-primary)]"></div>
               <span className="ml-3 text-sm font-semibold text-gray-700">
                 {form.gtm.isEnabled ? "On" : "Off"}
               </span>
@@ -326,7 +326,7 @@ export default function MarketingPage() {
                 setForm({ ...form, gtm: { ...form.gtm, containerId: e.target.value.trim().toUpperCase() } })
               }
               placeholder="e.g. GTM-XXXXXXX"
-              className="w-full max-w-lg px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition uppercase"
+              className="w-full max-w-lg px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition uppercase"
             />
             <p className="text-xs text-gray-400 mt-1.5">
               Available at the top right of your Google Tag Manager dashboard.
@@ -363,7 +363,7 @@ export default function MarketingPage() {
                 }
                 className="sr-only peer"
               />
-              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#619d23]"></div>
+              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[color:var(--color-primary)]"></div>
               <span className="ml-3 text-sm font-semibold text-gray-700">
                 {form.ga4.isEnabled ? "On" : "Off"}
               </span>
@@ -382,7 +382,7 @@ export default function MarketingPage() {
                   setForm({ ...form, ga4: { ...form.ga4, measurementId: e.target.value.trim().toUpperCase() } })
                 }
                 placeholder="e.g. G-XXXXXXXXXX"
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition uppercase"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition uppercase"
               />
               <p className="text-xs text-gray-400 mt-1.5">
                 Admin &gt; Data Streams &gt; Web Stream &gt; Measurement ID.
@@ -401,7 +401,7 @@ export default function MarketingPage() {
                     setForm({ ...form, ga4: { ...form.ga4, apiSecret: e.target.value.trim() } })
                   }
                   placeholder="e.g. 12AbCdEfGhIjKlMnOpQrSt"
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition pr-11"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition pr-11"
                 />
                 <button
                   type="button"
@@ -447,7 +447,7 @@ export default function MarketingPage() {
                 }
                 className="sr-only peer"
               />
-              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[#619d23]"></div>
+              <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-[color:var(--color-primary)]"></div>
               <span className="ml-3 text-sm font-semibold text-gray-700">
                 {form.tiktok.isEnabled ? "On" : "Off"}
               </span>
@@ -466,7 +466,7 @@ export default function MarketingPage() {
                   setForm({ ...form, tiktok: { ...form.tiktok, pixelCode: e.target.value.trim() } })
                 }
                 placeholder="e.g. C5XXXXXXXXXXXXXXX"
-                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition"
+                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition"
               />
               <p className="text-xs text-gray-400 mt-1.5">
                 TikTok Ads Manager &gt; Assets &gt; Events &gt; Web Events &gt; Pixel Code.
@@ -485,7 +485,7 @@ export default function MarketingPage() {
                     setForm({ ...form, tiktok: { ...form.tiktok, accessToken: e.target.value.trim() } })
                   }
                   placeholder="e.g. 7c9a..."
-                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition pr-11"
+                  className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-mono focus:bg-white focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition pr-11"
                 />
                 <button
                   type="button"
@@ -507,7 +507,7 @@ export default function MarketingPage() {
           <button
             type="submit"
             disabled={isSaving}
-            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[#619d23] hover:bg-[#52841d] text-white rounded-xl text-base font-bold shadow-lg shadow-[#619d23]/25 transition disabled:opacity-50"
+            className="inline-flex items-center gap-2 px-8 py-3.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-base font-bold shadow-lg shadow-[color:var(--color-primary)]/25 transition disabled:opacity-50"
           >
             {isSaving ? (
               <>

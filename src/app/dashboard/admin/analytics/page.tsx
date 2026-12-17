@@ -119,7 +119,7 @@ export default function AnalyticsPage() {
           <select
             value={range}
             onChange={(e) => setRange(e.target.value as any)}
-            className="px-4 py-2 border border-gray-200 rounded-xl bg-gray-50 text-sm font-semibold text-gray-700 focus:ring-2 focus:ring-[#619d23] focus:border-transparent transition"
+            className="px-4 py-2 border border-gray-200 rounded-xl bg-gray-50 text-sm font-semibold text-gray-700 focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent transition"
           >
             <option value="today">Today</option>
             <option value="7days">Last 7 Days</option>
@@ -141,7 +141,7 @@ export default function AnalyticsPage() {
 
           <Link
             href="/dashboard/admin/marketing"
-            className="px-4 py-2 bg-[#619d23] hover:bg-[#52841d] text-white rounded-xl text-sm font-semibold flex items-center gap-1.5 shadow-sm transition"
+            className="px-4 py-2 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-1.5 shadow-sm transition"
           >
             <FiTarget size={15} />
             Pixels & CAPI
@@ -156,7 +156,7 @@ export default function AnalyticsPage() {
           value={`৳${(overview?.revenue?.total ?? 0).toLocaleString()}`}
           change={overview?.revenue?.change}
           icon={FiDollarSign}
-          color="text-[#619d23]"
+          color="text-[color:var(--color-primary)]"
           bgColor="bg-emerald-50"
         />
         <StatCard
@@ -236,7 +236,7 @@ export default function AnalyticsPage() {
             </div>
             <div className="flex items-center gap-3 text-xs font-semibold">
               <span className="flex items-center gap-1.5 text-gray-600">
-                <span className="w-3 h-3 rounded-full bg-[#619d23]" />
+                <span className="w-3 h-3 rounded-full bg-[color:var(--color-primary)]" />
                 Daily Sales (৳)
               </span>
             </div>
@@ -250,7 +250,7 @@ export default function AnalyticsPage() {
                   <div key={item.date} className="flex-1 flex flex-col items-center gap-2 group">
                     <div className="relative w-full flex items-end justify-center">
                       <div
-                        className="w-full max-w-[40px] bg-gradient-to-t from-[#619d23] to-[#87c449] rounded-t-lg transition-all duration-300 group-hover:from-[#52841d] group-hover:to-[#619d23]"
+                        className="w-full max-w-[40px] bg-gradient-to-t from-[color:var(--color-primary)] to-[#87c449] rounded-t-lg transition-all duration-300 group-hover:from-[color:var(--color-primary-dark)] group-hover:to-[color:var(--color-primary)]"
                         style={{ height: `${heightPercent}px` }}
                       >
                         <div className="absolute -top-12 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20 shadow-lg pointer-events-none">
@@ -350,7 +350,7 @@ export default function AnalyticsPage() {
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-sm text-gray-800 truncate">{product.productName || "Unnamed Product"}</p>
                     <p className="text-xs text-gray-500 mt-0.5">
-                      {product.totalSold} sold • <span className="font-semibold text-[#619d23]">৳{Number(product.totalRevenue).toLocaleString()}</span>
+                      {product.totalSold} sold • <span className="font-semibold text-[color:var(--color-primary)]">৳{Number(product.totalRevenue).toLocaleString()}</span>
                     </p>
                   </div>
                   <span className="px-2.5 py-1 text-xs font-bold bg-gray-100 text-gray-700 rounded-lg">
@@ -382,7 +382,7 @@ export default function AnalyticsPage() {
                 <div key={cat._id || idx} className="p-3 bg-gray-50/70 rounded-xl">
                   <div className="flex items-center justify-between text-xs font-semibold mb-1">
                     <span className="text-gray-800 font-bold">{cat.categoryName || "Category"}</span>
-                    <span className="text-[#619d23] font-bold">৳{Number(cat.totalRevenue).toLocaleString()}</span>
+                    <span className="text-[color:var(--color-primary)] font-bold">৳{Number(cat.totalRevenue).toLocaleString()}</span>
                   </div>
                   <p className="text-[11px] text-gray-500">{cat.totalSold} items ordered</p>
                 </div>
@@ -413,7 +413,7 @@ export default function AnalyticsPage() {
 
           <Link
             href="/dashboard/admin/marketing"
-            className="text-xs font-bold text-[#619d23] hover:underline flex items-center gap-1"
+            className="text-xs font-bold text-[color:var(--color-primary)] hover:underline flex items-center gap-1"
           >
             Manage Pixels & Tokens &rarr;
           </Link>

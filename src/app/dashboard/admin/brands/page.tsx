@@ -52,7 +52,7 @@ const BrandsPage = () => {
                 </div>
                 <Link
                     href="/dashboard/admin/brands/new"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#5CAF90] text-white rounded-md font-semibold hover:bg-[#4A9A7D] transition-all shadow-md"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-semibold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md"
                 >
                     <FiPlus size={20} />
                     Create Brand
@@ -66,7 +66,7 @@ const BrandsPage = () => {
                     <input
                         type="text"
                         placeholder="Search brands..."
-                        className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] focus:bg-white transition-all text-sm"
+                        className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] focus:bg-white transition-all text-sm"
                         value={searchTerm}
                         onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
                     />
@@ -90,7 +90,7 @@ const BrandsPage = () => {
             <div className="bg-white rounded-md border border-gray-200 shadow-sm overflow-hidden">
                 {isLoading ? (
                     <div className="p-20 text-center text-gray-500">
-                        <div className="animate-spin w-10 h-10 border-4 border-[#5CAF90] border-t-transparent rounded-full mx-auto mb-4"></div>
+                        <div className="animate-spin w-10 h-10 border-4 border-[color:var(--color-primary)] border-t-transparent rounded-full mx-auto mb-4"></div>
                         <p>Loading brands...</p>
                     </div>
                 ) : brands.length > 0 ? (
@@ -179,7 +179,7 @@ const BrandsPage = () => {
                                                 <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <Link
                                                         href={`/dashboard/admin/brands/new?id=${brand._id}`}
-                                                        className="p-2 hover:bg-white hover:shadow-md rounded-md text-[#5CAF90] transition-all border border-transparent hover:border-gray-100"
+                                                        className="p-2 hover:bg-white hover:shadow-md rounded-md text-[color:var(--color-primary)] transition-all border border-transparent hover:border-gray-100"
                                                         title="Edit"
                                                     >
                                                         <FiEdit2 size={18} />
@@ -219,7 +219,7 @@ const BrandsPage = () => {
                                     <button
                                         onClick={() => setPage(p => p + 1)}
                                         disabled={page >= meta.totalPage}
-                                        className="px-4 py-2 text-sm bg-[#5CAF90] text-white rounded-md hover:bg-[#4A9A7D] disabled:opacity-40 transition-all"
+                                        className="px-4 py-2 text-sm bg-[color:var(--color-primary)] text-white rounded-md hover:bg-[color:var(--color-primary-dark)] disabled:opacity-40 transition-all"
                                     >
                                         Next
                                     </button>
@@ -236,7 +236,7 @@ const BrandsPage = () => {
                         <p className="text-gray-500 text-sm mt-1 max-w-xs mx-auto">Try adjusting your search or create a new brand to get started.</p>
                         <Link
                             href="/dashboard/admin/brands/new"
-                            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#5CAF90] text-white rounded-xl font-bold hover:bg-[#4A9A7D] transition-all"
+                            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-xl font-bold hover:bg-[color:var(--color-primary-dark)] transition-all"
                         >
                             <FiPlus size={20} />
                             Create Your First Brand

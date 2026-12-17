@@ -30,7 +30,7 @@ const ProductBasicInfo = ({
         <label className="text-sm font-semibold text-gray-700">Product Title *</label>
         <input
           type="text" name="name" required placeholder="Enter product name"
-          className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+          className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
           value={formData.name} onChange={onChange}
         />
       </div>
@@ -41,7 +41,7 @@ const ProductBasicInfo = ({
           <label className="text-sm font-semibold text-gray-700">Product Slug</label>
           <input
             type="text" name="slug" placeholder="product-url-slug"
-            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-xs font-mono"
+            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-xs font-mono"
             value={formData.slug} onChange={onChange}
           />
         </div>
@@ -52,7 +52,7 @@ const ProductBasicInfo = ({
             <label className="text-sm font-semibold text-gray-700">Brand</label>
             <select
               name="brandID"
-              className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+              className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
               value={formData.brandID} onChange={onChange}
             >
               <option value="nonebrand">None / No Brand</option>
@@ -69,7 +69,7 @@ const ProductBasicInfo = ({
         <label className="text-sm font-semibold text-gray-700">Category *</label>
         <select
           name="categoryID" required
-          className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+          className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
           value={formData.categoryID} onChange={onChange}
         >
           <option value="">Select Category</option>
@@ -85,7 +85,7 @@ const ProductBasicInfo = ({
           <label className="text-sm font-semibold text-gray-700">Short Description *</label>
           <input
             type="text" name="shortDescription" required placeholder="Short brief about product"
-            className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+            className="w-full px-4 py-2.5 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
             value={formData.shortDescription} onChange={onChange}
           />
         </div>
@@ -93,7 +93,7 @@ const ProductBasicInfo = ({
           <label className="text-sm font-semibold text-gray-700">Highlights (One per line)</label>
           <textarea
             rows={2} placeholder="Premium Quality&#10;100% Organic"
-            className="w-full px-4 py-2 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+            className="w-full px-4 py-2 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
             value={Array.isArray(formData.lowdown) ? formData.lowdown.join("\n") : ""}
             onChange={(e) => onLowdownChange(e.target.value.split("\n"))}
           />
@@ -105,7 +105,7 @@ const ProductBasicInfo = ({
         <label className="text-sm font-semibold text-gray-700">Tags</label>
         <div className="flex flex-wrap gap-2 p-3 border border-gray-200 rounded-md bg-white min-h-[44px]">
           {(formData.tags || []).map((tag: string, idx: number) => (
-            <span key={idx} className="flex items-center gap-1.5 px-3 py-1 bg-[#4F46E5]/10 text-[#4F46E5] text-xs font-semibold rounded-full">
+            <span key={idx} className="flex items-center gap-1.5 px-3 py-1 bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] text-xs font-semibold rounded-full">
               {tag}
               <button
                 type="button"
@@ -138,7 +138,7 @@ const ProductBasicInfo = ({
         <label className="text-sm font-semibold text-gray-700">Product Description</label>
         <textarea
           name="description" rows={6} placeholder="Write a detailed description..."
-          className="w-full px-4 py-3 bg-white border border-gray-200 rounded-md outline-none focus:border-[#4F46E5] transition-all text-sm"
+          className="w-full px-4 py-3 bg-white border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] transition-all text-sm"
           value={formData.description || ""} onChange={onChange}
         />
       </div>

@@ -38,7 +38,7 @@ import OrderEditModal from "./_components/OrderEditModal";
 import OrderDetailsModal from "./_components/OrderDetailsModal";
 import CreateOrderModal from "./_components/CreateOrderModal";
 
-const BRAND = "#5CAF90";
+const BRAND = "var(--color-primary)";
 
 // ---- These MUST mirror your Order model enums exactly (order.model.ts) ----
 const ORDER_STATUSES = [
@@ -352,7 +352,7 @@ export default function OrdersPage() {
           </button>
           <button
             className="px-5 py-2.5 text-white rounded-md text-sm font-semibold hover:opacity-90 transition-all shadow-md flex items-center gap-2"
-            style={{ backgroundColor: "#0f172a" }}
+            style={{ backgroundColor: "var(--color-primary)" }}
           >
             <FiDownload size={16} />
             Export
@@ -401,7 +401,7 @@ export default function OrdersPage() {
                   setSearch(e.target.value);
                   setPage(1);
                 }}
-                className="pl-9 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-1 focus:ring-[#5CAF90]/20 focus:border-[#5CAF90] focus:bg-white transition-all outline-none text-sm w-48"
+                className="pl-9 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-1 focus:ring-[color:var(--color-primary)]/20 focus:border-[color:var(--color-primary)] focus:bg-white transition-all outline-none text-sm w-48"
               />
             </div>
 
@@ -441,7 +441,7 @@ export default function OrdersPage() {
                 }`}
                 style={
                   statusFilter === pill.key
-                    ? { backgroundColor: "#0f172a" }
+                    ? { backgroundColor: "var(--color-primary)" }
                     : {}
                 }
               >
@@ -658,7 +658,7 @@ export default function OrdersPage() {
                           onChange={(e) =>
                             handleRiderAssign(order?._id, e.target.value)
                           }
-                          className="text-xs border border-gray-200 rounded-md px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#5CAF90] w-36"
+                          className="text-xs border border-gray-200 rounded-md px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] w-36"
                         >
                           <option value="">Unassigned</option>
                           {riders.map((r: any) => (
@@ -724,7 +724,7 @@ export default function OrdersPage() {
                           onChange={(e) =>
                             handleStatusUpdate(order?._id, e.target.value)
                           }
-                          className="text-xs border border-gray-200 rounded-md px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[#5CAF90] capitalize w-full min-w-[120px]"
+                          className="text-xs border border-gray-200 rounded-md px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] capitalize w-full min-w-[120px]"
                         >
                           {ORDER_STATUSES.map((s) => (
                             <option key={s} value={s} className="capitalize">
@@ -746,7 +746,7 @@ export default function OrdersPage() {
                           onChange={(e) =>
                             handlePaymentUpdate(order?._id, e.target.value)
                           }
-                          className="text-xs border border-gray-200 rounded-md px-2 py-1 mt-1 focus:outline-none focus:ring-1 focus:ring-[#5CAF90] capitalize w-full min-w-[110px]"
+                          className="text-xs border border-gray-200 rounded-md px-2 py-1 mt-1 focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)] capitalize w-full min-w-[110px]"
                         >
                           {PAYMENT_STATUSES.map((s) => (
                             <option key={s} value={s} className="capitalize">
@@ -818,7 +818,7 @@ export default function OrdersPage() {
                 setLimit(Number(e.target.value));
                 setPage(1);
               }}
-              className="border border-gray-200 rounded-md px-2 py-1 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-[#5CAF90]"
+              className="border border-gray-200 rounded-md px-2 py-1 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
             >
               {[10, 25, 50, 100].map((n) => (
                 <option key={n} value={n}>

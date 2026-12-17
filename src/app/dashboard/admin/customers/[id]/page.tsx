@@ -103,7 +103,7 @@ export default function CustomerProfilePage() {
         </p>
         <Link
           href="/dashboard/admin/customers"
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#5CAF90] text-white rounded-xl text-sm font-semibold hover:bg-[#4A9A7D] transition-all"
+          className="inline-flex items-center gap-2 px-5 py-2.5 bg-[color:var(--color-primary)] text-white rounded-xl text-sm font-semibold hover:bg-[color:var(--color-primary-dark)] transition-all"
         >
           <FiArrowLeft size={16} />
           Back to Customers
@@ -118,7 +118,7 @@ export default function CustomerProfilePage() {
       <div className="flex items-center justify-between">
         <Link
           href="/dashboard/admin/customers"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-[#5CAF90] transition-colors"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-gray-600 hover:text-[color:var(--color-primary)] transition-colors"
         >
           <FiArrowLeft size={16} />
           Back to Customers List
@@ -137,7 +137,7 @@ export default function CustomerProfilePage() {
                 className="w-20 h-20 rounded-2xl object-cover border-2 border-white shadow-md"
               />
             ) : (
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[#5CAF90] to-[#4A9A7D] text-white flex items-center justify-center font-bold text-3xl shadow-md">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-[color:var(--color-primary)] to-[color:var(--color-primary-dark)] text-white flex items-center justify-center font-bold text-3xl shadow-md">
                 {customer.firstName?.[0] || "C"}
                 {customer.lastName?.[0] || ""}
               </div>
@@ -177,7 +177,7 @@ export default function CustomerProfilePage() {
               <div className="flex items-center gap-5 mt-3 text-sm text-gray-600 flex-wrap">
                 <span
                   onClick={() => copyToClipboard(customer.email, "Email")}
-                  className="flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer transition-colors"
+                  className="flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer transition-colors"
                   title="Click to copy"
                 >
                   <FiMail size={15} className="text-gray-400" />
@@ -189,7 +189,7 @@ export default function CustomerProfilePage() {
                     onClick={() =>
                       copyToClipboard(customer.phoneNumber || customer.phone || "", "Phone")
                     }
-                    className="flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer transition-colors"
+                    className="flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer transition-colors"
                     title="Click to copy"
                   >
                     <FiPhone size={15} className="text-gray-400" />
@@ -249,11 +249,11 @@ export default function CustomerProfilePage() {
         <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
           <div className="flex items-center justify-between text-gray-500 mb-2">
             <span className="text-xs font-bold uppercase tracking-wider">Total Spend</span>
-            <div className="p-2.5 bg-emerald-50 text-[#5CAF90] rounded-xl">
+            <div className="p-2.5 bg-emerald-50 text-[color:var(--color-primary)] rounded-xl">
               <FiDollarSign size={18} />
             </div>
           </div>
-          <p className="text-3xl font-extrabold text-[#5CAF90]">
+          <p className="text-3xl font-extrabold text-[color:var(--color-primary)]">
             {formatCurrency(customer.totalSpent || 0)}
           </p>
           <p className="text-xs text-gray-400 mt-1">Lifetime Gross Revenue</p>
@@ -300,7 +300,7 @@ export default function CustomerProfilePage() {
             onClick={() => setActiveTab("orders")}
             className={`py-4 px-2 font-bold text-sm border-b-2 mr-6 transition-all ${
               activeTab === "orders"
-                ? "border-[#5CAF90] text-[#5CAF90]"
+                ? "border-[color:var(--color-primary)] text-[color:var(--color-primary)]"
                 : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
@@ -310,7 +310,7 @@ export default function CustomerProfilePage() {
             onClick={() => setActiveTab("address")}
             className={`py-4 px-2 font-bold text-sm border-b-2 mr-6 transition-all ${
               activeTab === "address"
-                ? "border-[#5CAF90] text-[#5CAF90]"
+                ? "border-[color:var(--color-primary)] text-[color:var(--color-primary)]"
                 : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
@@ -320,7 +320,7 @@ export default function CustomerProfilePage() {
             onClick={() => setActiveTab("account")}
             className={`py-4 px-2 font-bold text-sm border-b-2 transition-all ${
               activeTab === "account"
-                ? "border-[#5CAF90] text-[#5CAF90]"
+                ? "border-[color:var(--color-primary)] text-[color:var(--color-primary)]"
                 : "border-transparent text-gray-500 hover:text-gray-800"
             }`}
           >
@@ -394,7 +394,7 @@ export default function CustomerProfilePage() {
                           <td className="px-5 py-4 text-right">
                             <Link
                               href="/dashboard/admin/orders"
-                              className="text-xs font-semibold text-[#5CAF90] hover:underline inline-flex items-center gap-1"
+                              className="text-xs font-semibold text-[color:var(--color-primary)] hover:underline inline-flex items-center gap-1"
                             >
                               View in Orders <FiExternalLink size={12} />
                             </Link>
@@ -422,7 +422,7 @@ export default function CustomerProfilePage() {
                       className="border border-gray-200 rounded-2xl p-5 bg-gray-50/50 space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#5CAF90] bg-[#5CAF90]/10 px-2.5 py-1 rounded-md">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[color:var(--color-primary)] bg-[color:var(--color-primary)]/10 px-2.5 py-1 rounded-md">
                           {addr?.label || "Shipping Address"}
                         </span>
                         {idx === 0 && (

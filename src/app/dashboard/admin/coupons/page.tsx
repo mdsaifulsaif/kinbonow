@@ -50,7 +50,7 @@ const SelectionBox = ({
         <div className="space-y-2 border border-gray-100 rounded-md p-3 bg-gray-50/30">
             <div className="flex justify-between items-center">
                 <label className="text-xs font-bold text-gray-500 uppercase">{label}</label>
-                <span className="text-[10px] font-bold text-[#5CAF90] bg-green-50 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-[color:var(--color-primary)] bg-green-50 px-2 py-0.5 rounded-full">
                     {selectedIds.length} Selected
                 </span>
             </div>
@@ -59,7 +59,7 @@ const SelectionBox = ({
                 <input
                     type="text"
                     placeholder={`Search ${label.toLowerCase()}...`}
-                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded outline-none focus:ring-1 focus:ring-[#5CAF90]"
+                    className="w-full pl-8 pr-3 py-1.5 text-xs bg-white border border-gray-200 rounded outline-none focus:ring-1 focus:ring-[color:var(--color-primary)]"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                 />
@@ -76,7 +76,7 @@ const SelectionBox = ({
                                 type="checkbox"
                                 checked={selectedIds.includes(item._id)}
                                 onChange={() => onToggle(item._id)}
-                                className="w-3.5 h-3.5 text-[#5CAF90] border-gray-300 rounded focus:ring-0"
+                                className="w-3.5 h-3.5 text-[color:var(--color-primary)] border-gray-300 rounded focus:ring-0"
                             />
                             <span className="text-xs text-gray-700 truncate">{item.name || item.title}</span>
                         </label>
@@ -198,7 +198,7 @@ const CouponModal = ({
                             <input
                                 name="code"
                                 type="text"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-bold uppercase"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-bold uppercase"
                                 placeholder="MEGA2024"
                                 value={formData.code}
                                 onChange={handleChange}
@@ -209,7 +209,7 @@ const CouponModal = ({
                             <input
                                 name="name"
                                 type="text"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 placeholder="Summer Sale"
                                 value={formData.name}
                                 onChange={handleChange}
@@ -221,7 +221,7 @@ const CouponModal = ({
                         <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Description</label>
                         <textarea
                             name="description"
-                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium h-20 resize-none"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium h-20 resize-none"
                             placeholder="Get 20% off on all items..."
                             value={formData.description}
                             onChange={handleChange}
@@ -244,7 +244,7 @@ const CouponModal = ({
                                         type="button"
                                         onClick={() => setFormData(prev => ({ ...prev, applicableTo: option.id }))}
                                         className={`flex flex-col items-center justify-center p-2.5 rounded-md border transition-all gap-1.5 text-center ${formData.applicableTo === option.id
-                                                ? 'bg-green-50 border-[#5CAF90] text-[#5CAF90] shadow-sm'
+                                                ? 'bg-green-50 border-[color:var(--color-primary)] text-[color:var(--color-primary)] shadow-sm'
                                                 : 'bg-white border-gray-200 text-gray-500 hover:border-gray-300'
                                             }`}
                                     >
@@ -294,7 +294,7 @@ const CouponModal = ({
                             <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Discount Type</label>
                             <select
                                 name="discountType"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.discountType}
                                 onChange={handleChange}
                             >
@@ -307,7 +307,7 @@ const CouponModal = ({
                             <input
                                 name="discountValue"
                                 type="number"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.discountValue}
                                 onChange={handleChange}
                             />
@@ -320,7 +320,7 @@ const CouponModal = ({
                             <input
                                 name="minPurchase"
                                 type="number"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.minPurchase}
                                 onChange={handleChange}
                             />
@@ -330,7 +330,7 @@ const CouponModal = ({
                             <input
                                 name="maxDiscount"
                                 type="number"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 disabled={formData.discountType !== 'percentage'}
                                 value={formData.maxDiscount}
                                 onChange={handleChange}
@@ -344,7 +344,7 @@ const CouponModal = ({
                             <input
                                 name="startDate"
                                 type="date"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.startDate}
                                 onChange={handleChange}
                             />
@@ -354,7 +354,7 @@ const CouponModal = ({
                             <input
                                 name="endDate"
                                 type="date"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.endDate}
                                 onChange={handleChange}
                             />
@@ -367,7 +367,7 @@ const CouponModal = ({
                             <input
                                 name="usageLimit"
                                 type="number"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 placeholder="0 for unlimited"
                                 value={formData.usageLimit}
                                 onChange={handleChange}
@@ -378,7 +378,7 @@ const CouponModal = ({
                             <input
                                 name="usagePerUser"
                                 type="number"
-                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium"
+                                className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium"
                                 value={formData.usagePerUser}
                                 onChange={handleChange}
                             />
@@ -392,7 +392,7 @@ const CouponModal = ({
                             id="isActive"
                             checked={formData.isActive}
                             onChange={(e) => setFormData(prev => ({ ...prev, isActive: e.target.checked }))}
-                            className="w-4 h-4 text-[#5CAF90] rounded focus:ring-0"
+                            className="w-4 h-4 text-[color:var(--color-primary)] rounded focus:ring-0"
                         />
                         <label htmlFor="isActive" className="text-sm font-semibold text-gray-700">Coupon is Active</label>
                     </div>
@@ -401,7 +401,7 @@ const CouponModal = ({
                     <button onClick={onClose} className="px-4 py-2 text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">Cancel</button>
                     <button
                         onClick={() => onSubmit(formData)}
-                        className="px-6 py-2 bg-[#5CAF90] text-white rounded-md text-sm font-bold shadow-md hover:bg-[#4A9A7D] transition-all"
+                        className="px-6 py-2 bg-[color:var(--color-primary)] text-white rounded-md text-sm font-bold shadow-md hover:bg-[color:var(--color-primary-dark)] transition-all"
                     >
                         {editingCoupon ? 'Update Coupon' : 'Create Coupon'}
                     </button>
@@ -479,7 +479,7 @@ export default function CouponsPage() {
                     </button>
                     <button
                         onClick={handleCreate}
-                        className="px-4 py-2.5 bg-[#5CAF90] text-white rounded-md text-sm font-semibold hover:bg-[#4A9A7D] flex items-center gap-2 transition-all shadow-sm"
+                        className="px-4 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md text-sm font-semibold hover:bg-[color:var(--color-primary-dark)] flex items-center gap-2 transition-all shadow-sm"
                     >
                         <FiPlus size={16} />
                         Add Coupon
@@ -494,7 +494,7 @@ export default function CouponsPage() {
                     <input
                         type="text"
                         placeholder="Search by code or name..."
-                        className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none"
+                        className="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
                     />
@@ -530,7 +530,7 @@ export default function CouponsPage() {
                                     <tr key={coupon._id} className="hover:bg-gray-50/50">
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-10 h-10 rounded-md bg-green-50 flex items-center justify-center text-[#5CAF90]">
+                                                <div className="w-10 h-10 rounded-md bg-green-50 flex items-center justify-center text-[color:var(--color-primary)]">
                                                     <FiTag size={20} />
                                                 </div>
                                                 <div>

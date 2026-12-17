@@ -1,43 +1,65 @@
 @import "tailwindcss";
 
-/* ===== Typography ===== */
-html,
-body,
-button,
-input,
-select,
-textarea {
-  font-family: var(--font-family, "Poppins", sans-serif);
+/* ===== Site (MojutMart) design এর palette — dashboard ও একই রঙে =====
+   Tailwind এর gray/green/emerald রংগুলো site এর উষ্ণ cream/sand আর গাঢ় সবুজে বদলানো,
+   তাই প্রতিটা page আলাদা করে না বদলেও সব একই design এ আসে। */
+@theme {
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --color-gray-50: #F6F3EC;
+  --color-gray-100: #EFEBE1;
+  --color-gray-200: #E3DFD3;
+  --color-gray-300: #CFC9B8;
+  --color-gray-400: #8E9488;
+  --color-gray-500: #5C645B;
+  --color-gray-600: #3E4A41;
+  --color-gray-700: #2C3A31;
+  --color-gray-800: #1F2D25;
+  --color-gray-900: #17261E;
+
+  --color-green-50: #EEF2E8;
+  --color-green-100: #E6EBDD;
+  --color-green-200: #CBD8C3;
+  --color-green-300: #B8CDB9;
+  --color-green-400: #6E9A7E;
+  --color-green-500: #2F6B50;
+  --color-green-600: #1F4D3A;
+  --color-green-700: #17382B;
+  --color-green-800: #122C22;
+  --color-green-900: #0D2119;
+
+  --color-emerald-50: #EEF2E8;
+  --color-emerald-100: #E6EBDD;
+  --color-emerald-200: #CBD8C3;
+  --color-emerald-300: #B8CDB9;
+  --color-emerald-400: #6E9A7E;
+  --color-emerald-500: #2F6B50;
+  --color-emerald-600: #1F4D3A;
+  --color-emerald-700: #17382B;
+  --color-emerald-800: #122C22;
+  --color-emerald-900: #0D2119;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading, var(--font-family, "Poppins", sans-serif));
-}
 
 /* ===== CSS Variables System for Theme Customization ===== */
 :root {
   /* Colors - Can be customized from admin */
-  /* --color-primary: #199e75; */
-  --color-primary: #619d23;
-  --color-secondary: #4B5966;
-  --color-accent: #FF6B6B;
-  --color-background: #FFFFFF;
-  --color-surface: #F8FAFC;
-  --color-text-primary: #1E293B;
-  --color-text-secondary: #4B5966;
-  --color-text-muted: #94A3B8;
+  --color-primary: #1F4D3A;
+  --color-primary-dark: #17382B;
+  --color-secondary: #3E4A41;
+  --color-accent: #9A3F1B;
+  --color-background: #F6F3EC;
+  --color-surface: #EBE6D9;
+  --color-text-primary: #17261E;
+  --color-text-secondary: #3E4A41;
+  --color-text-muted: #5C645B;
   --color-success: #22C55E;
   --color-warning: #F59E0B;
   --color-error: #EF4444;
 
   /* Typography */
-  --font-family: 'Poppins', sans-serif;
-  --font-heading: 'Poppins', sans-serif;
+  --font-family: var(--font-jakarta), 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-heading: var(--font-family);
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
@@ -152,32 +174,40 @@ h6 {
 }
 
 .input:focus-within {
-  border-color: #5CAF90;
-  box-shadow: 0 0 0 2px rgba(92, 175, 144, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(31, 77, 58, 0.15);
 }
 
-/* ===== Scrollbar ===== */
+/* ===== Scrollbar — সরু, হালকা, site এর রঙে ===== */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #CFC9B8 transparent;
+}
+
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
+  background: #CFC9B8;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #8E9488;
+  background-clip: padding-box;
 }
 
 /* ===== Selection ===== */
 ::selection {
-  background-color: #5CAF90;
+  background-color: var(--color-primary);
   color: white;
 }
 
@@ -322,7 +352,7 @@ h6 {
   border-radius: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: #8E9488;
 }
 /* ===== Admin sidebar scrollbar (dark, thin, shows on hover) ===== */
 .adm-side-scroll {
@@ -330,7 +360,7 @@ h6 {
   scrollbar-color: transparent transparent;
 }
 .adm-side-scroll:hover {
-  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  scrollbar-color: #CFC9B8 transparent;
 }
 .adm-side-scroll::-webkit-scrollbar {
   width: 6px;
@@ -343,8 +373,8 @@ h6 {
   border-radius: 999px;
 }
 .adm-side-scroll:hover::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: #CFC9B8;
 }
 .adm-side-scroll:hover::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: #8E9488;
 }

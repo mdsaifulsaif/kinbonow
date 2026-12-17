@@ -139,7 +139,7 @@ const RidersPage = () => {
           <input
             type="text"
             placeholder="Search by name or phone..."
-            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] focus:bg-white transition-all text-sm"
+            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] focus:bg-white transition-all text-sm"
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
@@ -155,7 +155,7 @@ const RidersPage = () => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[#5CAF90] outline-none"
+            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[color:var(--color-primary)] outline-none"
           >
             <option value="">All Status</option>
             <option value="online">Online</option>
@@ -168,7 +168,7 @@ const RidersPage = () => {
               setSelectedArea(e.target.value);
               setPage(1);
             }}
-            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[#5CAF90] outline-none"
+            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[color:var(--color-primary)] outline-none"
           >
             <option value="">All Areas</option>
             {areas.map((area: any) => (
@@ -345,7 +345,7 @@ const RidersPage = () => {
                     key={area._id}
                     className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl mb-3"
                   >
-                    <FiMapPin className="text-[#5CAF90]" size={20} />
+                    <FiMapPin className="text-[color:var(--color-primary)]" size={20} />
                     <span className="font-medium text-gray-800">
                       {area.name}
                     </span>

@@ -66,7 +66,7 @@ export default function SubscriptionPackagesAdminPage() {
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-xl bg-[#619d23]/10 text-[#619d23]">
+            <span className="p-2 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)]">
               <FiBox size={22} />
             </span>
             <div>
@@ -88,7 +88,7 @@ export default function SubscriptionPackagesAdminPage() {
           </button>
           <Link
             href="/dashboard/admin/subscriptions/packages/new"
-            className="flex items-center gap-2 px-4 py-2.5 bg-[#619d23] hover:bg-[#52861c] text-white rounded-xl font-bold text-sm shadow-sm transition-all"
+            className="flex items-center gap-2 px-4 py-2.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl font-bold text-sm shadow-sm transition-all"
           >
             <FiPlus size={18} />
             Add New Package
@@ -99,7 +99,7 @@ export default function SubscriptionPackagesAdminPage() {
       {/* Stats row */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-4 rounded-2xl border border-gray-100 shadow-xs flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#619d23]/10 text-[#619d23] flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-xl bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] flex items-center justify-center font-bold">
             <FiBox />
           </div>
           <div>
@@ -202,7 +202,7 @@ export default function SubscriptionPackagesAdminPage() {
 
                     {/* Box Category */}
                     <td className="px-6 py-4">
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#619d23]/10 text-[#619d23] border border-[#619d23]/20">
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] border border-[color:var(--color-primary)]/20">
                         {pkg.category || pkg.boxType || "General"}
                       </span>
                     </td>
@@ -211,7 +211,7 @@ export default function SubscriptionPackagesAdminPage() {
                     <td className="px-6 py-4">
                       <div>
                         <div className="flex items-baseline gap-1.5">
-                          <span className="font-extrabold text-[#619d23]">৳{pkg.subscriptionPrice}</span>
+                          <span className="font-extrabold text-[color:var(--color-primary)]">৳{pkg.subscriptionPrice}</span>
                           <span className="text-xs text-gray-400 line-through">৳{pkg.regularPrice}</span>
                         </div>
                         <span className="text-[10px] text-red-600 font-bold block">

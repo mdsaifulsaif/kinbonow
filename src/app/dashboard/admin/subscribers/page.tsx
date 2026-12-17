@@ -181,7 +181,7 @@ export default function SubscribersPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#5CAF90]/10 flex items-center justify-center text-[#5CAF90] shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-[color:var(--color-primary)]/10 flex items-center justify-center text-[color:var(--color-primary)] shadow-sm">
               <FiMail size={24} />
             </div>
             <div>
@@ -198,7 +198,7 @@ export default function SubscribersPage() {
         <div className="flex items-center gap-2.5 flex-wrap self-stretch md:self-auto">
           <button
             onClick={handleCopyAllActiveEmails}
-            className="px-4 py-2.5 bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-[#5CAF90] border border-gray-200 rounded-xl text-sm font-semibold transition-all shadow-sm flex items-center gap-2"
+            className="px-4 py-2.5 bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-[color:var(--color-primary)] border border-gray-200 rounded-xl text-sm font-semibold transition-all shadow-sm flex items-center gap-2"
             title="Copy all active subscriber emails separated by commas"
           >
             <FiSend size={15} />
@@ -211,14 +211,14 @@ export default function SubscribersPage() {
           >
             <FiRefreshCw
               size={16}
-              className={isFetching || isStatsLoading ? "animate-spin text-[#5CAF90]" : ""}
+              className={isFetching || isStatsLoading ? "animate-spin text-[color:var(--color-primary)]" : ""}
             />
             <span>Refresh</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm"
+            className="px-4 py-2.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm"
           >
             <FiDownload size={16} />
             <span>Export CSV</span>
@@ -263,7 +263,7 @@ export default function SubscribersPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
+              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
             />
             {search && (
               <button
@@ -283,7 +283,7 @@ export default function SubscribersPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
+              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
             >
               <option value="all">All Subscribers</option>
               <option value="active">Active Only</option>
@@ -348,7 +348,7 @@ export default function SubscribersPage() {
                     {/* Subscriber email & initial avatar */}
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#5CAF90] to-[#4A9A7D] text-white flex items-center justify-center font-bold text-sm shadow-xs uppercase">
+                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[color:var(--color-primary)] to-[color:var(--color-primary-dark)] text-white flex items-center justify-center font-bold text-sm shadow-xs uppercase">
                           {item.email?.[0] || "S"}
                         </div>
                         <div>
@@ -356,7 +356,7 @@ export default function SubscribersPage() {
                             <span className="font-bold text-gray-900 text-sm">{item.email}</span>
                             <button
                               onClick={() => copyToClipboard(item.email, "Email")}
-                              className="text-gray-400 hover:text-[#5CAF90] transition-colors p-1"
+                              className="text-gray-400 hover:text-[color:var(--color-primary)] transition-colors p-1"
                               title="Copy email"
                             >
                               {copiedEmail === item.email ? (

@@ -248,7 +248,7 @@ export default function CustomersPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#5CAF90]/10 flex items-center justify-center text-[#5CAF90] shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-[color:var(--color-primary)]/10 flex items-center justify-center text-[color:var(--color-primary)] shadow-sm">
               <FiUsers size={24} />
             </div>
             <div>
@@ -295,14 +295,14 @@ export default function CustomersPage() {
           >
             <FiRefreshCw
               size={16}
-              className={isCustomersFetching || isStatsLoading ? "animate-spin text-[#5CAF90]" : ""}
+              className={isCustomersFetching || isStatsLoading ? "animate-spin text-[color:var(--color-primary)]" : ""}
             />
             <span>Refresh</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm shadow-[#5CAF90]/20"
+            className="px-4 py-2.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm shadow-[color:var(--color-primary)]/20"
           >
             <FiDownload size={16} />
             <span>Export CSV</span>
@@ -349,7 +349,7 @@ export default function CustomersPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
+              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
             />
             {search && (
               <button
@@ -369,7 +369,7 @@ export default function CustomersPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
+              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
             >
               <option value="all">All Status</option>
               <option value="active">Active Only</option>
@@ -385,7 +385,7 @@ export default function CustomersPage() {
                 setVerifiedFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
+              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
             >
               <option value="all">All Verification</option>
               <option value="verified">Verified Email</option>
@@ -402,7 +402,7 @@ export default function CustomersPage() {
                 setSortBy(sb);
                 setSortOrder(so as "asc" | "desc");
               }}
-              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
+              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
             >
               <option value="createdAt:desc">Sort: Newest First</option>
               <option value="createdAt:asc">Sort: Oldest First</option>
@@ -507,7 +507,7 @@ export default function CustomersPage() {
                           />
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <p className="font-bold text-gray-900 text-sm group-hover:text-[#5CAF90] transition-colors">
+                              <p className="font-bold text-gray-900 text-sm group-hover:text-[color:var(--color-primary)] transition-colors">
                                 {customer.firstName} {customer.lastName}
                               </p>
                               {customer.isVerified && (
@@ -528,7 +528,7 @@ export default function CustomersPage() {
                         <div className="space-y-1">
                           <p
                             onClick={() => copyToClipboard(customer.email, "Email")}
-                            className="text-xs text-gray-700 flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer"
+                            className="text-xs text-gray-700 flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer"
                             title="Click to copy email"
                           >
                             <FiMail size={13} className="text-gray-400" />
@@ -539,7 +539,7 @@ export default function CustomersPage() {
                               onClick={() =>
                                 copyToClipboard(customer.phoneNumber || customer.phone || "", "Phone")
                               }
-                              className="text-xs text-gray-500 flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer"
+                              className="text-xs text-gray-500 flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer"
                               title="Click to copy phone"
                             >
                               <FiPhone size={13} className="text-gray-400" />
@@ -552,7 +552,7 @@ export default function CustomersPage() {
                       {/* Location */}
                       <td className="px-6 py-4">
                         <p className="text-xs text-gray-700 flex items-center gap-1.5 font-medium">
-                          <FiMapPin size={13} className="text-[#5CAF90]" />
+                          <FiMapPin size={13} className="text-[color:var(--color-primary)]" />
                           {customer.shippingAddress?.city ||
                             customer.addresses?.[0]?.city ||
                             customer.shippingAddress?.district ||
@@ -567,7 +567,7 @@ export default function CustomersPage() {
                             <FiShoppingBag size={13} className="text-blue-500" />
                             {customer.totalOrders || 0} Orders
                           </div>
-                          <p className="text-xs font-extrabold text-[#5CAF90] mt-0.5">
+                          <p className="text-xs font-extrabold text-[color:var(--color-primary)] mt-0.5">
                             {formatCurrency(customer.totalSpent || 0)}
                           </p>
                         </div>
@@ -607,7 +607,7 @@ export default function CustomersPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => setSelectedCustomerId(customer._id)}
-                            className="p-2 bg-gray-50 hover:bg-emerald-50 text-gray-600 hover:text-[#5CAF90] border border-gray-200 hover:border-[#5CAF90]/30 rounded-xl transition-all shadow-xs"
+                            className="p-2 bg-gray-50 hover:bg-emerald-50 text-gray-600 hover:text-[color:var(--color-primary)] border border-gray-200 hover:border-[color:var(--color-primary)]/30 rounded-xl transition-all shadow-xs"
                             title="Quick View Profile"
                           >
                             <FiEye size={15} />
@@ -791,7 +791,7 @@ export default function CustomersPage() {
                         <p className="text-[11px] text-gray-400 font-semibold uppercase tracking-wider">
                           Total Spent
                         </p>
-                        <p className="text-lg font-bold text-[#5CAF90] mt-0.5">
+                        <p className="text-lg font-bold text-[color:var(--color-primary)] mt-0.5">
                           {formatCurrency(customer.totalSpent || 0)}
                         </p>
                       </div>
@@ -802,7 +802,7 @@ export default function CustomersPage() {
                   <div className="pt-4 border-t border-gray-100 flex items-center gap-2">
                     <button
                       onClick={() => setSelectedCustomerId(customer._id)}
-                      className="flex-1 py-2 bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-[#5CAF90] border border-gray-200 hover:border-[#5CAF90]/30 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs"
+                      className="flex-1 py-2 bg-gray-50 hover:bg-emerald-50 text-gray-700 hover:text-[color:var(--color-primary)] border border-gray-200 hover:border-[color:var(--color-primary)]/30 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 transition-all shadow-xs"
                     >
                       <FiEye size={14} />
                       View Profile

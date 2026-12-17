@@ -106,7 +106,7 @@ export default function CustomerDetailsModal({
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#5CAF90]/10 flex items-center justify-center text-[#5CAF90]">
+            <div className="w-10 h-10 rounded-xl bg-[color:var(--color-primary)]/10 flex items-center justify-center text-[color:var(--color-primary)]">
               <FiUser size={20} />
             </div>
             <div>
@@ -141,7 +141,7 @@ export default function CustomerDetailsModal({
               <p className="text-gray-700 font-semibold">Failed to load customer profile</p>
               <button
                 onClick={() => refetch()}
-                className="mt-4 px-4 py-2 bg-[#5CAF90] text-white rounded-lg text-sm font-medium"
+                className="mt-4 px-4 py-2 bg-[color:var(--color-primary)] text-white rounded-lg text-sm font-medium"
               >
                 Try Again
               </button>
@@ -159,7 +159,7 @@ export default function CustomerDetailsModal({
                         className="w-16 h-16 rounded-2xl object-cover border-2 border-white shadow-md"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[#5CAF90] to-[#4A9A7D] text-white flex items-center justify-center font-bold text-2xl shadow-md">
+                      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-[color:var(--color-primary)] to-[color:var(--color-primary-dark)] text-white flex items-center justify-center font-bold text-2xl shadow-md">
                         {customer.firstName?.[0] || "U"}
                         {customer.lastName?.[0] || ""}
                       </div>
@@ -199,7 +199,7 @@ export default function CustomerDetailsModal({
                       <div className="flex items-center gap-4 mt-2 text-sm text-gray-600 flex-wrap">
                         <span
                           onClick={() => copyToClipboard(customer.email, "Email")}
-                          className="flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer transition-colors"
+                          className="flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer transition-colors"
                           title="Click to copy"
                         >
                           <FiMail size={14} className="text-gray-400" />
@@ -211,7 +211,7 @@ export default function CustomerDetailsModal({
                             onClick={() =>
                               copyToClipboard(customer.phoneNumber || customer.phone || "", "Phone")
                             }
-                            className="flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer transition-colors"
+                            className="flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer transition-colors"
                             title="Click to copy"
                           >
                             <FiPhone size={14} className="text-gray-400" />
@@ -271,11 +271,11 @@ export default function CustomerDetailsModal({
                 <div className="bg-white border border-gray-100 p-4 rounded-xl shadow-sm hover:shadow transition-shadow">
                   <div className="flex items-center justify-between text-gray-500 mb-2">
                     <span className="text-xs font-semibold uppercase tracking-wider">Total Spent</span>
-                    <div className="p-2 bg-emerald-50 text-[#5CAF90] rounded-lg">
+                    <div className="p-2 bg-emerald-50 text-[color:var(--color-primary)] rounded-lg">
                       <FiDollarSign size={16} />
                     </div>
                   </div>
-                  <p className="text-2xl font-bold text-[#5CAF90]">
+                  <p className="text-2xl font-bold text-[color:var(--color-primary)]">
                     {formatCurrency(customer.totalSpent || 0)}
                   </p>
                   <p className="text-xs text-gray-400 mt-1">Lifetime Value</p>
@@ -315,7 +315,7 @@ export default function CustomerDetailsModal({
               {/* Address Section */}
               <div className="bg-white border border-gray-100 rounded-xl p-5 shadow-sm">
                 <h4 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2 mb-3">
-                  <FiMapPin className="text-[#5CAF90]" />
+                  <FiMapPin className="text-[color:var(--color-primary)]" />
                   Shipping Address
                 </h4>
                 {customer.shippingAddress || (customer.addresses && customer.addresses[0]) ? (
@@ -354,12 +354,12 @@ export default function CustomerDetailsModal({
               <div className="bg-white border border-gray-100 rounded-xl shadow-sm overflow-hidden">
                 <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
                   <h4 className="text-sm font-bold text-gray-800 uppercase tracking-wider flex items-center gap-2">
-                    <FiShoppingBag className="text-[#5CAF90]" />
+                    <FiShoppingBag className="text-[color:var(--color-primary)]" />
                     Order History ({customer.orders?.length || 0})
                   </h4>
                   <Link
                     href={`/dashboard/admin/orders`}
-                    className="text-xs text-[#5CAF90] hover:underline flex items-center gap-1 font-semibold"
+                    className="text-xs text-[color:var(--color-primary)] hover:underline flex items-center gap-1 font-semibold"
                   >
                     All Orders <FiExternalLink size={12} />
                   </Link>

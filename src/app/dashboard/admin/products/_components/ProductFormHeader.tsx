@@ -46,7 +46,7 @@ const ProductFormHeader = ({ isEditing, status, isCreating, isUpdating, onSubmit
           type="button"
           onClick={onSubmit}
           disabled={isCreating || isUpdating}
-          className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-2.5 bg-[#4F46E5] text-white rounded-md font-semibold hover:bg-[#4338CA] transition-all shadow-md disabled:opacity-50"
+          className="flex-1 sm:flex-none flex items-center justify-center gap-2 px-8 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-semibold hover:bg-[#4338CA] transition-all shadow-md disabled:opacity-50"
         >
           <FiSave size={20} />
           {isCreating || isUpdating ? "Processing..." : isEditing ? "Update Product" : "Release Product"}

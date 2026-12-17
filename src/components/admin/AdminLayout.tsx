@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
 import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiImage, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
+import { useGetStoreSettingsQuery } from "@/redux/api/settingsApi";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -94,7 +95,7 @@ const menuItems = [
   { name: "Customers", href: "/dashboard/admin/customers", icon: FiUsers, badge: null as string | null },
   { name: "Subscribers", href: "/dashboard/admin/subscribers", icon: FiMail, badge: null as string | null },
   { name: "Payments", href: "/dashboard/admin/payments", icon: FiCreditCard, badge: null as string | null },
-  { name: "Reviews", href: "/dashboard/admin/reviews", icon: FiStar, badge: "5", badgeColor: "bg-yellow-500" },
+  { name: "Reviews", href: "/dashboard/admin/reviews", icon: FiStar, badge: null as string | null },
   { name: "Coupons", href: "/dashboard/admin/coupons", icon: FiTag, badge: null as string | null },
   { name: "Home Page", href: "/dashboard/admin/home-sections", icon: FiLayout, badge: null as string | null },
   { name: "Hero Banners", href: "/dashboard/admin/banners", icon: FiImage, badge: null as string | null },
@@ -120,6 +121,9 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
   // ✅ hardcoded state এর বদলে real socket notification hook
   const { isConnected, notifications, unreadCount, markAsRead, markAllAsRead } = useSocket();
+  const { data: storeRes } = useGetStoreSettingsQuery();
+  const store = storeRes?.data;
+  const siteName = store?.siteName || "ShodaiBari";
 
   useEffect(() => {
     setIsMounted(true);
@@ -193,56 +197,58 @@ const handleLogout = async () => {
   // মাউন্ট না হওয়া পর্যন্ত কিছু রেন্ডার করবেন না (hydration-safe)
   if (!isMounted) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--color-background)] flex items-center justify-center">
         <div className="animate-pulse text-gray-400">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-[var(--color-background)]">
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
+          className="fixed inset-0 bg-[#17261E]/50 backdrop-blur-sm z-40 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
 
       {/* Sidebar */}
       <aside
-        className={`fixed top-0 left-0 z-50 h-full bg-[#1E293B] text-white transition-all duration-300 ease-in-out ${
+        className={`fixed top-0 left-0 z-50 h-full flex flex-col bg-white text-gray-900 border-r border-gray-200 transition-all duration-300 ease-in-out ${
           sidebarOpen ? "w-72" : "w-20"
         } ${mobileMenuOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}
       >
-        <div className="h-16 flex items-center justify-between px-4 border-b border-gray-700/50">
-          {sidebarOpen && (
-            <Link href="/dashboard/admin" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary)] flex items-center justify-center font-bold text-lg shadow-md">
-                S
-              </div>
-              <div>
-                <span className="font-bold text-lg">ShodaiBari</span>
-                <p className="text-xs text-gray-400">Admin Panel</p>
-              </div>
+        <div className={`relative h-20 shrink-0 flex items-center border-b border-gray-200 ${sidebarOpen ? "justify-between px-5" : "justify-center px-2"}`}>
+          {sidebarOpen ? (
+            <Link href="/dashboard/admin" className="flex items-center min-w-0" aria-label={`${siteName} dashboard`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={store?.logo || "/images/logo.png"} alt={siteName} className="h-11 w-auto max-w-[170px] object-contain" />
+            </Link>
+          ) : (
+            <Link href="/dashboard/admin" aria-label={`${siteName} dashboard`} className="hidden lg:flex w-11 h-11 rounded-2xl bg-gray-100 items-center justify-center overflow-hidden">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={store?.favicon || "/images/icon.png"} alt="" className="w-7 h-7 object-contain" />
             </Link>
           )}
           <button
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="hidden lg:flex p-2 hover:bg-white/10 rounded-md transition-colors"
+            aria-label={sidebarOpen ? "Collapse sidebar" : "Expand sidebar"}
+            className={`hidden lg:flex p-2 rounded-full text-gray-500 hover:bg-gray-100 hover:text-gray-900 transition-colors ${sidebarOpen ? "" : "absolute -right-4 top-6 bg-white border border-gray-200 shadow-sm"}`}
           >
-            <FiMenu size={20} />
+            <FiMenu size={18} />
           </button>
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-2 hover:bg-white/10 rounded-md"
+            aria-label="Close menu"
+            className="lg:hidden p-2 rounded-full text-gray-500 hover:bg-gray-100"
           >
             <FiX size={20} />
           </button>
         </div>
 
-        <nav className="adm-side-scroll p-4 space-y-1 overflow-y-auto h-[calc(100vh-10rem)]">
+        <nav className="adm-side-scroll flex-1 min-h-0 p-3 space-y-1 overflow-y-auto">
           {sidebarOpen && (
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-4 mb-3">Main Menu</p>
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-[.1em] px-4 mt-1 mb-2">Main menu</p>
           )}
 
           {menuItems.map((item) => {
@@ -260,20 +266,21 @@ const handleLogout = async () => {
                       setExpandedMenu(isExpanded ? null : item.name);
                     }
                   }}
-                  className={`flex items-center justify-between px-4 py-3 rounded-md transition-all duration-200 ${
-                    active ? "bg-[var(--color-primary)] text-white shadow-md shadow-[color:var(--color-primary)]/25" : "text-gray-300 hover:bg-white/10 hover:text-white"
+                  title={sidebarOpen ? undefined : item.name}
+                  className={`flex items-center justify-between px-4 py-2.5 rounded-full transition-colors duration-200 ${
+                    active ? "bg-[var(--color-primary)] text-[#F6F3EC]" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <item.icon size={20} />
-                    {sidebarOpen && <span className="font-medium">{item.name}</span>}
+                    <item.icon size={19} />
+                    {sidebarOpen && <span className="font-medium text-[15px]">{item.name}</span>}
                   </div>
                   {sidebarOpen && (
                     <div className="flex items-center gap-2">
                       {item.badge && (
                         <span
                           className={`px-2 py-0.5 text-xs font-bold rounded-full ${
-                            (item as any).badgeColor || "bg-gray-600"
+                            active ? "bg-white/20 text-white" : `${(item as any).badgeColor || "bg-gray-600"} text-white`
                           }`}
                         >
                           {item.badge}
@@ -290,15 +297,15 @@ const handleLogout = async () => {
                 </Link>
 
                 {hasSubmenu && isExpanded && sidebarOpen && (
-                  <div className="mt-1 ml-4 pl-4 border-l border-gray-700 space-y-1">
+                  <div className="mt-1 ml-6 pl-3 border-l border-gray-200 space-y-0.5">
                     {(item as any).submenu.map((sub: any) => (
                       <Link
                         key={sub.name}
                         href={sub.href}
-                        className={`block px-4 py-2 rounded-md text-sm transition-colors ${
+                        className={`block px-4 py-2 rounded-full text-sm transition-colors ${
                           pathname === sub.href
-                            ? "text-[var(--color-primary)] bg-[var(--color-primary)]/10"
-                            : "text-gray-400 hover:text-white hover:bg-white/5"
+                            ? "text-[var(--color-primary)] bg-green-100 font-semibold"
+                            : "text-gray-500 hover:text-gray-900 hover:bg-gray-100"
                         }`}
                       >
                         {sub.name}
@@ -311,7 +318,7 @@ const handleLogout = async () => {
           })}
 
           {sidebarOpen && (
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-4 mt-8 mb-3">Settings</p>
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-[.1em] px-4 mt-6 mb-2">Settings</p>
           )}
 
           {settingsItems.map((item) => {
@@ -320,23 +327,25 @@ const handleLogout = async () => {
               <Link
                 key={item.name}
                 href={item.href}
-                className={`flex items-center gap-3 px-4 py-3 rounded-md transition-all duration-200 ${
-                  active ? "bg-white/10 text-white" : "text-gray-400 hover:bg-white/5 hover:text-white"
+                title={sidebarOpen ? undefined : item.name}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-full transition-colors duration-200 ${
+                  active ? "bg-[var(--color-primary)] text-[#F6F3EC]" : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
                 }`}
               >
-                <item.icon size={20} />
-                {sidebarOpen && <span className="font-medium">{item.name}</span>}
+                <item.icon size={19} />
+                {sidebarOpen && <span className="font-medium text-[15px]">{item.name}</span>}
               </Link>
             );
           })}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700/50 bg-[#1E293B]">
+        <div className="shrink-0 p-3 border-t border-gray-200">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-3 rounded-md text-gray-300 hover:bg-red-500/20 hover:text-red-400 transition-all"
+            title={sidebarOpen ? undefined : "Logout"}
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-full text-gray-600 hover:bg-[#F8EBE5] hover:text-[#9A3F1B] transition-colors"
           >
-            <FiLogOut size={20} />
+            <FiLogOut size={19} />
             {sidebarOpen && <span className="font-medium">Logout</span>}
           </button>
         </div>
@@ -344,12 +353,12 @@ const handleLogout = async () => {
 
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? "lg:ml-72" : "lg:ml-20"}`}>
-        <header className="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30 shadow-sm">
+        <header className="h-20 bg-[var(--color-background)]/90 backdrop-blur border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30">
           <div className="flex items-center gap-4">
-            <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 hover:bg-gray-100 rounded-md">
+            <button onClick={() => setMobileMenuOpen(true)} aria-label="Open menu" className="lg:hidden p-2 hover:bg-gray-100 rounded-full">
               <FiMenu size={24} />
             </button>
-            <div className="hidden md:flex items-center gap-2 bg-gray-100 rounded-md px-4 py-2.5">
+            <div className="hidden md:flex items-center gap-2 bg-white border border-gray-300 rounded-full px-5 h-11 focus-within:border-[var(--color-primary)]">
               <FiSearch className="text-gray-400" size={18} />
               <input
                 type="text"
@@ -363,7 +372,7 @@ const handleLogout = async () => {
             <Link
               href="/"
               target="_blank"
-              className="hidden sm:flex items-center gap-2 px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md text-sm font-medium text-gray-600 transition-colors"
+              className="hidden sm:flex items-center gap-2 px-4 h-10 border border-[var(--color-primary)] text-[var(--color-primary)] hover:bg-green-100 rounded-full text-sm font-semibold transition-colors"
             >
               <FiGlobe size={16} />
               Visit Store
@@ -385,7 +394,8 @@ const handleLogout = async () => {
             <div className="relative" ref={notificationRef}>
               <button
                 onClick={() => setShowNotifications(!showNotifications)}
-                className="relative p-2.5 hover:bg-gray-100 rounded-md transition-colors"
+                aria-label="Notifications"
+                className="relative p-2.5 hover:bg-gray-100 rounded-full transition-colors"
               >
                 <FiBell size={22} className="text-gray-700" />
                 {unreadCount > 0 && (
@@ -396,7 +406,7 @@ const handleLogout = async () => {
               </button>
 
               {showNotifications && (
-                <div className="absolute right-0 mt-2 w-96 max-h-[500px] bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50">
+                <div className="absolute right-0 mt-2 w-96 max-w-[calc(100vw-2rem)] max-h-[500px] bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden z-50">
                   <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[var(--color-primary)]/5 to-[var(--color-primary)]/5">
                     <div>
                       <h3 className="font-semibold text-gray-800">Notifications</h3>
@@ -501,15 +511,14 @@ const handleLogout = async () => {
             </div>
 
             {/* Profile */}
-            <div className="flex items-center gap-3 cursor-pointer hover:bg-gray-100 rounded-md px-3 py-2 transition-colors">
-              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary)] flex items-center justify-center text-white font-bold shadow-md">
+            <div className="flex items-center gap-3 rounded-full pl-1 pr-3 py-1">
+              <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-[#F6F3EC] font-bold">
                 A
               </div>
               <div className="hidden sm:block">
                 <p className="text-sm font-semibold text-gray-800">Admin User</p>
                 <p className="text-xs text-gray-500">Super Admin</p>
               </div>
-              <FiChevronDown className="hidden sm:block text-gray-400" />
             </div>
           </div>
         </header>

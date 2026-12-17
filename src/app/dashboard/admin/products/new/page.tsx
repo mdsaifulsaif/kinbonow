@@ -521,7 +521,7 @@ const ProductFormInner = () => {
 const ProductForm = () => (
   <Suspense
     fallback={
-      <div className="p-20 text-center text-[#4F46E5] font-bold text-sm tracking-widest">
+      <div className="p-20 text-center text-[color:var(--color-primary)] font-bold text-sm tracking-widest">
         LOADING ENGINE...
       </div>
     }

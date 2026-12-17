@@ -191,7 +191,7 @@ const RiderApplicationsPage = () => {
           <input
             type="text"
             placeholder="Search by name or phone..."
-            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] focus:bg-white transition-all text-sm"
+            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] focus:bg-white transition-all text-sm"
             value={searchTerm}
             onChange={(e) => {
               setSearchTerm(e.target.value);
@@ -207,7 +207,7 @@ const RiderApplicationsPage = () => {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[#5CAF90]"
+            className="px-4 py-2.5 border border-gray-200 rounded-md text-sm focus:border-[color:var(--color-primary)]"
           >
             <option value="">All Applications</option>
             <option value="pending">Pending</option>
@@ -381,7 +381,7 @@ const RiderApplicationsPage = () => {
                   key={area._id}
                   className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl"
                 >
-                  <FiMapPin className="text-[#5CAF90]" size={20} />
+                  <FiMapPin className="text-[color:var(--color-primary)]" size={20} />
                   <span className="font-medium text-gray-800">{area.name}</span>
                 </div>
               ))}
@@ -429,7 +429,7 @@ const RiderApplicationsPage = () => {
                           setSelectedAreas([...selectedAreas, area._id]);
                         }
                       }}
-                      className="w-5 h-5 accent-[#5CAF90]"
+                      className="w-5 h-5 accent-[color:var(--color-primary)]"
                     />
                     <span>{area.name}</span>
                   </label>
@@ -447,7 +447,7 @@ const RiderApplicationsPage = () => {
               <button
                 onClick={handleApprove}
                 disabled={approving}
-                className="flex-1 py-3.5 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl font-bold disabled:opacity-70"
+                className="flex-1 py-3.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl font-bold disabled:opacity-70"
               >
                 {approving ? "Approving..." : "Approve Rider"}
               </button>

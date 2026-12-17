@@ -93,7 +93,7 @@ export default function OrderDetailsModal({ orderId, onClose }: Props) {
         <div className="p-6 space-y-6">
           {isLoading ? (
             <div className="py-16 flex items-center justify-center">
-              <div className="w-8 h-8 border-4 border-gray-200 border-t-[#5CAF90] rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-gray-200 border-t-[color:var(--color-primary)] rounded-full animate-spin" />
             </div>
           ) : error ? (
             <p className="text-center text-red-500 py-10">Failed to load order details</p>
@@ -366,7 +366,7 @@ export default function OrderDetailsModal({ orderId, onClose }: Props) {
                     <p className="font-medium text-gray-800 flex items-center gap-1">
                       {order?.isGift ? (
                         <>
-                          <FiGift size={13} className="text-[#5CAF90]" /> Yes
+                          <FiGift size={13} className="text-[color:var(--color-primary)]" /> Yes
                         </>
                       ) : (
                         "No"
@@ -389,7 +389,7 @@ export default function OrderDetailsModal({ orderId, onClose }: Props) {
                         className="flex gap-3 items-start bg-gray-50 rounded-xl p-3"
                       >
                         <div
-                          className={`mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${i === 0 ? "bg-[#5CAF90]" : "bg-gray-300"
+                          className={`mt-0.5 w-2 h-2 rounded-full flex-shrink-0 ${i === 0 ? "bg-[color:var(--color-primary)]" : "bg-gray-300"
                             }`}
                         />
                         <div className="flex-1 min-w-0">

@@ -52,7 +52,7 @@ const ReplyModal = ({
                     <div>
                         <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Your Response</label>
                         <textarea
-                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] outline-none font-medium h-32 resize-none text-sm"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none font-medium h-32 resize-none text-sm"
                             placeholder="Type your reply here..."
                             value={replyText}
                             onChange={(e) => setReplyText(e.target.value)}
@@ -63,7 +63,7 @@ const ReplyModal = ({
                     <button onClick={onClose} className="px-4 py-2 text-sm font-bold text-gray-500 hover:text-gray-700 transition-colors">Cancel</button>
                     <button
                         onClick={() => onSubmit(replyText)}
-                        className="px-6 py-2 bg-[#5CAF90] text-white rounded-md text-sm font-bold shadow-md hover:bg-[#4A9A7D] flex items-center gap-2 transition-all"
+                        className="px-6 py-2 bg-[color:var(--color-primary)] text-white rounded-md text-sm font-bold shadow-md hover:bg-[color:var(--color-primary-dark)] flex items-center gap-2 transition-all"
                     >
                         <FiSend size={16} />
                         Send Reply
@@ -124,7 +124,7 @@ const EditReviewModal = ({
                     <div>
                         <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Comment</label>
                         <textarea
-                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90] h-28 text-sm"
+                            className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)] h-28 text-sm"
                             value={formData.comment}
                             onChange={(e) => setFormData(prev => ({...prev, comment: e.target.value}))}
                         />
@@ -133,7 +133,7 @@ const EditReviewModal = ({
                     <div>
                         <label className="block text-xs font-bold text-gray-500 uppercase mb-1.5">Status</label>
                         <select
-                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[#5CAF90]"
+                            className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md focus:ring-2 focus:ring-[color:var(--color-primary)]"
                             value={formData.status}
                             onChange={(e) => setFormData(prev => ({...prev, status: e.target.value}))}
                         >
@@ -147,7 +147,7 @@ const EditReviewModal = ({
                     <button onClick={onClose} className="px-4 py-2 text-sm font-bold text-gray-500 hover:text-gray-700">Cancel</button>
                     <button
                         onClick={handleSubmit}
-                        className="px-6 py-2 bg-[#5CAF90] text-white rounded-md text-sm font-bold shadow-md hover:bg-[#4A9A7D]"
+                        className="px-6 py-2 bg-[color:var(--color-primary)] text-white rounded-md text-sm font-bold shadow-md hover:bg-[color:var(--color-primary-dark)]"
                     >
                         Update Review
                     </button>
@@ -489,7 +489,7 @@ export default function ReviewsPage() {
                             <button
                                 key={i}
                                 onClick={() => setPage(i + 1)}
-                                className={`w-8 h-8 rounded-md text-sm font-bold transition-all ${page === i + 1 ? 'bg-[#5CAF90] text-white shadow-md' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'}`}
+                                className={`w-8 h-8 rounded-md text-sm font-bold transition-all ${page === i + 1 ? 'bg-[color:var(--color-primary)] text-white shadow-md' : 'bg-white text-gray-500 border border-gray-200 hover:bg-gray-50'}`}
                             >
                                 {i + 1}
                             </button>

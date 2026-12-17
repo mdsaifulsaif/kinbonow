@@ -26,7 +26,7 @@ interface Props {
 }
 
 const inputClass =
-  "w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[#5CAF90] focus:ring-2 focus:ring-[#5CAF90]/10 transition-all";
+  "w-full px-3 py-2.5 border border-gray-200 rounded-lg text-sm outline-none focus:border-[color:var(--color-primary)] focus:ring-2 focus:ring-[color:var(--color-primary)]/10 transition-all";
 
 export default function OrderEditModal({ orderId, onClose }: Props) {
   // ✅ skip guard + isFetching যোগ করা হলো, orderId change হলেও ঠিকভাবে refetch হবে
@@ -136,7 +136,7 @@ export default function OrderEditModal({ orderId, onClose }: Props) {
 
         {loading ? (
           <div className="py-16 flex items-center justify-center">
-            <div className="w-8 h-8 border-4 border-gray-200 border-t-[#5CAF90] rounded-full animate-spin" />
+            <div className="w-8 h-8 border-4 border-gray-200 border-t-[color:var(--color-primary)] rounded-full animate-spin" />
           </div>
         ) : !order ? (
           <div className="py-16 text-center text-gray-400">Order not found</div>
@@ -273,7 +273,7 @@ export default function OrderEditModal({ orderId, onClose }: Props) {
           <button
             onClick={handleSave}
             disabled={isSaving || loading || !order}
-            className="px-5 py-2.5 bg-[#5CAF90] text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-60"
+            className="px-5 py-2.5 bg-[color:var(--color-primary)] text-white rounded-lg text-sm font-semibold hover:opacity-90 transition-all flex items-center gap-2 disabled:opacity-60"
           >
             {isSaving ? (
               <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />

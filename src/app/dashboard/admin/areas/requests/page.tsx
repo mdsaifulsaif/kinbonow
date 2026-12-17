@@ -245,7 +245,7 @@ export default function AreaRequestsPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#5CAF90]/10 flex items-center justify-center text-[#5CAF90] shadow-sm">
+            <div className="w-11 h-11 rounded-xl bg-[color:var(--color-primary)]/10 flex items-center justify-center text-[color:var(--color-primary)] shadow-sm">
               <FiMapPin size={24} />
             </div>
             <div>
@@ -295,14 +295,14 @@ export default function AreaRequestsPage() {
           >
             <FiRefreshCw
               size={16}
-              className={isFetching || isStatsLoading ? "animate-spin text-[#5CAF90]" : ""}
+              className={isFetching || isStatsLoading ? "animate-spin text-[color:var(--color-primary)]" : ""}
             />
             <span>Refresh</span>
           </button>
 
           <button
             onClick={handleExportCSV}
-            className="px-4 py-2.5 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm"
+            className="px-4 py-2.5 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-2 transition-all shadow-sm"
           >
             <FiDownload size={16} />
             <span>Export CSV</span>
@@ -347,7 +347,7 @@ export default function AreaRequestsPage() {
                 setSearch(e.target.value);
                 setPage(1);
               }}
-              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
+              className="w-full pl-11 pr-10 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none transition-all text-sm bg-gray-50/40"
             />
             {search && (
               <button
@@ -367,7 +367,7 @@ export default function AreaRequestsPage() {
                 setStatusFilter(e.target.value);
                 setPage(1);
               }}
-              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[#5CAF90] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
+              className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-[color:var(--color-primary)] focus:border-transparent outline-none bg-white text-sm font-medium text-gray-700"
             >
               <option value="all">All Request Statuses</option>
               <option value="pending">Pending Review</option>
@@ -445,7 +445,7 @@ export default function AreaRequestsPage() {
                       {/* Area */}
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[#5CAF90] flex items-center justify-center shadow-xs">
+                          <div className="w-10 h-10 rounded-xl bg-emerald-50 text-[color:var(--color-primary)] flex items-center justify-center shadow-xs">
                             <FiMapPin size={18} />
                           </div>
                           <div>
@@ -466,7 +466,7 @@ export default function AreaRequestsPage() {
                           </p>
                           <p
                             onClick={() => copyToClipboard(item.phone, "Phone")}
-                            className="text-xs text-gray-600 flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer"
+                            className="text-xs text-gray-600 flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer"
                             title="Click to copy phone"
                           >
                             <FiPhone size={12} className="text-gray-400" />
@@ -475,7 +475,7 @@ export default function AreaRequestsPage() {
                           {item.email && (
                             <p
                               onClick={() => copyToClipboard(item.email || "", "Email")}
-                              className="text-xs text-gray-400 flex items-center gap-1.5 hover:text-[#5CAF90] cursor-pointer"
+                              className="text-xs text-gray-400 flex items-center gap-1.5 hover:text-[color:var(--color-primary)] cursor-pointer"
                               title="Click to copy email"
                             >
                               <FiMail size={12} className="text-gray-300" />
@@ -514,7 +514,7 @@ export default function AreaRequestsPage() {
                         <div className="flex items-center justify-end gap-1.5">
                           <button
                             onClick={() => openStatusModal(item)}
-                            className="p-2 bg-gray-50 hover:bg-emerald-50 text-gray-600 hover:text-[#5CAF90] border border-gray-200 rounded-xl transition-all shadow-xs"
+                            className="p-2 bg-gray-50 hover:bg-emerald-50 text-gray-600 hover:text-[color:var(--color-primary)] border border-gray-200 rounded-xl transition-all shadow-xs"
                             title="Update Status & Note"
                           >
                             <FiEdit3 size={15} />
@@ -606,7 +606,7 @@ export default function AreaRequestsPage() {
                 <div>
                   <div className="flex items-start justify-between gap-3 mb-3">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-2.5 rounded-xl bg-emerald-50 text-[#5CAF90]">
+                      <div className="p-2.5 rounded-xl bg-emerald-50 text-[color:var(--color-primary)]">
                         <FiMapPin size={18} />
                       </div>
                       <div>
@@ -630,7 +630,7 @@ export default function AreaRequestsPage() {
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={() => openStatusModal(item)}
-                      className="px-3 py-1.5 bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-[#5CAF90] rounded-lg text-xs font-semibold"
+                      className="px-3 py-1.5 bg-gray-100 hover:bg-emerald-50 text-gray-700 hover:text-[color:var(--color-primary)] rounded-lg text-xs font-semibold"
                     >
                       Update
                     </button>
@@ -676,7 +676,7 @@ export default function AreaRequestsPage() {
                 <select
                   value={newStatus}
                   onChange={(e) => setNewStatus(e.target.value as AreaRequestStatus)}
-                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none bg-white font-medium"
+                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none bg-white font-medium"
                 >
                   <option value="pending">Pending Review</option>
                   <option value="reviewed">Reviewed (Evaluating coverage)</option>
@@ -694,7 +694,7 @@ export default function AreaRequestsPage() {
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="e.g. 5 customers requested this area. Planning rider route for next month."
-                  className="w-full px-3.5 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[#5CAF90] outline-none resize-none"
+                  className="w-full px-3.5 py-2 border border-gray-200 rounded-xl text-sm focus:ring-2 focus:ring-[color:var(--color-primary)] outline-none resize-none"
                 />
               </div>
 
@@ -709,7 +709,7 @@ export default function AreaRequestsPage() {
                 <button
                   type="submit"
                   disabled={isUpdating}
-                  className="px-5 py-2 bg-[#5CAF90] hover:bg-[#4A9A7D] text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
+                  className="px-5 py-2 bg-[color:var(--color-primary)] hover:bg-[color:var(--color-primary-dark)] text-white rounded-xl text-sm font-semibold flex items-center gap-2 shadow-sm transition-all disabled:opacity-50"
                 >
                   <FiSave size={16} />
                   {isUpdating ? "Saving..." : "Save Status"}

@@ -90,7 +90,7 @@ const ProductsPage = () => {
                 </div>
                 <Link
                     href="/dashboard/admin/products/new"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#5CAF90] text-white rounded-md font-semibold hover:bg-[#4A9A7D] transition-all shadow-md"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-semibold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md"
                 >
                     <FiPlus size={20} />
                     Add New Product
@@ -125,7 +125,7 @@ const ProductsPage = () => {
                         <input
                             type="text"
                             placeholder="Search products by name or SKU..."
-                            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] focus:bg-white transition-all text-sm"
+                            className="w-full pl-11 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] focus:bg-white transition-all text-sm"
                             value={searchTerm}
                             onChange={(e) => { setSearchTerm(e.target.value); setPage(1); }}
                         />
@@ -135,14 +135,14 @@ const ProductsPage = () => {
                             onClick={() => setShowFilter(!showFilter)}
                             className={`flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 border rounded-md text-sm font-medium transition-all shadow-sm relative ${
                                 showFilter || activeFiltersCount > 0
-                                    ? 'bg-[#5CAF90] text-white border-[#5CAF90]'
+                                    ? 'bg-[color:var(--color-primary)] text-white border-[color:var(--color-primary)]'
                                     : 'border-gray-200 hover:bg-gray-50 text-gray-600'
                             }`}
                         >
                             <FiFilter size={18} />
                             Filter
                             {activeFiltersCount > 0 && (
-                                <span className="w-5 h-5 rounded-full bg-white text-[#5CAF90] text-xs font-bold flex items-center justify-center">
+                                <span className="w-5 h-5 rounded-full bg-white text-[color:var(--color-primary)] text-xs font-bold flex items-center justify-center">
                                     {activeFiltersCount}
                                 </span>
                             )}
@@ -164,7 +164,7 @@ const ProductsPage = () => {
                             <div className="space-y-1.5">
                                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Status</label>
                                 <select
-                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm"
+                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm"
                                     value={filters.status}
                                     onChange={(e) => handleFilterChange('status', e.target.value)}
                                 >
@@ -179,7 +179,7 @@ const ProductsPage = () => {
                             <div className="space-y-1.5">
                                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Product Type</label>
                                 <select
-                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm"
+                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm"
                                     value={filters.productType}
                                     onChange={(e) => handleFilterChange('productType', e.target.value)}
                                 >
@@ -194,7 +194,7 @@ const ProductsPage = () => {
                             <div className="space-y-1.5">
                                 <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Category</label>
                                 <select
-                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[#5CAF90] text-sm"
+                                    className="w-full px-3 py-2.5 bg-gray-50 border border-gray-200 rounded-md outline-none focus:border-[color:var(--color-primary)] text-sm"
                                     value={filters.category}
                                     onChange={(e) => handleFilterChange('category', e.target.value)}
                                 >
@@ -210,19 +210,19 @@ const ProductsPage = () => {
                         {activeFiltersCount > 0 && (
                             <div className="flex items-center flex-wrap gap-2 pt-2">
                                 {filters.status && (
-                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[#5CAF90]/10 text-[#5CAF90] text-xs font-semibold rounded-full">
+                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] text-xs font-semibold rounded-full">
                                         Status: {filters.status}
                                         <button onClick={() => handleFilterChange('status', '')}><FiX size={12} /></button>
                                     </span>
                                 )}
                                 {filters.productType && (
-                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[#5CAF90]/10 text-[#5CAF90] text-xs font-semibold rounded-full">
+                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] text-xs font-semibold rounded-full">
                                         Type: {filters.productType}
                                         <button onClick={() => handleFilterChange('productType', '')}><FiX size={12} /></button>
                                     </span>
                                 )}
                                 {filters.category && (
-                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[#5CAF90]/10 text-[#5CAF90] text-xs font-semibold rounded-full">
+                                    <span className="flex items-center gap-1.5 px-3 py-1 bg-[color:var(--color-primary)]/10 text-[color:var(--color-primary)] text-xs font-semibold rounded-full">
                                         Category: {categories.find((c: any) => c._id === filters.category)?.name}
                                         <button onClick={() => handleFilterChange('category', '')}><FiX size={12} /></button>
                                     </span>
@@ -244,7 +244,7 @@ const ProductsPage = () => {
             <div className="bg-white rounded-md border border-gray-200 shadow-sm overflow-hidden">
                 {isLoading ? (
                     <div className="p-20 text-center text-gray-500">
-                        <div className="animate-spin w-10 h-10 border-4 border-[#5CAF90] border-t-transparent rounded-full mx-auto mb-4"></div>
+                        <div className="animate-spin w-10 h-10 border-4 border-[color:var(--color-primary)] border-t-transparent rounded-full mx-auto mb-4"></div>
                         <p>Loading products...</p>
                     </div>
                 ) : products.length > 0 ? (
@@ -353,7 +353,7 @@ const ProductsPage = () => {
                                                 <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                                     <Link
                                                         href={`/dashboard/admin/products/new?id=${product._id}`}
-                                                        className="p-2 hover:bg-white hover:shadow-md rounded-md text-[#5CAF90] transition-all border border-transparent hover:border-gray-100"
+                                                        className="p-2 hover:bg-white hover:shadow-md rounded-md text-[color:var(--color-primary)] transition-all border border-transparent hover:border-gray-100"
                                                         title="Edit"
                                                     >
                                                         <FiEdit2 size={18} />
@@ -396,7 +396,7 @@ const ProductsPage = () => {
                                     <button
                                         onClick={() => setPage(p => p + 1)}
                                         disabled={page >= meta.totalPage}
-                                        className="px-4 py-2 text-sm bg-[#5CAF90] text-white rounded-md hover:bg-[#4A9A7D] disabled:opacity-40 transition-all"
+                                        className="px-4 py-2 text-sm bg-[color:var(--color-primary)] text-white rounded-md hover:bg-[color:var(--color-primary-dark)] disabled:opacity-40 transition-all"
                                     >
                                         Next
                                     </button>
@@ -413,7 +413,7 @@ const ProductsPage = () => {
                         <p className="text-gray-500 text-sm mt-1 max-w-xs mx-auto">Start adding products to your store to see them listed here.</p>
                         <Link
                             href="/dashboard/admin/products/new"
-                            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[#5CAF90] text-white rounded-md font-bold hover:bg-[#4A9A7D] transition-all shadow-md"
+                            className="inline-flex items-center gap-2 mt-6 px-6 py-2.5 bg-[color:var(--color-primary)] text-white rounded-md font-bold hover:bg-[color:var(--color-primary-dark)] transition-all shadow-md"
                         >
                             <FiPlus size={20} />
                             Add Your First Product

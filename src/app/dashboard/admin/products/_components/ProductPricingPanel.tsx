@@ -40,7 +40,7 @@ const ProductPricingPanel = ({
               <label className="text-xs font-bold text-gray-600">Unit *</label>
               <select
                 name="unit" required
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.unit} onChange={onChange}
               >
                 <option value="">Select Unit</option>
@@ -61,7 +61,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="weightOrVolume" placeholder="0"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.weightOrVolume || ""} onChange={onChange}
               />
             </div>
@@ -74,7 +74,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="costPrice" placeholder="0"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.costPrice} onChange={onChange}
               />
             </div>
@@ -83,7 +83,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="regularPrice" placeholder="0"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.regularPrice} onChange={onChange}
               />
             </div>
@@ -92,7 +92,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="salePrice" placeholder="0"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold text-red-500 outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold text-red-500 outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.salePrice} onChange={onChange}
               />
             </div>
@@ -101,7 +101,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="stock" placeholder="0"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold text-[#4F46E5] outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold text-[color:var(--color-primary)] outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.stock} onChange={onChange}
               />
             </div>
@@ -113,7 +113,7 @@ const ProductPricingPanel = ({
               <label className="text-xs font-bold text-gray-600">SKU</label>
               <input
                 type="text" name="sku" placeholder="Auto-generated if empty"
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-mono outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-mono outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.sku} onChange={onChange}
               />
             </div>
@@ -122,7 +122,7 @@ const ProductPricingPanel = ({
               <input
                 type="number" name="lowStockAlert" placeholder="5"
                 onWheel={(e) => (e.target as HTMLInputElement).blur()}
-                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[#4F46E5]"
+                className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[color:var(--color-primary)]"
                 value={formData.lowStockAlert} onChange={onChange}
               />
             </div>
@@ -136,7 +136,7 @@ const ProductPricingPanel = ({
             <input
               type="number" name="costPrice" placeholder="0"
               onWheel={(e) => (e.target as HTMLInputElement).blur()}
-              className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[#4F46E5]"
+              className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-bold outline-none focus:border-[color:var(--color-primary)]"
               value={formData.costPrice} onChange={onChange}
             />
           </div>
@@ -144,7 +144,7 @@ const ProductPricingPanel = ({
             <label className="text-xs font-bold text-gray-600">SKU</label>
             <input
               type="text" name="sku" placeholder="Auto-generated if empty"
-              className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-mono outline-none focus:border-[#4F46E5]"
+              className="w-full px-3 py-2 bg-white border border-gray-200 rounded text-sm font-mono outline-none focus:border-[color:var(--color-primary)]"
               value={formData.sku} onChange={onChange}
             />
           </div>
@@ -176,7 +176,7 @@ const ProductPricingPanel = ({
           return (
             <div key={idx} className="bg-gray-50 p-4 rounded-md border border-gray-200 space-y-3">
               <div className="flex items-center justify-between">
-                <p className="text-xs font-bold text-[#4F46E5]">Variant #{idx + 1}</p>
+                <p className="text-xs font-bold text-[color:var(--color-primary)]">Variant #{idx + 1}</p>
                 <button
                   type="button" onClick={() => onRemoveVariant(idx)}
                   className="text-red-500 hover:bg-red-50 p-1.5 rounded-md transition-colors"

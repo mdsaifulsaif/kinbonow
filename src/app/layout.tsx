@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import { ReduxProvider } from "@/redux";
+import AuthSessionProvider from "@/components/providers/AuthSessionProvider";
+
+// site (MojutMart) এর মতো একই font
+const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-jakarta", display: "swap" });
 
 export const metadata: Metadata = {
   title: "ShodaiBari - Best Online Shopping Experience",
@@ -9,33 +15,16 @@ export const metadata: Metadata = {
   keywords: "ecommerce, online grocery, shodai, shodaibari, daily essentials, best deals",
 };
 
-import { Toaster } from "react-hot-toast";
-import AuthSessionProvider from "@/components/providers/AuthSessionProvider";
-import DynamicAdminTheme from "@/components/theme/DynamicAdminTheme";
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
-      </head>
+    <html lang="en" className={jakarta.variable}>
       <body>
         <AuthSessionProvider>
           <ReduxProvider>
-            <DynamicAdminTheme />
             <Toaster position="top-center" reverseOrder={false} />
             {children}
           </ReduxProvider>

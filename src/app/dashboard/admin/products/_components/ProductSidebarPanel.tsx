@@ -17,7 +17,7 @@ const ProductSidebarPanel = ({ formData, onChange }: Props) => {
         </h3>
         <select
           name="status"
-          className="w-full p-2.5 border border-gray-200 bg-white text-sm rounded-md outline-none focus:border-[#4F46E5]"
+          className="w-full p-2.5 border border-gray-200 bg-white text-sm rounded-md outline-none focus:border-[color:var(--color-primary)]"
           value={formData.status}
           onChange={onChange}
         >
@@ -63,7 +63,7 @@ const ProductSidebarPanel = ({ formData, onChange }: Props) => {
             type="text"
             name="metaTitle"
             placeholder="SEO Title"
-            className="w-full px-3 py-2 border border-gray-200 rounded text-sm outline-none focus:border-[#4F46E5]"
+            className="w-full px-3 py-2 border border-gray-200 rounded text-sm outline-none focus:border-[color:var(--color-primary)]"
             value={formData.metaTitle}
             onChange={onChange}
           />
@@ -74,7 +74,7 @@ const ProductSidebarPanel = ({ formData, onChange }: Props) => {
             name="metaDescription"
             rows={3}
             placeholder="SEO Description"
-            className="w-full px-3 py-2 border border-gray-200 rounded text-sm outline-none focus:border-[#4F46E5]"
+            className="w-full px-3 py-2 border border-gray-200 rounded text-sm outline-none focus:border-[color:var(--color-primary)]"
             value={formData.metaDescription}
             onChange={onChange}
           />
