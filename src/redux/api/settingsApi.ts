@@ -1,0 +1,31 @@
+import { baseApi } from "./baseApi";
+
+export interface IStoreSettings {
+  siteName: string;
+  tagline: string;
+  logo: string;
+  favicon: string;
+  email: string;
+  phone: string;
+  whatsapp: string;
+  address: string;
+  serviceHours: string;
+  announcement: string;
+  socialLinks: { facebook: string; instagram: string; youtube: string; tiktok: string };
+}
+
+// দোকানের সাধারণ তথ্য — site এর header, footer, contact page এ দেখায়
+const settingsApi = baseApi.injectEndpoints({
+  endpoints: (builder) => ({
+    getStoreSettings: builder.query<{ data: IStoreSettings }, void>({
+      query: () => ({ url: "/settings", method: "GET" }),
+      providesTags: ["StoreSetting"],
+    }),
+    updateStoreSettings: builder.mutation<{ data: IStoreSettings }, FormData>({
+      query: (body) => ({ url: "/settings/update", method: "PATCH", body }),
+      invalidatesTags: ["StoreSetting"],
+    }),
+  }),
+});
+
+export const { useGetStoreSettingsQuery, useUpdateStoreSettingsMutation } = settingsApi;

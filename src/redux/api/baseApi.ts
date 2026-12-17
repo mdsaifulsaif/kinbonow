@@ -91,6 +91,7 @@ export const baseApi = createApi({
     "TrackingLogs",
     "ThemeSetting",
     "Chat",
+    "HomeSections",
   ],
   endpoints: () => ({}),
 });

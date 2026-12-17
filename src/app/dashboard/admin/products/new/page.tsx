@@ -57,7 +57,7 @@ const ProductFormInner = () => {
     brandID: "nonebrand",
     status: "active",
     isFeatured: false,
-    isNew: true,
+    isNew: false,
     isOnSale: false,
     isSubscriptionAvailable: false,
     subscriptionFrequency: "monthly",

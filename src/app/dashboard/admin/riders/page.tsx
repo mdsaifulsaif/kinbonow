@@ -95,11 +95,11 @@ const RidersPage = () => {
           </p>
         </div>
         <Link
-          href="/dashboard/admin/riders/new"
-          className="flex items-center gap-2 px-5 py-2.5 bg-[#5CAF90] text-white rounded-md font-semibold hover:bg-[#4A9A7D] transition-all shadow-md"
+          href="/dashboard/admin/riders/rider-applications"
+          className="flex items-center gap-2 px-5 py-2.5 bg-[var(--color-primary)] text-white rounded-md font-semibold hover:opacity-90 transition-all shadow-md"
         >
           <FiPlus size={20} />
-          Add New Rider
+          Rider Applications
         </Link>
       </div>
 

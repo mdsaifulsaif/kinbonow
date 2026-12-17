@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { FiPlus, FiEdit2, FiTrash2, FiSearch, FiGrid, FiMoreVertical } from 'react-icons/fi';
+import { FiPlus, FiEdit2, FiTrash2, FiSearch, FiGrid } from 'react-icons/fi';
 import {
     useGetCategoriesQuery,
-    useDeleteCategoryMutation
+    useDeleteCategoryMutation,
+    useSetCategoryFeaturedMutation,
 } from '@/redux/api/categoryApi';
 import { toast } from 'react-hot-toast';
 
@@ -22,6 +23,23 @@ const CategoriesPage = () => {
         status: statusFilter || undefined,
     });
     const [deleteCategory] = useDeleteCategoryMutation();
+    const [setFeatured] = useSetCategoryFeaturedMutation();
+    const [togglingId, setTogglingId] = useState<string | null>(null);
+    const { data: featuredData } = useGetCategoriesQuery({ isFeatured: 'true', limit: 100 });
+    const featuredCount: number = featuredData?.meta?.total ?? 0;
+
+    // Home page এর category section এ Featured category গুলো দেখায়
+    const handleToggleFeatured = async (id: string, next: boolean) => {
+        setTogglingId(id);
+        try {
+            await setFeatured({ id, isFeatured: next }).unwrap();
+            toast.success(next ? 'Shown on home page' : 'Removed from home page');
+        } catch (error: unknown) {
+            toast.error((error as { data?: { message?: string } })?.data?.message || 'Could not update category');
+        } finally {
+            setTogglingId(null);
+        }
+    };
 
     const categories = categoriesData?.data || [];
     const meta = categoriesData?.meta || { page: 1, limit: 10, total: 0, totalPage: 1 };
@@ -52,11 +70,13 @@ const CategoriesPage = () => {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-md border border-gray-200 shadow-sm">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-800">Product Categories</h1>
-                    <p className="text-sm text-gray-500 mt-1">Manage your store's product organization and hierarchy</p>
+                    <p className="text-sm text-gray-500 mt-1">
+                        Home page এ দেখাচ্ছে <span className="font-semibold text-[var(--color-primary)]">{featuredCount}</span>টা category — ৮টা রাখলে এক সারি পূর্ণ হয়। &quot;Home page&quot; switch দিয়ে চালু/বন্ধ করুন।
+                    </p>
                 </div>
                 <Link
                     href="/dashboard/admin/categories/new"
-                    className="flex items-center gap-2 px-5 py-2.5 bg-[#5CAF90] text-white rounded-md font-semibold hover:bg-[#4A9A7D] transition-all shadow-md"
+                    className="flex items-center gap-2 px-5 py-2.5 bg-[var(--color-primary)] text-white rounded-md font-semibold hover:opacity-90 transition-all shadow-md"
                 >
                     <FiPlus size={20} />
                     Create Category
@@ -112,7 +132,7 @@ const CategoriesPage = () => {
                                     <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Level</th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Status</th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Products</th>
-                                    <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Featured</th>
+                                    <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Home page</th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-wider">Actions</th>
                                 </tr>
                             </thead>
@@ -135,11 +155,8 @@ const CategoriesPage = () => {
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
-                                            <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${cat.level === 0 ? 'bg-blue-100 text-blue-600' :
-                                                cat.level === 1 ? 'bg-indigo-100 text-indigo-600' :
-                                                    'bg-purple-100 text-purple-600'
-                                                }`}>
-                                                {cat.level === 0 ? 'Root' : cat.level === 1 ? 'Sub-Cat' : 'Grand-Cat'}
+                                            <span className={`px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase ${cat.parentCategory ? 'bg-indigo-100 text-indigo-600' : 'bg-blue-100 text-blue-600'}`}>
+                                                {cat.parentCategory ? 'Sub-category' : 'Main'}
                                             </span>
                                         </td>
                                         <td className="px-6 py-4">
@@ -153,11 +170,17 @@ const CategoriesPage = () => {
                                             {cat.productCount || 0}
                                         </td>
                                         <td className="px-6 py-4">
-                                            {cat.isFeatured ? (
-                                                <span className="text-yellow-600 font-bold text-[10px] uppercase bg-yellow-50 px-2 py-1 rounded-md border border-yellow-100">Featured</span>
-                                            ) : (
-                                                <span className="text-gray-400 text-xs">-</span>
-                                            )}
+                                            <button
+                                                type="button"
+                                                role="switch"
+                                                aria-checked={!!cat.isFeatured}
+                                                aria-label={`Show ${cat.name} on home page`}
+                                                disabled={togglingId === cat._id}
+                                                onClick={() => handleToggleFeatured(cat._id, !cat.isFeatured)}
+                                                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${cat.isFeatured ? 'bg-[var(--color-primary)]' : 'bg-gray-200'}`}
+                                            >
+                                                <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${cat.isFeatured ? 'translate-x-[22px]' : 'translate-x-0.5'}`} />
+                                            </button>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
@@ -174,9 +197,6 @@ const CategoriesPage = () => {
                                                     title="Delete"
                                                 >
                                                     <FiTrash2 size={18} />
-                                                </button>
-                                                <button className="p-2 hover:bg-white hover:shadow-md rounded-lg text-gray-500 transition-all">
-                                                    <FiMoreVertical size={18} />
                                                 </button>
                                             </div>
                                         </td>

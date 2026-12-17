@@ -12,25 +12,6 @@ export const complaintApi = baseApi.injectEndpoints({
             providesTags: ['Complaints'],
         }),
 
-        // সিঙ্গেল কমপ্লেইন
-        getSingleComplaint: builder.query({
-            query: (id) => ({
-                url: `/complaints/${id}`,
-                method: 'GET',
-            }),
-            providesTags: (result, error, id) => [{ type: 'Complaints', id }],
-        }),
-
-        // কমপ্লেইন তৈরি (ইউজারের জন্য)
-        createComplaint: builder.mutation({
-            query: (formData) => ({
-                url: '/complaints',
-                method: 'POST',
-                body: formData,
-            }),
-            invalidatesTags: ['Complaints'],
-        }),
-
         // অ্যাডমিন আপডেট (স্ট্যাটাস + রেসপন্স)
         updateComplaint: builder.mutation({
             query: ({ id, ...payload }) => ({
@@ -54,8 +35,6 @@ export const complaintApi = baseApi.injectEndpoints({
 
 export const {
     useGetAllComplaintsQuery,
-    useGetSingleComplaintQuery,
-    useCreateComplaintMutation,
     useUpdateComplaintMutation,
     useDeleteComplaintMutation,
 } = complaintApi;

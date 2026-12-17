@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiFileText, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiImage, FiGlobe, FiActivity, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare } from "react-icons/fi";
+import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiImage, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
 
 interface AdminLayoutProps {
@@ -55,7 +55,7 @@ const menuItems = [
   },
   {
     name: "Areas",
-    href: "/dashboard/admin/area",
+    href: "/dashboard/admin/areas",
     icon: FiMapPin,
     badge: null as string | null,
     submenu: [
@@ -96,20 +96,16 @@ const menuItems = [
   { name: "Payments", href: "/dashboard/admin/payments", icon: FiCreditCard, badge: null as string | null },
   { name: "Reviews", href: "/dashboard/admin/reviews", icon: FiStar, badge: "5", badgeColor: "bg-yellow-500" },
   { name: "Coupons", href: "/dashboard/admin/coupons", icon: FiTag, badge: null as string | null },
+  { name: "Home Page", href: "/dashboard/admin/home-sections", icon: FiLayout, badge: null as string | null },
   { name: "Hero Banners", href: "/dashboard/admin/banners", icon: FiImage, badge: null as string | null },
   { name: "Promotional Banners", href: "/dashboard/admin/promotional-banners", icon: FiLayers, badge: null as string | null },
   { name: "Analytics", href: "/dashboard/admin/analytics", icon: FiBarChart2, badge: null as string | null },
-  { name: "Marketing & Pixels", href: "/dashboard/admin/marketing", icon: FiTarget, badge: "CAPI", badgeColor: "bg-purple-600" },
-  { name: "System Health", href: "/dashboard/admin/health", icon: FiActivity, badge: null as string | null },
-  { name: "API Scanner", href: "/dashboard/admin/scanner", icon: FiSearch, badge: null as string | null },
 ];
 
 const settingsItems = [
-  { name: "General", href: "/dashboard/admin/settings", icon: FiSettings },
+  { name: "Store Settings", href: "/dashboard/admin/settings", icon: FiSettings },
   { name: "Marketing & Tracking", href: "/dashboard/admin/marketing", icon: FiTarget },
   { name: "Theme", href: "/dashboard/admin/theme", icon: FiDroplet },
-  { name: "Site Content", href: "/dashboard/admin/content", icon: FiFileText },
-  { name: "Media", href: "/dashboard/admin/media", icon: FiImage },
 ];
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
@@ -221,7 +217,7 @@ const handleLogout = async () => {
         <div className="h-16 flex items-center justify-between px-4 border-b border-gray-700/50">
           {sidebarOpen && (
             <Link href="/dashboard/admin" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[#619d23] to-[#548a1e] flex items-center justify-center font-bold text-lg shadow-md">
+              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary)] flex items-center justify-center font-bold text-lg shadow-md">
                 S
               </div>
               <div>
@@ -244,7 +240,7 @@ const handleLogout = async () => {
           </button>
         </div>
 
-        <nav className="p-4 space-y-1 overflow-y-auto h-[calc(100vh-10rem)]" style={{ scrollbarWidth: "thin" }}>
+        <nav className="adm-side-scroll p-4 space-y-1 overflow-y-auto h-[calc(100vh-10rem)]">
           {sidebarOpen && (
             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-4 mb-3">Main Menu</p>
           )}
@@ -265,7 +261,7 @@ const handleLogout = async () => {
                     }
                   }}
                   className={`flex items-center justify-between px-4 py-3 rounded-md transition-all duration-200 ${
-                    active ? "bg-[#619d23] text-white shadow-md shadow-[#619d23]/25" : "text-gray-300 hover:bg-white/10 hover:text-white"
+                    active ? "bg-[var(--color-primary)] text-white shadow-md shadow-[color:var(--color-primary)]/25" : "text-gray-300 hover:bg-white/10 hover:text-white"
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -301,7 +297,7 @@ const handleLogout = async () => {
                         href={sub.href}
                         className={`block px-4 py-2 rounded-md text-sm transition-colors ${
                           pathname === sub.href
-                            ? "text-[#619d23] bg-[#619d23]/10"
+                            ? "text-[var(--color-primary)] bg-[var(--color-primary)]/10"
                             : "text-gray-400 hover:text-white hover:bg-white/5"
                         }`}
                       >
@@ -401,7 +397,7 @@ const handleLogout = async () => {
 
               {showNotifications && (
                 <div className="absolute right-0 mt-2 w-96 max-h-[500px] bg-white rounded-xl shadow-2xl border border-gray-100 overflow-hidden z-50">
-                  <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[#619d23]/5 to-[#548a1e]/5">
+                  <div className="p-4 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-[var(--color-primary)]/5 to-[var(--color-primary)]/5">
                     <div>
                       <h3 className="font-semibold text-gray-800">Notifications</h3>
                       <p className="text-xs text-gray-500">
@@ -411,7 +407,7 @@ const handleLogout = async () => {
                     {notifications.length > 0 && (
                       <button
                         onClick={markAllAsRead}
-                        className="text-xs text-[#619d23] hover:text-[#548a1e] font-medium hover:underline"
+                        className="text-xs text-[var(--color-primary)] hover:opacity-80 font-medium hover:underline"
                       >
                         Mark all read
                       </button>
@@ -433,7 +429,7 @@ const handleLogout = async () => {
                           key={notification.id}
                           onClick={() => handleNotificationClick(notification)}
                           className={`w-full text-left p-4 border-b border-gray-50 hover:bg-gray-50 transition-colors ${
-                            !notification.read ? "bg-[#619d23]/5 border-l-4 border-l-[#619d23]" : ""
+                            !notification.read ? "bg-[var(--color-primary)]/5 border-l-4 border-l-[var(--color-primary)]" : ""
                           }`}
                         >
                           <div className="flex items-start gap-3">
@@ -456,12 +452,12 @@ const handleLogout = async () => {
                                   </span>
                                 </p>
                                 {!notification.read && (
-                                  <span className="w-2 h-2 bg-[#619d23] rounded-full flex-shrink-0 mt-1.5" />
+                                  <span className="w-2 h-2 bg-[var(--color-primary)] rounded-full flex-shrink-0 mt-1.5" />
                                 )}
                               </div>
                               <div className="mt-1 space-y-1">
                                 <p className="text-xs text-gray-600">
-                                  <span className="font-medium text-[#619d23]">{notification.totalAmount} TK</span>
+                                  <span className="font-medium text-[var(--color-primary)]">{notification.totalAmount} TK</span>
                                   {" • "}
                                   {notification.itemCount} item{notification.itemCount > 1 ? "s" : ""}
                                   {" • "}
@@ -493,7 +489,7 @@ const handleLogout = async () => {
                     <div className="p-3 border-t border-gray-100 bg-gray-50">
                       <Link
                         href="/dashboard/admin/orders"
-                        className="block text-center text-sm text-[#619d23] hover:text-[#548a1e] font-medium"
+                        className="block text-center text-sm text-[var(--color-primary)] hover:opacity-80 font-medium"
                         onClick={() => setShowNotifications(false)}
                       >
                         View all orders →
@@ -506,7 +502,7 @@ const handleLogout = async () => {
 
             {/* Profile */}
             <div className="flex items-center gap-3 cursor-pointer hover:bg-gray-100 rounded-md px-3 py-2 transition-colors">
-              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[#619d23] to-[#548a1e] flex items-center justify-center text-white font-bold shadow-md">
+              <div className="w-10 h-10 rounded-md bg-gradient-to-br from-[var(--color-primary)] to-[var(--color-primary)] flex items-center justify-center text-white font-bold shadow-md">
                 A
               </div>
               <div className="hidden sm:block">

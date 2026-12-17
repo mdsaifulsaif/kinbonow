@@ -58,7 +58,6 @@ export interface SubscriptionItem {
   updatedAt: string;
 }
 
-
 export interface SubscriptionStats {
   total: number;
   active: number;
@@ -89,14 +88,6 @@ export const subscriptionApi = baseApi.injectEndpoints({
       providesTags: ["Subscriptions"],
     }),
 
-    getSubscriptionById: builder.query<{ success: boolean; data: SubscriptionItem }, string>({
-      query: (id) => ({
-        url: `/subscriptions/${id}`,
-        method: "GET",
-      }),
-      providesTags: (_result, _error, id) => [{ type: "Subscriptions", id }],
-    }),
-
     toggleSubscriptionStatus: builder.mutation<
       any,
       { id: string; status: "active" | "paused" | "cancelled" }
@@ -105,15 +96,6 @@ export const subscriptionApi = baseApi.injectEndpoints({
         url: `/subscriptions/${id}/toggle-status`,
         method: "PATCH",
         body: { status },
-      }),
-      invalidatesTags: ["Subscriptions"],
-    }),
-
-    updateSubscription: builder.mutation<any, { id: string; data: Partial<SubscriptionItem> }>({
-      query: ({ id, data }) => ({
-        url: `/subscriptions/${id}`,
-        method: "PATCH",
-        body: data,
       }),
       invalidatesTags: ["Subscriptions"],
     }),
@@ -284,9 +266,7 @@ export interface SubscriptionPackageItem {
 export const {
   useGetSubscriptionsQuery,
   useGetSubscriptionStatsQuery,
-  useGetSubscriptionByIdQuery,
   useToggleSubscriptionStatusMutation,
-  useUpdateSubscriptionMutation,
   useDeleteSubscriptionMutation,
   useUpdateSubscriptionPaymentStatusMutation,
   useAddSubscriptionPaymentRecordMutation,
@@ -299,5 +279,4 @@ export const {
   useUploadPackageImageMutation,
   useGetPackageCategoriesQuery,
 } = subscriptionApi;
-
 

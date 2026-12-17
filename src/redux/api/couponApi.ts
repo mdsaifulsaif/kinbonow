@@ -9,13 +9,6 @@ export const couponApi = baseApi.injectEndpoints({
             }),
             providesTags: ['Coupons']
         }),
-        getCouponById: builder.query({
-            query: (id) => ({
-                url: `/coupons/${id}`,
-                method: 'GET'
-            }),
-            providesTags: (result, error, id) => [{ type: 'Coupons', id }]
-        }),
         createCoupon: builder.mutation({
             query: (data) => ({
                 url: '/coupons',
@@ -39,21 +32,12 @@ export const couponApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: ['Coupons']
         }),
-        applyCoupon: builder.mutation({
-            query: (data) => ({
-                url: '/coupons/apply',
-                method: 'POST',
-                body: data
-            })
-        }),
     })
 });
 
 export const {
     useGetCouponsQuery,
-    useGetCouponByIdQuery,
     useCreateCouponMutation,
     useUpdateCouponMutation,
     useDeleteCouponMutation,
-    useApplyCouponMutation
 } = couponApi;

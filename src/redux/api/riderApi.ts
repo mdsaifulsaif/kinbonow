@@ -3,22 +3,6 @@ import { baseApi } from "./baseApi";
 const riderApi = baseApi.injectEndpoints({
   endpoints: (builder: any) => ({
     // ==================== RIDER APPLICATION ====================
-    applyForRider: builder.mutation({
-      query: (data: any) => ({
-        url: "/rider/apply",
-        method: "POST",
-        body: data,
-      }),
-      invalidatesTags: ["RiderApplication"],
-    }),
-
-    getMyApplication: builder.query({
-      query: () => ({
-        url: "/rider/my-application",
-        method: "GET",
-      }),
-      providesTags: ["RiderApplication"],
-    }),
 
     getAllApplications: builder.query({
       query: (args: any = {}) => ({
@@ -61,31 +45,6 @@ const riderApi = baseApi.injectEndpoints({
     
 
     // ==================== RIDER MANAGEMENT ====================
-    getMyProfile: builder.query({
-      query: () => ({
-        url: "/rider/my-profile",
-        method: "GET",
-      }),
-      providesTags: ["Rider"],
-    }),
-
-    updateRiderStatus: builder.mutation({
-      query: (data: any) => ({
-        url: "/rider/status",
-        method: "PATCH",
-        body: data,
-      }),
-      invalidatesTags: ["Rider"],
-    }),
-
-    updateLocation: builder.mutation({
-      query: (data: any) => ({
-        url: "/rider/location",
-        method: "PATCH",
-        body: data,
-      }),
-      invalidatesTags: ["Rider"],
-    }),
 
     getAllRiders: builder.query({
       query: (args: any = {}) => ({
@@ -95,16 +54,6 @@ const riderApi = baseApi.injectEndpoints({
         params: args,
       }),
       providesTags: ["Rider"],
-    }),
-
-    getRiderById: builder.query({
-      query: (id: string) => ({
-        url: `/rider/admin/${id}`,
-        method: "GET",
-      }),
-      providesTags: (_result: any, _error: any, id: string) => [
-        { type: "Rider", id },
-      ],
     }),
 
     updateAssignedAreas: builder.mutation({
@@ -128,18 +77,12 @@ const riderApi = baseApi.injectEndpoints({
 });
 
 export const {
-  useApplyForRiderMutation,
-  useGetMyApplicationQuery,
   useGetAllApplicationsQuery,
   useApproveApplicationMutation,
   useRejectApplicationMutation,
     useAssignRiderMutation,
 
-  useGetMyProfileQuery,
-  useUpdateRiderStatusMutation,
-  useUpdateLocationMutation,
   useGetAllRidersQuery,
-  useGetRiderByIdQuery,
   useUpdateAssignedAreasMutation,
   useToggleActiveStatusMutation,
 } = riderApi;

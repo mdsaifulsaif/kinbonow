@@ -9,10 +9,6 @@ export const categoryApi = baseApi.injectEndpoints({
             }),
             providesTags: ['Categories'],
         }),
-        getCategoryTree: builder.query({
-            query: () => '/categories/tree',
-            providesTags: ['Categories'],
-        }),
         getCategoryById: builder.query({
             query: (id) => `/categories/${id}`,
             providesTags: (result, error, id) => [{ type: 'Categories', id }],
@@ -33,6 +29,14 @@ export const categoryApi = baseApi.injectEndpoints({
             }),
             invalidatesTags: (result, error, { id }) => ['Categories', { type: 'Categories', id }],
         }),
+        setCategoryFeatured: builder.mutation({
+            query: ({ id, isFeatured }: { id: string; isFeatured: boolean }) => ({
+                url: `/categories/${id}/featured`,
+                method: 'PATCH',
+                body: { isFeatured },
+            }),
+            invalidatesTags: ['Categories'],
+        }),
         deleteCategory: builder.mutation({
             query: (id) => ({
                 url: `/categories/${id}`,
@@ -45,9 +49,9 @@ export const categoryApi = baseApi.injectEndpoints({
 
 export const {
     useGetCategoriesQuery,
-    useGetCategoryTreeQuery,
     useGetCategoryByIdQuery,
     useCreateCategoryMutation,
     useUpdateCategoryMutation,
     useDeleteCategoryMutation,
+    useSetCategoryFeaturedMutation,
 } = categoryApi;

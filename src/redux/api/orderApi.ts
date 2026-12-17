@@ -32,14 +32,6 @@ export const orderApi = baseApi.injectEndpoints({
       providesTags: ["Orders"],
     }),
 
-    getOrderStats: builder.query({
-      query: () => ({
-        url: "/order/admin/stats",
-        method: "GET",
-      }),
-      providesTags: ["Orders"],
-    }),
-
     getAdminOrderById: builder.query({
       query: (id) => ({
         url: `/order/admin/details/${id}`,
@@ -75,41 +67,7 @@ export const orderApi = baseApi.injectEndpoints({
       invalidatesTags: ["Orders"],
     }),
 
-    createOrder: builder.mutation({
-      query: (data) => ({
-        url: "/order/place-order",
-        method: "POST",
-        body: data,
-      }),
-      invalidatesTags: ["Orders"],
-    }),
-
-    getMyOrders: builder.query({
-      query: (params) => ({
-        url: "/order/my-orders",
-        method: "GET",
-        params,
-      }),
-      providesTags: ["Orders"],
-    }),
-
-    getMyOrderById: builder.query({
-      query: (id) => ({
-        url: `/order/my-orders/${id}`,
-        method: "GET",
-      }),
-      providesTags: ["Orders"],
-    }),
-
-    cancelOrder: builder.mutation({
-      query: (id) => ({
-        url: `/order/cancel/${id}`,
-        method: "PATCH",
-      }),
-      invalidatesTags: ["Orders"],
-    }),
-
-    // ✅ নতুন — Order Edit (customer নিজের order edit করতে পারবে, allowed status থাকলে)
+    // Admin: order edit (allowed status থাকলে)
     editOrderAdmin: builder.mutation({
       query: ({ id, payload }: { id: string; payload: any }) => ({
         url: `/order/admin/edit/${id}`,
@@ -130,19 +88,12 @@ export const orderApi = baseApi.injectEndpoints({
 });
 
 export const {
-  // Admin hooks
   useGetAdminOrdersQuery,
-  useGetOrderStatsQuery,
   useGetAdminOrderByIdQuery,
   useUpdateOrderStatusMutation,
   useUpdatePaymentStatusMutation,
   useAddAdminNoteMutation,
   useCreateOrderAdminMutation,
 
-  // User hooks
-  useCreateOrderMutation,
-  useGetMyOrdersQuery,
-  useGetMyOrderByIdQuery,
-  useCancelOrderMutation,
   useEditOrderAdminMutation,
 } = orderApi;

@@ -50,18 +50,6 @@ export const reviewApi = baseApi.injectEndpoints({
             invalidatesTags: ['Reviews']
         }),
 
-        // Get reviews for a specific product page
-        getProductReviews: builder.query({
-            query: ({ productId, ...params }) => ({
-                url: `/reviews/${productId}`,
-                method: 'GET',
-                params
-            }),
-            providesTags: (result, error, { productId }) => [{ type: 'Reviews', id: productId }]
-        }),
-
-        // Get a single review by ID
-
         // Update an existing review content
         updateReview: builder.mutation({
             query: ({ id, ...data }) => ({
@@ -88,7 +76,6 @@ export const {
     useUpdateReviewStatusMutation,
     useAddAdminReplyMutation,
     useDeleteReviewMutation,
-    useGetProductReviewsQuery,
     useUpdateReviewMutation,
       useToggleFeaturedReviewMutation,
 } = reviewApi;

@@ -1,115 +1,472 @@
-
 "use client";
 
-import { useState, useEffect } from 'react';
-import { FiGlobe, FiTruck, FiCreditCard, FiMail, FiShield } from 'react-icons/fi';
-import toast, { Toaster } from 'react-hot-toast';
-import { Tab } from './components/Tab';
-import { ShippingSettings, LocalShippingConfig } from './components/ShippingSettings';
-import { useGetAllShippingConfigsQuery, useUpdateShippingConfigMutation } from '@/redux/api/shippingPriceApi';
-import { PaymentSettings } from './components/PaymentSettings';
-import { NotificationSettings } from './components/NotificationSettings';
-import { SecuritySettings } from './components/SecuritySettings';
-import { GeneralSettings } from './components/GeneralSettings';
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import toast from "react-hot-toast";
+import type { IconType } from "react-icons";
+import {
+  FiArrowRight,
+  FiDroplet,
+  FiImage,
+  FiLayout,
+  FiPhone,
+  FiShare2,
+  FiShoppingBag,
+  FiSpeaker,
+  FiTarget,
+  FiTrash2,
+  FiTruck,
+  FiUploadCloud,
+} from "react-icons/fi";
+import { IStoreSettings, useGetStoreSettingsQuery, useUpdateStoreSettingsMutation } from "@/redux/api/settingsApi";
+import { useGetAllShippingConfigsQuery, useUpdateShippingConfigMutation } from "@/redux/api/shippingPriceApi";
+import { LocalShippingConfig, ShippingSettings } from "./components/ShippingSettings";
+import { Field, SectionCard, inputCls } from "./components/ui";
 
+type TextKey = Exclude<keyof IStoreSettings, "socialLinks" | "logo" | "favicon">;
+type SocialKey = keyof IStoreSettings["socialLinks"];
+type ImageKey = "logo" | "favicon";
+type ImageDraft = { file: File | null; preview: string; removed: boolean };
+
+const EMPTY_STORE: IStoreSettings = {
+  siteName: "",
+  tagline: "",
+  logo: "",
+  favicon: "",
+  email: "",
+  phone: "",
+  whatsapp: "",
+  address: "",
+  serviceHours: "",
+  announcement: "",
+  socialLinks: { facebook: "", instagram: "", youtube: "", tiktok: "" },
+};
+
+const NAV: { id: string; label: string; icon: IconType }[] = [
+  { id: "store", label: "Store", icon: FiShoppingBag },
+  { id: "contact", label: "Contact", icon: FiPhone },
+  { id: "announcement", label: "Announcement", icon: FiSpeaker },
+  { id: "social", label: "Social links", icon: FiShare2 },
+  { id: "delivery", label: "Delivery", icon: FiTruck },
+];
+
+const MORE_LINKS = [
+  { href: "/dashboard/admin/theme", label: "Theme", text: "Colors and fonts", icon: FiDroplet },
+  { href: "/dashboard/admin/home-sections", label: "Home page", text: "Sections, banners and order", icon: FiLayout },
+  { href: "/dashboard/admin/marketing", label: "Marketing & tracking", text: "Meta, GA4, GTM, TikTok", icon: FiTarget },
+];
+
+const SOCIALS: { key: SocialKey; label: string; placeholder: string }[] = [
+  { key: "facebook", label: "Facebook", placeholder: "https://facebook.com/yourpage" },
+  { key: "instagram", label: "Instagram", placeholder: "https://instagram.com/yourpage" },
+  { key: "youtube", label: "YouTube", placeholder: "https://youtube.com/@yourchannel" },
+  { key: "tiktok", label: "TikTok", placeholder: "https://tiktok.com/@yourpage" },
+];
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^\+?[0-9][0-9\s()-]{5,}$/;
+const ANNOUNCEMENT_MAX = 140;
+
+const errorMessage = (error: unknown, fallback: string) =>
+  (error as { data?: { message?: string } })?.data?.message || fallback;
+
+// Server এও একই নিয়ম আছে — এখানে আগে দেখিয়ে দেওয়া হয়
+const validateStore = (s: IStoreSettings) => {
+  const errors: Partial<Record<TextKey | SocialKey, string>> = {};
+  if (!s.siteName.trim()) errors.siteName = "Store name is required";
+  if (s.email.trim() && !EMAIL_RE.test(s.email.trim())) errors.email = "Enter a valid email address";
+  if (s.phone.trim() && !PHONE_RE.test(s.phone.trim())) errors.phone = "Enter a valid phone number";
+  if (s.whatsapp.trim() && !PHONE_RE.test(s.whatsapp.trim())) errors.whatsapp = "Enter a valid WhatsApp number";
+  if (s.announcement.length > ANNOUNCEMENT_MAX) errors.announcement = `Keep it under ${ANNOUNCEMENT_MAX} characters`;
+  for (const { key } of SOCIALS) {
+    const url = s.socialLinks[key].trim();
+    if (url && !/^https:\/\/\S+$/i.test(url)) errors[key] = "Must start with https://";
+  }
+  return errors;
+};
+
+const toShipping = (data: unknown): LocalShippingConfig => {
+  const list = (data as { data?: { type: string; tiers?: LocalShippingConfig["tiers"]; riderCommission?: number }[] })?.data;
+  const local = list?.find((item) => item.type === "local");
+  return { tiers: local?.tiers || [], riderCommission: local?.riderCommission ?? 70 };
+};
+
+const ImagePicker = ({
+  label,
+  hint,
+  current,
+  draft,
+  onPick,
+  onRemove,
+  square,
+}: {
+  label: string;
+  hint: string;
+  current: string;
+  draft: ImageDraft;
+  onPick: (file: File) => void;
+  onRemove: () => void;
+  square?: boolean;
+}) => {
+  const shown = draft.removed ? "" : draft.preview || current;
+  return (
+    <div className="flex items-center gap-4">
+      <div
+        className={`${square ? "w-16" : "w-36"} h-16 shrink-0 rounded-xl border border-dashed border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden`}
+      >
+        {shown ? <img src={shown} alt={label} className="max-w-full max-h-full object-contain p-1.5" /> : <FiImage className="text-gray-300" size={20} />}
+      </div>
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-gray-700">{label}</p>
+        <p className="text-xs text-gray-400 mb-2">{hint}</p>
+        <div className="flex gap-2">
+          <label className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full border border-gray-200 text-xs font-semibold text-gray-700 cursor-pointer hover:border-[var(--color-primary)] hover:text-[var(--color-primary)] focus-within:ring-4 focus-within:ring-[color:var(--color-primary)]/10">
+            <FiUploadCloud size={13} /> {shown ? "Change" : "Upload"}
+            <input
+              type="file"
+              accept="image/*"
+              className="sr-only"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (file) onPick(file);
+                e.target.value = "";
+              }}
+            />
+          </label>
+          {shown && (
+            <button
+              type="button"
+              onClick={onRemove}
+              className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold text-red-500 hover:bg-red-50"
+            >
+              <FiTrash2 size={13} /> Remove
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
 
 export default function SettingsPage() {
-  const { data: apiResponse, isLoading, refetch } = useGetAllShippingConfigsQuery({});
-  const [updateShippingConfig, { isLoading: isUpdating }] = useUpdateShippingConfigMutation();
-  
-  const [activeTab, setActiveTab] = useState('shipping');
-  
-  // ✅ শুধু local shipping config
-  const [shippingConfig, setShippingConfig] = useState<LocalShippingConfig>({
-    type: "local",
-    tiers: [],
-    riderCommission: 70,
-    isActive: true,
-  });
+  const { data: storeRes, isLoading: storeLoading } = useGetStoreSettingsQuery();
+  const { data: shippingRes, isLoading: shippingLoading } = useGetAllShippingConfigsQuery({});
+  const [updateStore, { isLoading: savingStore }] = useUpdateStoreSettingsMutation();
+  const [updateShipping, { isLoading: savingShipping }] = useUpdateShippingConfigMutation();
 
+  const savedStore = storeRes?.data;
+  const savedShipping = useMemo(() => toShipping(shippingRes), [shippingRes]);
+
+  const [store, setStore] = useState<IStoreSettings>(EMPTY_STORE);
+  const [shipping, setShipping] = useState<LocalShippingConfig>({ tiers: [], riderCommission: 70 });
+  const [images, setImages] = useState<Record<ImageKey, ImageDraft>>({
+    logo: { file: null, preview: "", removed: false },
+    favicon: { file: null, preview: "", removed: false },
+  });
+  const [showErrors, setShowErrors] = useState(false);
+
+  // Server থেকে data এলে (বা save এর পর) form আবার সেই মানে বসে
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    const local = apiResponse?.data?.find((item: any) => item.type === "local");
-    if (local) {
-      setShippingConfig({
-        type: "local",
-        tiers: local.tiers || [],
-        riderCommission: local.riderCommission ?? 70,
-        isActive: local.isActive ?? true,
-      });
+    if (savedStore) setStore(savedStore);
+  }, [savedStore]);
+  useEffect(() => {
+    setShipping(savedShipping);
+  }, [savedShipping]);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // পুরনো preview URL ছেড়ে দেওয়া (বদলালে আর page ছাড়লে)
+  const previews = useRef<Record<ImageKey, string>>({ logo: "", favicon: "" });
+  const setPreview = (key: ImageKey, url: string) => {
+    if (previews.current[key]) URL.revokeObjectURL(previews.current[key]);
+    previews.current[key] = url;
+  };
+  useEffect(() => {
+    const current = previews.current;
+    return () => Object.values(current).forEach((url) => url && URL.revokeObjectURL(url));
+  }, []);
+
+  const imagesDirty = images.logo.file || images.logo.removed || images.favicon.file || images.favicon.removed;
+  const storeDirty = Boolean(savedStore && (JSON.stringify(store) !== JSON.stringify(savedStore) || imagesDirty));
+  const shippingDirty = JSON.stringify(shipping) !== JSON.stringify(savedShipping);
+  const dirty = storeDirty || shippingDirty;
+  const saving = savingStore || savingShipping;
+  const errors = validateStore(store);
+
+  const setText = (key: TextKey, value: string) => setStore((prev) => ({ ...prev, [key]: value }));
+  const setSocial = (key: SocialKey, value: string) =>
+    setStore((prev) => ({ ...prev, socialLinks: { ...prev.socialLinks, [key]: value } }));
+
+  const pickImage = (key: ImageKey, file: File) => {
+    if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
+    if (file.size > 5 * 1024 * 1024) return toast.error("Image must be under 5 MB");
+    const preview = URL.createObjectURL(file);
+    setPreview(key, preview);
+    setImages((prev) => ({ ...prev, [key]: { file, preview, removed: false } }));
+  };
+  const removeImage = (key: ImageKey) => {
+    setPreview(key, "");
+    setImages((prev) => ({ ...prev, [key]: { file: null, preview: "", removed: true } }));
+  };
+  const resetImages = () => {
+    setPreview("logo", "");
+    setPreview("favicon", "");
+    setImages({ logo: { file: null, preview: "", removed: false }, favicon: { file: null, preview: "", removed: false } });
+  };
+
+  const discard = () => {
+    if (savedStore) setStore(savedStore);
+    setShipping(savedShipping);
+    resetImages();
+    setShowErrors(false);
+  };
+
+  const saveStore = async () => {
+    const form = new FormData();
+    const keys: TextKey[] = ["siteName", "tagline", "email", "phone", "whatsapp", "address", "serviceHours", "announcement"];
+    keys.forEach((key) => form.append(key, store[key].trim()));
+    form.append("socialLinks", JSON.stringify(store.socialLinks));
+    (["logo", "favicon"] as const).forEach((key) => {
+      const img = images[key];
+      if (img.file) form.append(key, img.file);
+      else if (img.removed) form.append(key === "logo" ? "removeLogo" : "removeFavicon", "true");
+    });
+    await updateStore(form).unwrap();
+    resetImages();
+  };
+
+  const saveShipping = async () => {
+    const tiers = shipping.tiers.map((t) => ({ min: Number(t.min), max: Number(t.max), charge: Number(t.charge) }));
+    const riderCommission = Number(shipping.riderCommission);
+    if (tiers.length === 0) throw new Error("অন্তত একটা delivery charge tier দিন");
+    if (
+      shipping.tiers.some((t) => [t.min, t.max, t.charge].some((v) => v === "")) ||
+      tiers.some((t) => [t.min, t.max, t.charge].some((n) => !Number.isFinite(n) || n < 0) || t.min > t.max)
+    ) {
+      throw new Error("Tier এর from/up to/charge ঠিক করুন (from, up to এর চেয়ে বড় হতে পারবে না)");
     }
-  }, [apiResponse]);
+    if (shipping.riderCommission === "" || !Number.isFinite(riderCommission) || riderCommission < 0 || riderCommission > 100) {
+      throw new Error("Rider commission 0 থেকে 100 এর মধ্যে দিন");
+    }
+    await updateShipping({ type: "local", tiers, riderCommission }).unwrap();
+  };
 
   const handleSave = async () => {
-    const tiers = shippingConfig.tiers.map((t) => ({
-      min: Number(t.min),
-      max: Number(t.max),
-      charge: Number(t.charge),
-    }));
-    const riderCommission = Number(shippingConfig.riderCommission);
-
-    if (tiers.length === 0) {
-      toast.error("অন্তত একটা delivery charge tier দিন");
+    if (storeDirty && Object.keys(errors).length) {
+      setShowErrors(true);
+      toast.error("Please fix the highlighted fields");
       return;
     }
-    if (tiers.some((t) => [t.min, t.max, t.charge].some((n) => !Number.isFinite(n) || n < 0) || t.min > t.max)) {
-      toast.error("Tier এর min/max/charge ঠিক করুন (min, max এর চেয়ে বড় হতে পারবে না)");
-      return;
-    }
-    if (shippingConfig.riderCommission === "" || !Number.isFinite(riderCommission) || riderCommission < 0 || riderCommission > 100) {
-      toast.error("Rider commission 0 থেকে 100 এর মধ্যে দিন");
-      return;
-    }
-
     try {
-      await updateShippingConfig({ type: "local", tiers, riderCommission }).unwrap();
-      toast.success("Shipping settings saved successfully!");
-      refetch();
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to save changes.");
+      if (shippingDirty) await saveShipping();
+      if (storeDirty) await saveStore();
+      setShowErrors(false);
+      toast.success("Settings saved");
+    } catch (error) {
+      toast.error(error instanceof Error && !("data" in error) ? error.message : errorMessage(error, "Could not save settings"));
     }
   };
 
-  const tabs = [
-    { id: 'general', label: 'General', icon: FiGlobe },
-    { id: 'shipping', label: 'Shipping', icon: FiTruck },
-    { id: 'payment', label: 'Payment', icon: FiCreditCard },
-    { id: 'notifications', label: 'Notifications', icon: FiMail },
-    { id: 'security', label: 'Security', icon: FiShield },
-  ];
+  const err = (key: TextKey | SocialKey) => (showErrors ? errors[key] : undefined);
+  const textInput = (key: TextKey, placeholder: string, type = "text") => (
+    <input
+      id={key}
+      type={type}
+      className={`${inputCls} ${err(key) ? "!border-red-300" : ""}`}
+      value={store[key]}
+      placeholder={placeholder}
+      aria-invalid={Boolean(err(key))}
+      onChange={(e) => setText(key, e.target.value)}
+    />
+  );
+
+  if (storeLoading || shippingLoading) {
+    return (
+      <div className="space-y-4" aria-busy="true">
+        <div className="h-10 w-56 rounded-xl bg-gray-100 animate-pulse" />
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-48 rounded-2xl bg-gray-100 animate-pulse" />
+        ))}
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-6">
-      <Toaster position="top-right" />
-      <div className="flex justify-between items-center">
+    <div className="pb-28">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="text-3xl font-bold text-gray-800">Settings</h1>
+          <h1 className="text-2xl font-bold text-gray-800">Store settings</h1>
+          <p className="text-sm text-gray-500 mt-1">Your store details, contact info and delivery charges, shown across the website.</p>
         </div>
         <button
+          type="button"
           onClick={handleSave}
-          disabled={isUpdating || isLoading}
-          className="px-6 py-3 bg-[#5CAF90] text-white rounded-xl font-semibold hover:shadow-lg transition-all"
+          disabled={!dirty || saving}
+          className="h-11 px-6 rounded-full bg-[var(--color-primary)] text-white text-sm font-semibold shadow-sm hover:opacity-90 disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          {isUpdating ? "Saving..." : "Save All Changes"}
+          {saving ? "Saving…" : "Save changes"}
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-        <div className="flex overflow-x-auto border-b border-gray-100">
-          {tabs.map(tab => (
-            <Tab key={tab.id} active={activeTab === tab.id} onClick={() => setActiveTab(tab.id)} icon={tab.icon}>
-              {tab.label}
-            </Tab>
+      <div className="grid gap-6 lg:grid-cols-[220px_minmax(0,1fr)] items-start">
+        {/* বাম পাশের ছোট menu */}
+        <nav aria-label="Settings sections" className="lg:sticky lg:top-24 flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible -mx-1 px-1">
+          {NAV.map(({ id, label, icon: Icon }) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className="shrink-0 flex items-center gap-2.5 h-10 px-3.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-white hover:text-[var(--color-primary)]"
+            >
+              <Icon size={16} /> {label}
+            </a>
           ))}
-        </div>
-        <div className="p-8">
-           {activeTab === 'general' && <GeneralSettings />}
-          {activeTab === 'shipping' && (
-            <ShippingSettings config={shippingConfig} setConfig={setShippingConfig} />
-          )}
-          {activeTab === 'payment' && <PaymentSettings />}
-           {activeTab === 'notifications' && <NotificationSettings />}          {activeTab === 'security' && <SecuritySettings />}
+          <div className="hidden lg:block mt-4 pt-4 border-t border-gray-200">
+            <p className="px-3.5 mb-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400">More settings</p>
+            {MORE_LINKS.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex items-center gap-2.5 h-10 px-3.5 rounded-xl text-sm font-medium text-gray-600 hover:bg-white hover:text-[var(--color-primary)]"
+              >
+                <Icon size={16} /> {label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+
+        <div className="space-y-6 min-w-0">
+          <SectionCard id="store" icon={FiShoppingBag} title="Store" description="Name, short description and logo.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field label="Store name" htmlFor="siteName" error={err("siteName")}>
+                {textInput("siteName", "ShodaiBari")}
+              </Field>
+              <Field label="Service hours" htmlFor="serviceHours" hint="Contact page এ দেখায়">
+                {textInput("serviceHours", "7 days · 7:00 AM – 10:00 PM")}
+              </Field>
+              <Field label="Short description" htmlFor="tagline" hint="Footer এ logo এর নিচে দেখায়" className="md:col-span-2">
+                <textarea
+                  id="tagline"
+                  rows={3}
+                  maxLength={300}
+                  className={`${inputCls} h-auto py-2.5 resize-none`}
+                  value={store.tagline}
+                  onChange={(e) => setText("tagline", e.target.value)}
+                />
+              </Field>
+            </div>
+            <div className="grid gap-5 md:grid-cols-2 mt-6 pt-6 border-t border-gray-100">
+              <ImagePicker
+                label="Logo"
+                hint="PNG or SVG, transparent background"
+                current={savedStore?.logo || ""}
+                draft={images.logo}
+                onPick={(file) => pickImage("logo", file)}
+                onRemove={() => removeImage("logo")}
+              />
+              <ImagePicker
+                label="Favicon"
+                hint="Square image, at least 64×64"
+                current={savedStore?.favicon || ""}
+                draft={images.favicon}
+                onPick={(file) => pickImage("favicon", file)}
+                onRemove={() => removeImage("favicon")}
+                square
+              />
+            </div>
+          </SectionCard>
+
+          <SectionCard id="contact" icon={FiPhone} title="Contact" description="Shown in the top bar, footer, contact and order pages.">
+            <div className="grid gap-5 md:grid-cols-2">
+              <Field label="Phone (helpline)" htmlFor="phone" error={err("phone")}>
+                {textInput("phone", "01XXX-XXXXXX", "tel")}
+              </Field>
+              <Field label="WhatsApp" htmlFor="whatsapp" error={err("whatsapp")}>
+                {textInput("whatsapp", "01XXX-XXXXXX", "tel")}
+              </Field>
+              <Field label="Support email" htmlFor="email" error={err("email")}>
+                {textInput("email", "support@example.com", "email")}
+              </Field>
+              <Field label="Address" htmlFor="address">
+                {textInput("address", "Barisal city, Bangladesh")}
+              </Field>
+            </div>
+          </SectionCard>
+
+          <SectionCard id="announcement" icon={FiSpeaker} title="Announcement bar" description="The thin line at the very top of every page.">
+            <Field
+              label="Message"
+              htmlFor="announcement"
+              error={err("announcement")}
+              hint={`${store.announcement.length}/${ANNOUNCEMENT_MAX} · খালি রাখলে শুধু phone number দেখাবে`}
+            >
+              {textInput("announcement", "Free delivery on your first order")}
+            </Field>
+            <div className="mt-4">
+              <p className="text-xs font-medium text-gray-400 mb-1.5">Preview</p>
+              <div className="rounded-xl bg-[var(--color-primary)] text-white text-[13px] text-center px-4 py-2.5 truncate">
+                {store.announcement.trim() && <>{store.announcement.trim()} · </>}
+                <span className="font-semibold">{store.phone || "phone"}</span>
+              </div>
+            </div>
+          </SectionCard>
+
+          <SectionCard id="social" icon={FiShare2} title="Social links" description="Empty links are hidden on the website.">
+            <div className="grid gap-5 md:grid-cols-2">
+              {SOCIALS.map(({ key, label, placeholder }) => (
+                <Field key={key} label={label} htmlFor={`social-${key}`} error={err(key)}>
+                  <input
+                    id={`social-${key}`}
+                    type="url"
+                    className={`${inputCls} ${err(key) ? "!border-red-300" : ""}`}
+                    value={store.socialLinks[key]}
+                    placeholder={placeholder}
+                    onChange={(e) => setSocial(key, e.target.value)}
+                  />
+                </Field>
+              ))}
+            </div>
+          </SectionCard>
+
+          <SectionCard id="delivery" icon={FiTruck} title="Delivery" description="Delivery charge inside your service areas, and the rider's share.">
+            <ShippingSettings config={shipping} setConfig={setShipping} />
+          </SectionCard>
+
+          <div className="grid gap-3 sm:grid-cols-3 lg:hidden">
+            {MORE_LINKS.map(({ href, label, text, icon: Icon }) => (
+              <Link key={href} href={href} className="flex items-center gap-3 bg-white rounded-2xl border border-gray-100 p-4 hover:border-[var(--color-primary)]">
+                <span className="w-9 h-9 rounded-xl bg-[var(--color-primary)]/10 text-[var(--color-primary)] flex items-center justify-center">
+                  <Icon size={16} />
+                </span>
+                <span className="flex-1 min-w-0">
+                  <span className="block text-sm font-semibold text-gray-800">{label}</span>
+                  <span className="block text-xs text-gray-400 truncate">{text}</span>
+                </span>
+                <FiArrowRight className="text-gray-300" />
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* Save না করা পরিবর্তন থাকলে নিচে bar */}
+      {dirty && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-xl">
+          <div role="status" className="flex items-center gap-3 rounded-2xl bg-gray-900 text-white pl-5 pr-2 py-2 shadow-2xl">
+            <span className="flex-1 text-sm">You have unsaved changes</span>
+            <button type="button" onClick={discard} disabled={saving} className="h-9 px-4 rounded-full text-sm font-medium text-gray-300 hover:text-white">
+              Discard
+            </button>
+            <button
+              type="button"
+              onClick={handleSave}
+              disabled={saving}
+              className="h-9 px-5 rounded-full bg-[var(--color-primary)] text-sm font-semibold hover:opacity-90 disabled:opacity-60"
+            >
+              {saving ? "Saving…" : "Save"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
