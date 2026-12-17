@@ -14,6 +14,15 @@ export interface IStoreSettings {
   socialLinks: { facebook: string; instagram: string; youtube: string; tiktok: string };
 }
 
+export interface IOfferPopup {
+  isActive: boolean;
+  image: string;
+  link: string;
+  title: string;
+  startsAt: string | null;
+  endsAt: string | null;
+}
+
 // দোকানের সাধারণ তথ্য — site এর header, footer, contact page এ দেখায়
 const settingsApi = baseApi.injectEndpoints({
   endpoints: (builder) => ({
@@ -25,7 +34,21 @@ const settingsApi = baseApi.injectEndpoints({
       query: (body) => ({ url: "/settings/update", method: "PATCH", body }),
       invalidatesTags: ["StoreSetting"],
     }),
+    // প্রথমবার site এ এলে offer popup
+    getOfferPopup: builder.query<{ data: IOfferPopup }, void>({
+      query: () => ({ url: "/settings/popup/admin", method: "GET" }),
+      providesTags: ["StoreSetting"],
+    }),
+    updateOfferPopup: builder.mutation<{ data: IOfferPopup }, FormData>({
+      query: (body) => ({ url: "/settings/popup", method: "PATCH", body }),
+      invalidatesTags: ["StoreSetting"],
+    }),
   }),
 });
 
-export const { useGetStoreSettingsQuery, useUpdateStoreSettingsMutation } = settingsApi;
+export const {
+  useGetStoreSettingsQuery,
+  useUpdateStoreSettingsMutation,
+  useGetOfferPopupQuery,
+  useUpdateOfferPopupMutation,
+} = settingsApi;

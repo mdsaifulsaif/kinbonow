@@ -17,8 +17,17 @@ import {
   FiTrash2,
   FiTruck,
   FiUploadCloud,
+  FiGift,
 } from "react-icons/fi";
-import { IStoreSettings, useGetStoreSettingsQuery, useUpdateStoreSettingsMutation } from "@/redux/api/settingsApi";
+import {
+  IOfferPopup,
+  IStoreSettings,
+  useGetOfferPopupQuery,
+  useGetStoreSettingsQuery,
+  useUpdateOfferPopupMutation,
+  useUpdateStoreSettingsMutation,
+} from "@/redux/api/settingsApi";
+import { useGetCategoriesQuery } from "@/redux/api/categoryApi";
 import { useGetAllShippingConfigsQuery, useUpdateShippingConfigMutation } from "@/redux/api/shippingPriceApi";
 import { LocalShippingConfig, ShippingSettings } from "./components/ShippingSettings";
 import { Field, SectionCard, inputCls } from "./components/ui";
@@ -48,6 +57,7 @@ const NAV: { id: string; label: string; icon: IconType }[] = [
   { id: "announcement", label: "Announcement", icon: FiSpeaker },
   { id: "social", label: "Social links", icon: FiShare2 },
   { id: "delivery", label: "Delivery", icon: FiTruck },
+  { id: "popup", label: "Offer popup", icon: FiGift },
 ];
 
 const MORE_LINKS = [
@@ -148,14 +158,43 @@ const ImagePicker = ({
   );
 };
 
+type PopupDraft = { isActive: boolean; link: string; title: string; startsAt: string; endsAt: string };
+const EMPTY_POPUP: PopupDraft = { isActive: false, link: "", title: "", startsAt: "", endsAt: "" };
+// date input এর জন্য local তারিখ (UTC না — নইলে বাংলাদেশ সময়ে এক দিন সরে যায়)
+const dayOf = (iso: string | null) => {
+  if (!iso) return "";
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+const SAFE_LINK = /^(\/(?!\/)[^\s\\]*|https:\/\/\S+)$/i;
+const toPopupDraft = (p?: IOfferPopup): PopupDraft =>
+  p ? { isActive: p.isActive, link: p.link, title: p.title, startsAt: dayOf(p.startsAt), endsAt: dayOf(p.endsAt) } : EMPTY_POPUP;
+const EMPTY_IMAGE: ImageDraft = { file: null, preview: "", removed: false };
+
+// popup এ click করলে কোথায় যাবে — এক চাপে বসানোর জন্য
+const POPUP_LINKS = [
+  { label: "On-sale products", link: "/search?onSale=true" },
+  { label: "Featured products", link: "/search?filter=featured" },
+  { label: "Combo packs", link: "/search?type=combo" },
+  { label: "Subscriptions", link: "/#plans" },
+];
+
 export default function SettingsPage() {
   const { data: storeRes, isLoading: storeLoading } = useGetStoreSettingsQuery();
   const { data: shippingRes, isLoading: shippingLoading } = useGetAllShippingConfigsQuery({});
   const [updateStore, { isLoading: savingStore }] = useUpdateStoreSettingsMutation();
   const [updateShipping, { isLoading: savingShipping }] = useUpdateShippingConfigMutation();
+  const { data: popupRes } = useGetOfferPopupQuery();
+  const [updatePopup, { isLoading: savingPopup }] = useUpdateOfferPopupMutation();
+  const { data: catRes } = useGetCategoriesQuery({ status: "active", limit: 100 });
+  const categories: { _id: string; name: string; slug: string }[] = catRes?.data || [];
 
   const savedStore = storeRes?.data;
   const savedShipping = useMemo(() => toShipping(shippingRes), [shippingRes]);
+  const savedPopup = popupRes?.data;
+  const savedPopupDraft = useMemo(() => toPopupDraft(savedPopup), [savedPopup]);
+  const [popup, setPopup] = useState<PopupDraft>(EMPTY_POPUP);
+  const [popupImage, setPopupImage] = useState<ImageDraft>(EMPTY_IMAGE);
 
   const [store, setStore] = useState<IStoreSettings>(EMPTY_STORE);
   const [shipping, setShipping] = useState<LocalShippingConfig>({ tiers: [], riderCommission: 70 });
@@ -173,11 +212,14 @@ export default function SettingsPage() {
   useEffect(() => {
     setShipping(savedShipping);
   }, [savedShipping]);
+  useEffect(() => {
+    setPopup(savedPopupDraft);
+  }, [savedPopupDraft]);
   /* eslint-enable react-hooks/set-state-in-effect */
 
   // পুরনো preview URL ছেড়ে দেওয়া (বদলালে আর page ছাড়লে)
-  const previews = useRef<Record<ImageKey, string>>({ logo: "", favicon: "" });
-  const setPreview = (key: ImageKey, url: string) => {
+  const previews = useRef<Record<string, string>>({ logo: "", favicon: "", popup: "" });
+  const setPreview = (key: ImageKey | "popup", url: string) => {
     if (previews.current[key]) URL.revokeObjectURL(previews.current[key]);
     previews.current[key] = url;
   };
@@ -189,8 +231,10 @@ export default function SettingsPage() {
   const imagesDirty = images.logo.file || images.logo.removed || images.favicon.file || images.favicon.removed;
   const storeDirty = Boolean(savedStore && (JSON.stringify(store) !== JSON.stringify(savedStore) || imagesDirty));
   const shippingDirty = JSON.stringify(shipping) !== JSON.stringify(savedShipping);
-  const dirty = storeDirty || shippingDirty;
-  const saving = savingStore || savingShipping;
+  const popupDirty = Boolean(savedPopup && (JSON.stringify(popup) !== JSON.stringify(savedPopupDraft) || popupImage.file || popupImage.removed));
+  const dirty = storeDirty || shippingDirty || popupDirty;
+  const saving = savingStore || savingShipping || savingPopup;
+  const popupHasImage = !popupImage.removed && Boolean(popupImage.file || savedPopup?.image);
   const errors = validateStore(store);
 
   const setText = (key: TextKey, value: string) => setStore((prev) => ({ ...prev, [key]: value }));
@@ -214,9 +258,23 @@ export default function SettingsPage() {
     setImages({ logo: { file: null, preview: "", removed: false }, favicon: { file: null, preview: "", removed: false } });
   };
 
+  const pickPopupImage = (file: File) => {
+    if (!file.type.startsWith("image/")) return toast.error("Please choose an image file");
+    if (file.size > 5 * 1024 * 1024) return toast.error("Image must be under 5 MB");
+    const preview = URL.createObjectURL(file);
+    setPreview("popup", preview);
+    setPopupImage({ file, preview, removed: false });
+  };
+  const resetPopupImage = (removed = false) => {
+    setPreview("popup", "");
+    setPopupImage({ ...EMPTY_IMAGE, removed });
+  };
+
   const discard = () => {
     if (savedStore) setStore(savedStore);
     setShipping(savedShipping);
+    setPopup(savedPopupDraft);
+    resetPopupImage();
     resetImages();
     setShowErrors(false);
   };
@@ -251,6 +309,23 @@ export default function SettingsPage() {
     await updateShipping({ type: "local", tiers, riderCommission }).unwrap();
   };
 
+  const savePopup = async () => {
+    if (popup.isActive && !popupHasImage) throw new Error("Popup চালু করতে আগে একটা ছবি দিন");
+    if (popup.link.trim() && !SAFE_LINK.test(popup.link.trim())) throw new Error("Popup link হবে /search… এর মতো site path বা https:// link");
+    if (popup.startsAt && popup.endsAt && popup.endsAt < popup.startsAt) throw new Error("Popup এর শেষ তারিখ শুরুর পরে হতে হবে");
+    const form = new FormData();
+    form.append("isActive", String(popup.isActive));
+    form.append("link", popup.link.trim());
+    form.append("title", popup.title.trim());
+    // দিনের শুরু থেকে দিনের শেষ পর্যন্ত (local time)
+    form.append("startsAt", popup.startsAt ? new Date(`${popup.startsAt}T00:00:00`).toISOString() : "");
+    form.append("endsAt", popup.endsAt ? new Date(`${popup.endsAt}T23:59:59`).toISOString() : "");
+    if (popupImage.file) form.append("image", popupImage.file);
+    else if (popupImage.removed) form.append("removeImage", "true");
+    await updatePopup(form).unwrap();
+    resetPopupImage();
+  };
+
   const handleSave = async () => {
     if (storeDirty && Object.keys(errors).length) {
       setShowErrors(true);
@@ -260,6 +335,7 @@ export default function SettingsPage() {
     try {
       if (shippingDirty) await saveShipping();
       if (storeDirty) await saveStore();
+      if (popupDirty) await savePopup();
       setShowErrors(false);
       toast.success("Settings saved");
     } catch (error) {
@@ -429,6 +505,92 @@ export default function SettingsPage() {
 
           <SectionCard id="delivery" icon={FiTruck} title="Delivery" description="Delivery charge inside your service areas, and the rider's share.">
             <ShippingSettings config={shipping} setConfig={setShipping} />
+          </SectionCard>
+
+          <SectionCard
+            id="popup"
+            icon={FiGift}
+            title="Offer popup"
+            description="প্রথমবার site এ এলে offer এর ছবি দেখায়। ছবিতে click করলে নিচের link এ যায়। একজন একবারই দেখে; নতুন ছবি/link দিলে আবার একবার।"
+            action={
+              <button
+                type="button"
+                role="switch"
+                aria-checked={popup.isActive}
+                aria-label="Show offer popup"
+                onClick={() => setPopup((p) => ({ ...p, isActive: !p.isActive }))}
+                className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${popup.isActive ? "bg-[var(--color-primary)]" : "bg-gray-200"}`}
+              >
+                <span className={`inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${popup.isActive ? "translate-x-[22px]" : "translate-x-0.5"}`} />
+              </button>
+            }
+          >
+            <div className="grid gap-6 md:grid-cols-[220px_minmax(0,1fr)]">
+              <div>
+                <p className="text-sm font-medium text-gray-700 mb-1.5">Offer image</p>
+                <label className="block aspect-square rounded-2xl border border-dashed border-gray-200 bg-gray-50 overflow-hidden cursor-pointer hover:border-[var(--color-primary)] focus-within:ring-4 focus-within:ring-[color:var(--color-primary)]/10">
+                  {(!popupImage.removed && (popupImage.preview || savedPopup?.image)) ? (
+                    <img src={popupImage.preview || savedPopup?.image} alt="Offer popup" className="w-full h-full object-contain" />
+                  ) : (
+                    <span className="h-full flex flex-col items-center justify-center gap-2 text-gray-400 text-sm">
+                      <FiUploadCloud size={22} /> Upload image
+                    </span>
+                  )}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="sr-only"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) pickPopupImage(file);
+                      e.target.value = "";
+                    }}
+                  />
+                </label>
+                <p className="text-xs text-gray-400 mt-1.5">বর্গাকার বা লম্বা ছবি ভালো দেখায় (যেমন 1080×1080)।</p>
+                {!popupImage.removed && (popupImage.preview || savedPopup?.image) && (
+                  <button type="button" onClick={() => resetPopupImage(true)} className="mt-2 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold text-red-500 hover:bg-red-50">
+                    <FiTrash2 size={13} /> Remove image
+                  </button>
+                )}
+              </div>
+
+              <div className="space-y-5 min-w-0">
+                <Field label="Click করলে যাবে" htmlFor="popup-link" hint="Site এর path (যেমন /category/fruits) বা https:// link। খালি রাখলে শুধু ছবি দেখাবে।">
+                  <input id="popup-link" className={inputCls} value={popup.link} placeholder="/search?onSale=true" onChange={(e) => setPopup((p) => ({ ...p, link: e.target.value }))} />
+                </Field>
+                <div className="flex flex-wrap gap-2 -mt-2">
+                  {[...POPUP_LINKS, ...categories.map((c) => ({ label: c.name, link: `/category/${c.slug}` }))].map((o) => (
+                    <button
+                      key={o.link}
+                      type="button"
+                      onClick={() => setPopup((p) => ({ ...p, link: o.link }))}
+                      className={`h-8 px-3 rounded-full text-xs font-semibold border transition-colors ${popup.link === o.link ? "bg-[var(--color-primary)] border-[var(--color-primary)] text-white" : "border-gray-200 text-gray-600 hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"}`}
+                    >
+                      {o.label}
+                    </button>
+                  ))}
+                </div>
+                <Field label="Offer এর নাম" htmlFor="popup-title" hint="ছবির বিবরণ (screen reader ও SEO এর জন্য)">
+                  <input id="popup-title" className={inputCls} maxLength={120} value={popup.title} placeholder="Eid offer — 20% off vegetables" onChange={(e) => setPopup((p) => ({ ...p, title: e.target.value }))} />
+                </Field>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label="শুরু (optional)" htmlFor="popup-start">
+                    <input id="popup-start" type="date" className={inputCls} value={popup.startsAt} onChange={(e) => setPopup((p) => ({ ...p, startsAt: e.target.value }))} />
+                  </Field>
+                  <Field label="শেষ (optional)" htmlFor="popup-end" hint="শেষ দিনের রাত ১২টা পর্যন্ত দেখাবে">
+                    <input id="popup-end" type="date" className={inputCls} value={popup.endsAt} min={popup.startsAt || undefined} onChange={(e) => setPopup((p) => ({ ...p, endsAt: e.target.value }))} />
+                  </Field>
+                </div>
+                <p className={`text-sm rounded-xl px-4 py-3 ${popup.isActive ? "bg-[var(--color-primary)]/10 text-[var(--color-primary)]" : "bg-gray-50 text-gray-500"}`}>
+                  {popup.isActive
+                    ? popupHasImage
+                      ? "চালু — save করার পর নতুন visitor রা এই popup দেখবে।"
+                      : "চালু করতে একটা ছবি দিন।"
+                    : "বন্ধ — কেউ popup দেখবে না।"}
+                </p>
+              </div>
+            </div>
           </SectionCard>
 
           <div className="grid gap-3 sm:grid-cols-3 lg:hidden">
