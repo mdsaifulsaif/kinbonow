@@ -48,8 +48,10 @@
   --color-primary-dark: #17382B;
   --color-secondary: #3E4A41;
   --color-accent: #9A3F1B;
-  --color-background: #F6F3EC;
-  --color-surface: #EBE6D9;
+  /* page = cream (site এর মতো), background = card এর সাদা */
+  --color-page: #F6F3EC;
+  --color-background: #FFFFFF;
+  --color-surface: #F6F3EC;
   --color-text-primary: #17261E;
   --color-text-secondary: #3E4A41;
   --color-text-muted: #5C645B;
@@ -71,15 +73,16 @@
   --font-size-5xl: 3rem;
 
   /* Border Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  /* site এর মতো গোল কোণা (card 16px) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
   --radius-xl: 1rem;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-sm: 0 1px 2px 0 rgb(23 38 30 / 0.04);
+  --shadow-md: 0 8px 24px -8px rgb(23 38 30 / 0.12);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
 
@@ -96,7 +99,7 @@ html {
 
 body {
   font-family: var(--font-family);
-  background-color: var(--color-background);
+  background-color: var(--color-page);
   color: var(--color-text-primary);
   line-height: 1.6;
 }

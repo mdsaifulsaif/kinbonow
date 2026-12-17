@@ -99,20 +99,13 @@ const StatCard = ({
   change,
   trend,
   icon: Icon,
-  color,
-  bgColor,
   loading,
 }: any) => (
-  <div
-    className="bg-[var(--color-background)] rounded-[var(--radius-md)] p-6 shadow-[var(--shadow-sm)] border border-gray-200 hover:shadow-[var(--shadow-md)] transition-all duration-[var(--transition-base)]"
-    style={{ backgroundColor: "var(--color-background)" }}
-  >
-    <div className="flex justify-between items-start mb-4">
-      <div
-        className="w-12 h-12 rounded-[var(--radius-md)] flex items-center justify-center"
-        style={{ backgroundColor: bgColor }}
-      >
-        <Icon size={26} style={{ color }} />
+  // site এর card: সাদা, গোল কোণা, sage গোল icon
+  <div className="bg-white rounded-2xl p-6 border border-gray-200 hover:border-gray-300 transition-colors">
+    <div className="flex justify-between items-start mb-5">
+      <div className="w-12 h-12 rounded-full bg-green-100 text-[var(--color-primary)] flex items-center justify-center">
+        <Icon size={22} />
       </div>
       {change && (
         <span
@@ -138,10 +131,7 @@ const StatCard = ({
       </div>
     ) : (
       <>
-        <h3
-          className="text-3xl font-bold mb-1"
-          style={{ color: "var(--color-text-primary)" }}
-        >
+        <h3 className="text-3xl font-bold tracking-tight mb-1 text-gray-900">
           {value}
         </h3>
         <p
@@ -382,8 +372,7 @@ const AdminDashboard: React.FC = () => {
           change={fmtChange(data?.summary.changes.revenue)}
           trend={(data?.summary.changes.revenue || 0) >= 0 ? "up" : "down"}
           icon={FiDollarSign}
-          color="var(--color-primary)"
-          bgColor="rgba(97, 157, 35, 0.15)"
+
           loading={isDataLoading}
         />
         <StatCard
@@ -392,8 +381,7 @@ const AdminDashboard: React.FC = () => {
           change={fmtChange(data?.summary.changes.orders)}
           trend={(data?.summary.changes.orders || 0) >= 0 ? "up" : "down"}
           icon={FiShoppingCart}
-          color="#3B82F6"
-          bgColor="rgba(59, 130, 246, 0.15)"
+
           loading={isDataLoading}
         />
         <StatCard
@@ -402,8 +390,7 @@ const AdminDashboard: React.FC = () => {
           change={fmtChange(data?.summary.changes.products)}
           trend={(data?.summary.changes.products || 0) >= 0 ? "up" : "down"}
           icon={FiShoppingBag}
-          color="#F59E0B"
-          bgColor="rgba(245, 158, 11, 0.15)"
+
           loading={isDataLoading}
         />
         <StatCard
@@ -412,8 +399,7 @@ const AdminDashboard: React.FC = () => {
           change={fmtChange(data?.summary.changes.customers)}
           trend={(data?.summary.changes.customers || 0) >= 0 ? "up" : "down"}
           icon={FiUsers}
-          color="#EC4899"
-          bgColor="rgba(236, 72, 153, 0.15)"
+
           loading={isDataLoading}
         />
       </div>

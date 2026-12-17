@@ -197,14 +197,14 @@ const handleLogout = async () => {
   // মাউন্ট না হওয়া পর্যন্ত কিছু রেন্ডার করবেন না (hydration-safe)
   if (!isMounted) {
     return (
-      <div className="min-h-screen bg-[var(--color-background)] flex items-center justify-center">
+      <div className="min-h-screen bg-[var(--color-page)] flex items-center justify-center">
         <div className="animate-pulse text-gray-400">Loading...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)]">
+    <div className="min-h-screen bg-[var(--color-page)]">
       {mobileMenuOpen && (
         <div
           className="fixed inset-0 bg-[#17261E]/50 backdrop-blur-sm z-40 lg:hidden"
@@ -353,7 +353,7 @@ const handleLogout = async () => {
 
       {/* Main Content */}
       <div className={`transition-all duration-300 ${sidebarOpen ? "lg:ml-72" : "lg:ml-20"}`}>
-        <header className="h-20 bg-[var(--color-background)]/90 backdrop-blur border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30">
+        <header className="h-20 bg-[var(--color-page)]/90 backdrop-blur border-b border-gray-200 flex items-center justify-between px-4 lg:px-8 sticky top-0 z-30">
           <div className="flex items-center gap-4">
             <button onClick={() => setMobileMenuOpen(true)} aria-label="Open menu" className="lg:hidden p-2 hover:bg-gray-100 rounded-full">
               <FiMenu size={24} />
