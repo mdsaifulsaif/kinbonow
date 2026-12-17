@@ -292,7 +292,7 @@ const RiderApplicationsPage = () => {
                     <p className="font-medium">{app.phone}</p>
                     <p className="text-xs text-gray-500">{app.userID?.email}</p>
                   </td>
-                  <td className="px-6 py-4 capitalize">{app.vehicleType}</td>
+                  <td className="px-6 py-4 capitalize">{app.vehicleType?.replace("_", " ")}</td>
                   <td className="px-6 py-4">
                     <button
                       onClick={() => openAreasModal(app)}

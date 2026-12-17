@@ -265,7 +265,7 @@ const RidersPage = () => {
                     </p>
                   </td>
                   <td className="px-6 py-4">
-                    <p className="capitalize">{rider.vehicleType}</p>
+                    <p className="capitalize">{rider.vehicleType?.replace("_", " ")}</p>
                     {rider.vehicleNumber && (
                       <p className="text-xs text-gray-500 font-mono">
                         {rider.vehicleNumber}
