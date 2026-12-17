@@ -24,9 +24,26 @@ interface Props {
   onClose: () => void;
 }
 
+interface Variant {
+  _id: string;
+  weightOrVolume?: number;
+  regularPrice: number;
+  salePrice?: number;
+  stock?: number;
+  unitID?: { shortName?: string; name?: string } | string;
+}
+
+// variant এর নাম: "500 gm" (unit populate না থাকলে শুধু পরিমাণ)
+const variantLabel = (v: Variant) => {
+  const unit = typeof v.unitID === "object" ? v.unitID?.shortName || v.unitID?.name || "" : "";
+  return `${v.weightOrVolume ?? ""} ${unit}`.trim() || "Variant";
+};
+
 interface CartItem {
+  key: string;
   productID: string;
   variantID?: string;
+  variants?: Variant[];
   name: string;
   thumbnail: string;
   unitPrice: number;
@@ -56,23 +73,27 @@ export default function CreateOrderModal({ onClose }: Props) {
       .slice(0, 8);
   }, [productSearch, allProducts]);
 
+  // variant থাকা product এ variant বাছাই বাধ্যতামূলক (server ও তাই চায়) — প্রথম in-stock টা আগে থেকে বাছা
   const addToCart = (product: any) => {
-    const existing = cart.find((c) => c.productID === product._id);
+    const variants: Variant[] =
+      product.productType !== "combo" && Array.isArray(product.variants) ? product.variants : [];
+    const variant = variants.find((v) => (v.stock ?? 0) > 0) || variants[0];
+    const key = variant ? `${product._id}:${variant._id}` : product._id;
+    const existing = cart.find((c) => c.key === key);
     if (existing) {
-      setCart((prev) =>
-        prev.map((c) =>
-          c.productID === product._id ? { ...c, quantity: c.quantity + 1 } : c,
-        ),
-      );
+      setCart((prev) => prev.map((c) => (c.key === key ? { ...c, quantity: c.quantity + 1 } : c)));
     } else {
       setCart((prev) => [
         ...prev,
         {
+          key,
           productID: product._id,
+          variantID: variant?._id,
+          variants: variants.length ? variants : undefined,
           name: product.name,
           thumbnail: product.thumbnail,
-          unitPrice: product.regularPrice,
-          salePrice: product.salePrice,
+          unitPrice: variant ? variant.regularPrice : product.regularPrice,
+          salePrice: variant ? variant.salePrice : product.salePrice,
           quantity: 1,
         },
       ]);
@@ -80,13 +101,34 @@ export default function CreateOrderModal({ onClose }: Props) {
     setProductSearch("");
   };
 
-  const updateQuantity = (productID: string, quantity: number) => {
+  const updateQuantity = (key: string, quantity: number) => {
     if (quantity < 1) return;
-    setCart((prev) => prev.map((c) => (c.productID === productID ? { ...c, quantity } : c)));
+    setCart((prev) => prev.map((c) => (c.key === key ? { ...c, quantity } : c)));
   };
 
-  const removeFromCart = (productID: string) => {
-    setCart((prev) => prev.filter((c) => c.productID !== productID));
+  const removeFromCart = (key: string) => {
+    setCart((prev) => prev.filter((c) => c.key !== key));
+  };
+
+  // অন্য variant বাছলে দাম বদলায়; একই variant আগে থেকে থাকলে দুই লাইন এক হয়
+  const changeVariant = (key: string, variantID: string) => {
+    setCart((prev) => {
+      const item = prev.find((c) => c.key === key);
+      const variant = item?.variants?.find((v) => v._id === variantID);
+      if (!item || !variant) return prev;
+      const newKey = `${item.productID}:${variantID}`;
+      const twin = prev.find((c) => c.key === newKey);
+      if (twin) {
+        return prev
+          .filter((c) => c.key !== key)
+          .map((c) => (c.key === newKey ? { ...c, quantity: c.quantity + item.quantity } : c));
+      }
+      return prev.map((c) =>
+        c.key === key
+          ? { ...c, key: newKey, variantID, unitPrice: variant.regularPrice, salePrice: variant.salePrice }
+          : c,
+      );
+    });
   };
 
   // ===== Customer search =====
@@ -240,7 +282,7 @@ export default function CreateOrderModal({ onClose }: Props) {
               <div className="mt-4 border border-gray-100 rounded-xl overflow-hidden">
                 {cart.map((item) => (
                   <div
-                    key={item.productID}
+                    key={item.key}
                     className="flex items-center gap-3 px-4 py-3 border-b border-gray-100 last:border-0"
                   >
                     <img
@@ -250,6 +292,21 @@ export default function CreateOrderModal({ onClose }: Props) {
                     />
                     <div className="flex-1 min-w-0">
                       <p className="text-sm font-medium text-gray-800 truncate">{item.name}</p>
+                      {item.variants && (
+                        <select
+                          aria-label={`Variant for ${item.name}`}
+                          value={item.variantID}
+                          onChange={(e) => changeVariant(item.key, e.target.value)}
+                          className="mt-1 mb-0.5 px-2 py-1 border border-gray-200 rounded-full text-xs bg-white outline-none focus:border-[color:var(--color-primary)]"
+                        >
+                          {item.variants.map((v) => (
+                            <option key={v._id} value={v._id} disabled={(v.stock ?? 0) <= 0}>
+                              {variantLabel(v)} · ৳{v.salePrice && v.salePrice > 0 ? v.salePrice : v.regularPrice}
+                              {(v.stock ?? 0) <= 0 ? " (out of stock)" : ""}
+                            </option>
+                          ))}
+                        </select>
+                      )}
                       <p className="text-xs text-gray-400">
                         ৳{item.salePrice && item.salePrice > 0 ? item.salePrice : item.unitPrice} ×{" "}
                         {item.quantity}
@@ -259,7 +316,7 @@ export default function CreateOrderModal({ onClose }: Props) {
                       type="number"
                       min={1}
                       value={item.quantity}
-                      onChange={(e) => updateQuantity(item.productID, Number(e.target.value))}
+                      onChange={(e) => updateQuantity(item.key, Number(e.target.value))}
                       className="w-16 px-2 py-1.5 border border-gray-200 rounded-md text-sm text-center"
                     />
                     <p className="text-sm font-bold text-gray-800 w-20 text-right">
@@ -270,7 +327,7 @@ export default function CreateOrderModal({ onClose }: Props) {
                       ).toLocaleString()}
                     </p>
                     <button
-                      onClick={() => removeFromCart(item.productID)}
+                      onClick={() => removeFromCart(item.key)}
                       className="p-1.5 text-gray-400 hover:text-red-500 transition-all"
                     >
                       <FiTrash2 size={15} />
