@@ -4,6 +4,13 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import toast from "react-hot-toast";
 import {
+  IBanner,
+  useCreateBannerMutation,
+  useDeleteBannerMutation,
+  useGetAdminBannersQuery,
+  useUpdateBannerMutation,
+} from "@/redux/api/bannerApi";
+import {
   FiArrowDown,
   FiArrowUp,
   FiEdit2,
@@ -38,7 +45,7 @@ import { useGetProductsQuery } from "@/redux/api/productApi";
 import { useGetSubscriptionPackagesQuery } from "@/redux/api/subscriptionApi";
 
 const TYPE_INFO: Record<SectionType, { label: string; help: string }> = {
-  hero: { label: "Hero slider", help: "Slides come from Hero Banners. Here you set the small banner beside the slider." },
+  hero: { label: "Hero slider", help: "Slider images and the optional small banner beside the slider." },
   features: { label: "Feature strip", help: "Short promises like “100% fresh” or “Cash on delivery”." },
   categories: { label: "Categories", help: "Active categories as round tiles." },
   products: { label: "Product row", help: "One row of products from a source you choose." },
@@ -157,6 +164,148 @@ const ImageInput = ({ label, value, onChange, hint }: { label: string; value: st
           </div>
         </div>
       </div>
+    </div>
+  );
+};
+
+// ---------- Hero slider এর slide গুলো (আগে আলাদা "Hero Banners" page এ ছিল) ----------
+// slide এর পরিবর্তন সাথে সাথে save হয় — section এর Save বাটন লাগে না
+
+type SlideDraft = { _id?: string; title: string; image: string; mobileImage: string; link: string; isActive: boolean };
+const emptySlide: SlideDraft = { title: "", image: "", mobileImage: "", link: "", isActive: true };
+
+const HeroSlides = () => {
+  const { data, isLoading } = useGetAdminBannersQuery();
+  const [createBanner, { isLoading: creating }] = useCreateBannerMutation();
+  const [updateBanner, { isLoading: updating }] = useUpdateBannerMutation();
+  const [deleteBanner] = useDeleteBannerMutation();
+  const [editing, setEditing] = useState<SlideDraft | null>(null);
+
+  const slides: IBanner[] = [...(data?.data || [])].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+  const saveSlide = async () => {
+    if (!editing) return;
+    if (!editing.image.trim()) return toast.error("Add the slide image (2040 × 600 px)");
+    const body = {
+      title: editing.title.trim(),
+      image: editing.image.trim(),
+      mobileImage: editing.mobileImage.trim(),
+      link: editing.link.trim(),
+      isActive: editing.isActive,
+    };
+    try {
+      if (editing._id) await updateBanner({ id: editing._id, data: body }).unwrap();
+      else await createBanner({ ...body, order: slides.length + 1 }).unwrap();
+      toast.success(editing._id ? "Slide updated" : "Slide added");
+      setEditing(null);
+    } catch (error) {
+      toast.error(errorMessage(error, "Could not save the slide"));
+    }
+  };
+
+  const toggle = async (slide: IBanner) => {
+    try {
+      await updateBanner({ id: slide._id, data: { isActive: !slide.isActive } }).unwrap();
+    } catch (error) {
+      toast.error(errorMessage(error, "Could not update the slide"));
+    }
+  };
+
+  // ক্রম বদলালে সবগুলোকে 1, 2, 3… করে দেওয়া হয়, যাতে একই order দুবার না থাকে
+  const move = async (index: number, dir: -1 | 1) => {
+    const next = [...slides];
+    const target = index + dir;
+    if (target < 0 || target >= next.length) return;
+    [next[index], next[target]] = [next[target], next[index]];
+    try {
+      await Promise.all(
+        next.map((slide, i) => (slide.order === i + 1 ? null : updateBanner({ id: slide._id, data: { order: i + 1 } }).unwrap())),
+      );
+    } catch (error) {
+      toast.error(errorMessage(error, "Could not reorder"));
+    }
+  };
+
+  const remove = async (slide: IBanner) => {
+    if (!confirm("Delete this slide?")) return;
+    try {
+      await deleteBanner(slide._id).unwrap();
+      toast.success("Slide deleted");
+    } catch (error) {
+      toast.error(errorMessage(error, "Could not delete the slide"));
+    }
+  };
+
+  return (
+    <div className="rounded-2xl border border-gray-200 p-4 space-y-3">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <div className="text-sm font-bold text-gray-900">Slider images</div>
+          <p className="text-[11px] text-gray-500 mt-0.5">
+            Size <b>2040 × 600 px</b>. On phones only the middle <b>1200 × 600</b> shows — keep text in the middle. 2+ active slides slide automatically. Changes here save right away.
+          </p>
+        </div>
+        {!editing && (
+          <button type="button" onClick={() => setEditing({ ...emptySlide })} className="shrink-0 inline-flex items-center gap-1 px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--color-primary)] text-white">
+            <FiPlus size={13} /> Add slide
+          </button>
+        )}
+      </div>
+
+      {editing && (
+        <div className="rounded-xl bg-[var(--color-page)] p-3 space-y-3">
+          <ImageInput label="Slide image *" hint="2040 × 600 px (3.4 : 1)" value={editing.image} onChange={(image) => setEditing({ ...editing, image })} />
+          <ImageInput label="Phone image (optional)" hint="1080 × 540 px (2 : 1) — empty = middle of the slide image" value={editing.mobileImage} onChange={(mobileImage) => setEditing({ ...editing, mobileImage })} />
+          <div className="grid sm:grid-cols-2 gap-3">
+            <Field label="Title (for screen readers)"><input className={inputCls} maxLength={120} value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} /></Field>
+            <Field label="Link" hint="Empty = not clickable"><input className={inputCls} placeholder="/category/vegetables" value={editing.link} onChange={(e) => setEditing({ ...editing, link: e.target.value })} /></Field>
+          </div>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={editing.isActive} onChange={(e) => setEditing({ ...editing, isActive: e.target.checked })} />
+            Show this slide
+          </label>
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={() => setEditing(null)} className="px-3 py-1.5 text-xs font-semibold rounded-lg border border-gray-200">Cancel</button>
+            <button type="button" onClick={saveSlide} disabled={creating || updating} className="px-4 py-1.5 text-xs font-bold rounded-lg bg-[var(--color-primary)] text-white disabled:opacity-50">
+              {creating || updating ? "Saving…" : editing._id ? "Save slide" : "Add slide"}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {isLoading ? (
+        <p className="text-xs text-gray-400">Loading slides…</p>
+      ) : slides.length === 0 ? (
+        <p className="text-xs text-gray-500">No slides yet — the home page shows a default image.</p>
+      ) : (
+        <ul className="space-y-2">
+          {slides.map((slide, i) => (
+            <li key={slide._id} className={`flex items-center gap-3 rounded-xl border border-gray-200 p-2 ${slide.isActive ? "" : "opacity-60"}`}>
+              <img src={slide.image} alt="" className="w-28 aspect-[34/10] rounded-lg object-cover bg-gray-100 shrink-0" />
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-semibold text-gray-900 truncate">{slide.title || `Slide ${i + 1}`}</div>
+                <div className="text-[11px] text-gray-500 truncate">
+                  {slide.link || "No link"}{slide.mobileImage ? " · phone image" : ""}{slide.isActive ? "" : " · hidden"}
+                </div>
+              </div>
+              <div className="flex items-center gap-0.5 shrink-0">
+                <button type="button" title="Move up" disabled={i === 0} onClick={() => move(i, -1)} className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 disabled:opacity-30"><FiArrowUp size={14} /></button>
+                <button type="button" title="Move down" disabled={i === slides.length - 1} onClick={() => move(i, 1)} className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 disabled:opacity-30"><FiArrowDown size={14} /></button>
+                <button type="button" title={slide.isActive ? "Hide" : "Show"} onClick={() => toggle(slide)} className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100">{slide.isActive ? <FiEye size={14} /> : <FiEyeOff size={14} />}</button>
+                <button
+                  type="button"
+                  title="Edit"
+                  onClick={() => setEditing({ _id: slide._id, title: slide.title || "", image: slide.image, mobileImage: slide.mobileImage || "", link: slide.link || "", isActive: slide.isActive })}
+                  className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100"
+                >
+                  <FiEdit2 size={14} />
+                </button>
+                <button type="button" title="Delete" onClick={() => remove(slide)} className="p-1.5 rounded-lg text-red-500 hover:bg-red-50"><FiTrash2 size={14} /></button>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 };
@@ -445,11 +594,13 @@ const SectionEditor = ({ initial, onClose }: { initial: Draft; onClose: () => vo
             </div>
           )}
 
+          {type === "hero" && <HeroSlides />}
+
           {(type === "hero" || (type === "banner" && draft.variant !== "grid")) && (
             <>
               <ImageInput
                 label={type === "hero" ? "Side banner image (optional)" : "Image"}
-                hint={type === "hero" ? "Size: 680 × 600 px — শুধু বড় screen-এ দেখায়। বড় slider-এর ছবি Hero Banners page থেকে দিন (2040 × 600 px)।" : undefined}
+                hint={type === "hero" ? "Size: 680 × 600 px. A smaller banner beside the slider, only on large screens (laptop/desktop). Empty = the slider uses the full width." : undefined}
                 value={draft.image || ""}
                 onChange={(image) => set({ image })}
               />
@@ -480,11 +631,7 @@ const SectionEditor = ({ initial, onClose }: { initial: Draft; onClose: () => vo
               This style shows your active banners from <Link href="/dashboard/admin/promotional-banners" className="font-semibold text-[var(--color-primary)]">Promotional Banners</Link>.
             </p>
           )}
-          {type === "hero" && (
-            <p className="text-xs text-gray-500 bg-gray-50 rounded-xl p-3">
-              Slider images are managed in <Link href="/dashboard/admin/banners" className="font-semibold text-[var(--color-primary)]">Hero Banners</Link>.
-            </p>
-          )}
+
 
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={draft.isActive} onChange={(e) => set({ isActive: e.target.checked })} />

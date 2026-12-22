@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiImage, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout } from "react-icons/fi";
+import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
 import { useGetStoreSettingsQuery } from "@/redux/api/settingsApi";
 
@@ -98,7 +98,6 @@ const menuItems = [
   { name: "Reviews", href: "/dashboard/admin/reviews", icon: FiStar, badge: null as string | null },
   { name: "Coupons", href: "/dashboard/admin/coupons", icon: FiTag, badge: null as string | null },
   { name: "Home Page", href: "/dashboard/admin/home-sections", icon: FiLayout, badge: null as string | null },
-  { name: "Hero Banners", href: "/dashboard/admin/banners", icon: FiImage, badge: null as string | null },
   { name: "Promotional Banners", href: "/dashboard/admin/promotional-banners", icon: FiLayers, badge: null as string | null },
   { name: "Analytics", href: "/dashboard/admin/analytics", icon: FiBarChart2, badge: null as string | null },
 ];
