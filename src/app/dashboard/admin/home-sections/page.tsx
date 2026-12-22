@@ -600,12 +600,18 @@ const SectionEditor = ({ initial, onClose }: { initial: Draft; onClose: () => vo
             <>
               <ImageInput
                 label={type === "hero" ? "Side banner image (optional)" : "Image"}
-                hint={type === "hero" ? "Size: 680 × 600 px. A smaller banner beside the slider, only on large screens (laptop/desktop). Empty = the slider uses the full width." : undefined}
+                hint={
+                  type === "hero"
+                    ? "Size: 680 × 600 px. A smaller banner beside the slider, only on large screens (laptop/desktop). Empty = the slider uses the full width."
+                    : draft.variant === "full"
+                      ? "Size: 2400 × 600 px (4:1) · the whole image shows, nothing is cut"
+                      : "Size: 1200 × 800 px (3:2) · shown next to the text"
+                }
                 value={draft.image || ""}
                 onChange={(image) => set({ image })}
               />
               {type === "banner" && draft.variant === "full" && (
-                <ImageInput label="Mobile image (optional)" value={draft.mobileImage || ""} onChange={(mobileImage) => set({ mobileImage })} />
+                <ImageInput label="Mobile image (optional)" hint="1080 × 675 px (16:10) · empty = the wide image is shown smaller on phones" value={draft.mobileImage || ""} onChange={(mobileImage) => set({ mobileImage })} />
               )}
               <div className="grid sm:grid-cols-2 gap-3">
                 <Field label={type === "hero" ? "Label on side banner" : "Button text"}><input className={inputCls} value={draft.buttonLabel} maxLength={60} onChange={(e) => set({ buttonLabel: e.target.value })} /></Field>

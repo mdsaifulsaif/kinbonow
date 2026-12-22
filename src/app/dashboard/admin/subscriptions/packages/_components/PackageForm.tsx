@@ -432,7 +432,7 @@ export default function PackageForm({
               </span>
               <div>
                 <h3 className="font-extrabold text-gray-900 text-base">Media & Thumbnail</h3>
-                <p className="text-xs text-gray-400">Upload package cover image directly to Cloudinary</p>
+                <p className="text-xs text-gray-400"><b className="text-gray-600">800 × 800 px</b> square · JPG/WebP under 300 KB</p>
               </div>
             </div>
 

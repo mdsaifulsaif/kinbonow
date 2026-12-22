@@ -206,7 +206,7 @@ const BrandFormInner = () => {
                         </div>
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label className="text-sm font-semibold text-gray-700">Brand Logo</label>
+                                <label className="text-sm font-semibold text-gray-700">Brand Logo<span className="block text-[11px] text-gray-500 font-normal mt-0.5">400 × 400 px square · transparent PNG, logo filling most of the space</span></label>
                                 <input type="file" name="image" accept="image/*" onChange={handleChange} className="w-full text-sm" />
 
                                 {/* Current Logo Preview */}

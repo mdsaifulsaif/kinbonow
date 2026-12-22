@@ -402,7 +402,7 @@ const PromotionalBannersPage = () => {
                 </label>
                 <div className="border-2 border-dashed border-gray-200 hover:border-[var(--color-primary)] rounded-2xl p-4 text-center transition bg-gray-50/50">
                   {filePreview ? (
-                    <div className="relative w-full aspect-square max-w-[220px] mx-auto rounded-xl overflow-hidden border border-gray-200 group">
+                    <div className="relative w-full aspect-video max-w-[320px] mx-auto rounded-xl overflow-hidden border border-gray-200 group">
                       <img
                         src={filePreview}
                         alt="Preview"
@@ -428,7 +428,7 @@ const PromotionalBannersPage = () => {
                         Click to upload card image
                       </span>
                       <span className="text-[11px] text-gray-400 mt-0.5">
-                        Square or 4:3 ratio recommended (PNG, JPG, WEBP)
+                        1280 × 720 px (16:9) · keep text away from the bottom-left (the title label sits there)
                       </span>
                       <input
                         type="file"

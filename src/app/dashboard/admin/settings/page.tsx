@@ -433,7 +433,7 @@ export default function SettingsPage() {
             <div className="grid gap-5 md:grid-cols-2 mt-6 pt-6 border-t border-gray-100">
               <ImagePicker
                 label="Logo"
-                hint="PNG or SVG, transparent background"
+                hint="600 × 130 px (wide) · transparent PNG/SVG · shown 36 px tall in the header"
                 current={savedStore?.logo || ""}
                 draft={images.logo}
                 onPick={(file) => pickImage("logo", file)}
@@ -441,7 +441,7 @@ export default function SettingsPage() {
               />
               <ImagePicker
                 label="Favicon"
-                hint="Square image, at least 64×64"
+                hint="512 × 512 px square PNG · browser tab and small sidebar icon"
                 current={savedStore?.favicon || ""}
                 draft={images.favicon}
                 onPick={(file) => pickImage("favicon", file)}
@@ -547,7 +547,7 @@ export default function SettingsPage() {
                     }}
                   />
                 </label>
-                <p className="text-xs text-gray-400 mt-1.5">বর্গাকার বা লম্বা ছবি ভালো দেখায় (যেমন 1080×1080)।</p>
+                <p className="text-xs text-gray-400 mt-1.5"><b className="text-gray-600">1080 × 1080 px</b> square (or up to 1080 × 1350 tall) · JPG/WebP under 500 KB</p>
                 {!popupImage.removed && (popupImage.preview || savedPopup?.image) && (
                   <button type="button" onClick={() => resetPopupImage(true)} className="mt-2 inline-flex items-center gap-1.5 h-8 px-3 rounded-full text-xs font-semibold text-red-500 hover:bg-red-50">
                     <FiTrash2 size={13} /> Remove image

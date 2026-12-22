@@ -210,7 +210,7 @@ const CategoryFormInner = () => {
                         </div>
                         <div className="space-y-4">
                             <div className="space-y-2">
-                                <label className="text-sm font-semibold text-gray-700">Image</label>
+                                <label className="text-sm font-semibold text-gray-700">Image<span className="block text-[11px] text-gray-500 font-normal mt-0.5">400 × 400 px square · transparent PNG of the item, centred (shown on a coloured tile)</span></label>
                                 <input type="file" name="image" onChange={handleChange} className="w-full text-sm" />
                                 {formData.image && (
                                     <div className="mt-2 w-full aspect-square bg-gray-50 rounded-md overflow-hidden border border-gray-200 relative">

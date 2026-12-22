@@ -27,7 +27,7 @@ const ProductMediaPanel = ({
 
       {/* Thumbnail */}
       <div className="space-y-2">
-        <label className="text-xs font-bold text-gray-400 block">Thumbnail Image *</label>
+        <label className="text-xs font-bold text-gray-400 block">Thumbnail Image *<span className="block text-[11px] text-gray-500 font-normal mt-0.5">800 × 800 px square (1:1) · product in the middle, plain light background · JPG/WebP under 300 KB</span></label>
         <div className="border-2 border-dashed border-gray-200 rounded-md p-5 text-center bg-gray-50 relative hover:bg-gray-100 transition-colors cursor-pointer">
           <input
             type="file"
@@ -54,7 +54,7 @@ const ProductMediaPanel = ({
 
       {/* Gallery */}
       <div className="space-y-2 pt-2 border-t border-gray-100">
-        <label className="text-xs font-bold text-gray-400 block">Gallery Images</label>
+        <label className="text-xs font-bold text-gray-400 block">Gallery Images<span className="block text-[11px] text-gray-500 font-normal mt-0.5">Same as thumbnail: 800 × 800 px square</span></label>
         <div className="border-2 border-dashed border-gray-200 rounded-md p-5 text-center bg-gray-50 relative hover:bg-gray-100 transition-colors cursor-pointer">
           <input
             type="file"
