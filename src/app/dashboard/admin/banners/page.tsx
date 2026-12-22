@@ -384,6 +384,11 @@ const BannersPage = () => {
                 <label className="text-xs font-bold text-gray-700 block">
                   Banner Image *
                 </label>
+                <div className="rounded-xl bg-[var(--color-page)] border border-gray-200 px-3 py-2 text-[11px] leading-relaxed text-gray-600">
+                  <b className="text-gray-800">Size: 2040 × 600 px</b> (3.4 : 1) · JPG/WebP, 500 KB-এর নিচে ভালো।
+                  <br />
+                  Mobile-এ ছবির শুধু মাঝের <b className="text-gray-800">1200 × 600</b> অংশ দেখায় — লেখা আর মূল জিনিস মাঝখানে রাখুন।
+                </div>
 
                 {filePreview ? (
                   <div className="relative w-full h-40 rounded-xl overflow-hidden bg-gray-100 border border-gray-200 group">
@@ -420,7 +425,7 @@ const BannersPage = () => {
                       Click or drag banner image here
                     </p>
                     <p className="text-[10px] text-gray-400 mt-0.5">
-                      Recommended: 1920x600 px or 1400x450 px (PNG, JPG, WebP)
+                      2040 × 600 px (PNG, JPG, WebP)
                     </p>
                   </div>
                 )}

@@ -120,7 +120,7 @@ const Field = ({ label, children, hint }: { label: string; children: React.React
   </label>
 );
 
-const ImageInput = ({ label, value, onChange }: { label: string; value: string; onChange: (url: string) => void }) => {
+const ImageInput = ({ label, value, onChange, hint }: { label: string; value: string; onChange: (url: string) => void; hint?: string }) => {
   const [upload, { isLoading }] = useUploadHomeImageMutation();
   const handleFile = async (file?: File) => {
     if (!file) return;
@@ -137,6 +137,7 @@ const ImageInput = ({ label, value, onChange }: { label: string; value: string; 
   return (
     <div>
       <span className={labelCls}>{label}</span>
+      {hint && <span className="block text-[11px] text-gray-500 -mt-0.5 mb-1.5">{hint}</span>}
       <div className="flex gap-3 items-start">
         <div className="w-28 h-16 rounded-xl bg-gray-100 border border-gray-200 overflow-hidden shrink-0 flex items-center justify-center text-gray-300">
           {value ? <img src={value} alt="" className="w-full h-full object-cover" /> : <FiLayout />}
@@ -446,7 +447,12 @@ const SectionEditor = ({ initial, onClose }: { initial: Draft; onClose: () => vo
 
           {(type === "hero" || (type === "banner" && draft.variant !== "grid")) && (
             <>
-              <ImageInput label={type === "hero" ? "Side banner image (optional)" : "Image"} value={draft.image || ""} onChange={(image) => set({ image })} />
+              <ImageInput
+                label={type === "hero" ? "Side banner image (optional)" : "Image"}
+                hint={type === "hero" ? "Size: 680 × 600 px — শুধু বড় screen-এ দেখায়। বড় slider-এর ছবি Hero Banners page থেকে দিন (2040 × 600 px)।" : undefined}
+                value={draft.image || ""}
+                onChange={(image) => set({ image })}
+              />
               {type === "banner" && draft.variant === "full" && (
                 <ImageInput label="Mobile image (optional)" value={draft.mobileImage || ""} onChange={(mobileImage) => set({ mobileImage })} />
               )}
