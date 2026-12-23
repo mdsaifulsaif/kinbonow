@@ -66,6 +66,7 @@ const menuItems = [
     ],
   },
   { name: "Complaints", href: "/dashboard/admin/complaints", icon: FiAlertCircle, badge: null as string | null },
+  { name: "Messages", href: "/dashboard/admin/messages", icon: FiMail, badge: null as string | null },
   { name: "Live Chat", href: "/dashboard/admin/chat", icon: FiMessageSquare, badge: "Live" as string | null, badgeColor: "bg-emerald-600" },
   {
     name: "Riders",

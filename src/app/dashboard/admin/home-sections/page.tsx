@@ -56,6 +56,7 @@ const TYPE_INFO: Record<SectionType, { label: string; help: string }> = {
   deliveryCharges: { label: "Delivery charges", help: "Your local shipping tiers." },
   reviews: { label: "Customer reviews", help: "Featured reviews in a slider." },
   coverage: { label: "Delivery areas", help: "Active delivery areas and a request-area button." },
+  offers: { label: "Offers (coupons)", help: "Your live coupons as cards with a copy button. Create offers in Coupons — expired or used-up ones hide automatically." },
 };
 
 const SOURCE_LABEL: Record<ProductSource, string> = {
@@ -63,6 +64,7 @@ const SOURCE_LABEL: Record<ProductSource, string> = {
   newest: "New arrivals (product এ New Arrival চালু)",
   bestSelling: "Best sellers (সবচেয়ে বেশি বিক্রি)",
   combo: "Combo packs (product type: Combo)",
+  onSale: "On sale (sale price কম দেওয়া product)",
   category: "From a category",
   manual: "Pick products by hand",
 };
@@ -74,10 +76,10 @@ const VARIANT_INFO: Record<BannerVariant, string> = {
   grid: "Shows your Promotional Banners side by side",
 };
 
-const HAS_VIEW_ALL: SectionType[] = ["categories", "products", "productTabs"];
-const HAS_LIMIT: SectionType[] = ["categories", "products", "productTabs", "brands", "reviews"];
+const HAS_VIEW_ALL: SectionType[] = ["categories", "products", "productTabs", "offers"];
+const HAS_LIMIT: SectionType[] = ["categories", "products", "productTabs", "brands", "reviews", "offers"];
 const HAS_HEADING: SectionType[] = [
-  "categories", "products", "productTabs", "banner", "brands", "subscriptions", "deliveryCharges", "reviews", "coverage",
+  "categories", "products", "productTabs", "banner", "brands", "subscriptions", "deliveryCharges", "reviews", "coverage", "offers",
 ];
 
 type Draft = Omit<IHomeSection, "_id" | "order"> & { _id?: string };

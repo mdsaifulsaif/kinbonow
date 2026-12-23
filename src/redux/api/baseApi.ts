@@ -56,6 +56,7 @@ export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
   tagTypes: [
+    "ContactMessages",
     "Stats",
     "Orders",
     "Products",

@@ -12,10 +12,11 @@ export const SECTION_TYPES = [
   "deliveryCharges",
   "reviews",
   "coverage",
+  "offers",
 ] as const;
 export type SectionType = (typeof SECTION_TYPES)[number];
 
-export const PRODUCT_SOURCES = ["featured", "newest", "bestSelling", "combo", "category", "manual"] as const;
+export const PRODUCT_SOURCES = ["featured", "newest", "bestSelling", "combo", "onSale", "category", "manual"] as const;
 export type ProductSource = (typeof PRODUCT_SOURCES)[number];
 
 export const BANNER_VARIANTS = ["split", "full", "dark", "grid"] as const;
