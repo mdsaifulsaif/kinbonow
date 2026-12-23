@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout } from "react-icons/fi";
+import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout, FiBookOpen } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
 import { useGetStoreSettingsQuery } from "@/redux/api/settingsApi";
 
@@ -107,6 +107,7 @@ const settingsItems = [
   { name: "Store Settings", href: "/dashboard/admin/settings", icon: FiSettings },
   { name: "Marketing & Tracking", href: "/dashboard/admin/marketing", icon: FiTarget },
   { name: "Theme", href: "/dashboard/admin/theme", icon: FiDroplet },
+  { name: "System Guide", href: "/dashboard/admin/guide", icon: FiBookOpen },
 ];
 
 const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
