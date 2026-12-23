@@ -223,12 +223,12 @@ const handleLogout = async () => {
           {sidebarOpen ? (
             <Link href="/dashboard/admin" className="flex items-center min-w-0" aria-label={`${siteName} dashboard`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={store?.logo || "/images/logo.png"} alt={siteName} className="h-11 w-auto max-w-[170px] object-contain" />
+              <img src={store?.logo || "/images/mojutmart-logo.png"} alt={siteName} className="h-11 w-auto max-w-[170px] object-contain" />
             </Link>
           ) : (
             <Link href="/dashboard/admin" aria-label={`${siteName} dashboard`} className="hidden lg:flex w-11 h-11 rounded-2xl bg-gray-100 items-center justify-center overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={store?.favicon || "/images/icon.png"} alt="" className="w-7 h-7 object-contain" />
+              <img src={store?.favicon || "/images/mojutmart-icon.png"} alt="" className="w-7 h-7 object-contain" />
             </Link>
           )}
           <button
