@@ -93,6 +93,9 @@ export const baseApi = createApi({
     "ThemeSetting",
     "Chat",
     "HomeSections",
+    "Me",
+    "Staff",
+    "StaffRoles",
   ],
   endpoints: () => ({}),
 });

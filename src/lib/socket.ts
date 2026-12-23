@@ -110,7 +110,7 @@ export const useSocket = () => {
     if (status === "loading") return;
 
     // ✅ শুধু admin role হলেই socket connect করি
-    if (status !== "authenticated" || session?.user?.role !== "admin") {
+    if (status !== "authenticated" || (session?.user?.role !== "admin" && session?.user?.role !== "staff")) {
       setIsLoading(false);
       return;
     }

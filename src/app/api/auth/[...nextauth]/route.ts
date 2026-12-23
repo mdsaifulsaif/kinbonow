@@ -138,10 +138,10 @@ export const authOptions: NextAuthOptions = {
           );
         }
 
-        // ✅ Admin only
-        if (user.role !== "admin") {
+        // ✅ Admin আর staff (staff এর page/menu তার permission অনুযায়ী)
+        if (user.role !== "admin" && user.role !== "staff") {
           throw new Error(
-            "Access denied. Admins only."
+            "Access denied. Admin or staff only."
           );
         }
 

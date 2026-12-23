@@ -4,15 +4,26 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { signOut } from "next-auth/react";
-import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout, FiBookOpen } from "react-icons/fi";
+import { FiHome, FiShoppingBag, FiUsers, FiShoppingCart, FiPackage, FiSettings, FiBarChart2, FiTag, FiLogOut, FiMenu, FiX, FiBell, FiSearch, FiChevronDown, FiDroplet, FiCreditCard, FiTruck, FiStar, FiGlobe, FiMapPin, FiLayers, FiAward, FiBox, FiAlertCircle, FiMail, FiRepeat, FiTarget, FiMessageSquare, FiLayout, FiBookOpen, FiShield, FiLock } from "react-icons/fi";
 import { useSocket } from "@/lib/socket";
 import { useGetStoreSettingsQuery } from "@/redux/api/settingsApi";
+import { useGetMeQuery } from "@/redux/api/staffApi";
+import { canOpenPage } from "@/lib/permissions";
 
 interface AdminLayoutProps {
   children: React.ReactNode;
 }
 
-const menuItems = [
+type MenuItem = {
+  name: string;
+  href: string;
+  icon: React.ComponentType<{ size?: number }>;
+  badge?: string | null;
+  badgeColor?: string;
+  submenu?: { name: string; href: string }[];
+};
+
+const menuItems: MenuItem[] = [
   { name: "Dashboard", href: "/dashboard/admin", icon: FiHome, badge: null as string | null },
   {
     name: "Products",
@@ -107,6 +118,7 @@ const settingsItems = [
   { name: "Store Settings", href: "/dashboard/admin/settings", icon: FiSettings },
   { name: "Marketing & Tracking", href: "/dashboard/admin/marketing", icon: FiTarget },
   { name: "Theme", href: "/dashboard/admin/theme", icon: FiDroplet },
+  { name: "Staff & Roles", href: "/dashboard/admin/staff", icon: FiShield },
   { name: "System Guide", href: "/dashboard/admin/guide", icon: FiBookOpen },
 ];
 
@@ -125,6 +137,25 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const { data: storeRes } = useGetStoreSettingsQuery();
   const store = storeRes?.data;
   const siteName = store?.siteName || "ShodaiBari";
+
+  // ✅ কে login করেছে আর কোন section এর permission আছে — menu আর page সেই অনুযায়ী
+  const { data: meRes, isLoading: meLoading, isError: meError } = useGetMeQuery();
+  const me = meRes?.data;
+  const visibleMenu = menuItems
+    .map((item) => (item.submenu ? { ...item, submenu: item.submenu.filter((sub) => canOpenPage(me, sub.href)) } : item))
+    .filter((item) => (item.submenu ? item.submenu.length > 0 : canOpenPage(me, item.href)));
+  const visibleSettings = settingsItems.filter((item) => canOpenPage(me, item.href));
+  const pageAllowed = canOpenPage(me, pathname);
+  const firstPage = visibleMenu[0]?.submenu?.[0]?.href || visibleMenu[0]?.href || visibleSettings[0]?.href;
+  const displayName = me ? `${me.firstName} ${me.lastName}`.trim() : "";
+  const roleLabel = me?.role === "admin" ? "Super Admin" : me?.staffRole?.name || "Staff";
+
+  // dashboard দেখার permission না থাকলে staff কে তার প্রথম খোলা page এ পাঠানো
+  useEffect(() => {
+    if (me && pathname === "/dashboard/admin" && !pageAllowed && firstPage && firstPage !== pathname) {
+      router.replace(firstPage);
+    }
+  }, [me, pathname, pageAllowed, firstPage, router]);
 
   useEffect(() => {
     setIsMounted(true);
@@ -252,9 +283,9 @@ const handleLogout = async () => {
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-[.1em] px-4 mt-1 mb-2">Main menu</p>
           )}
 
-          {menuItems.map((item) => {
+          {visibleMenu.map((item) => {
             const active = isActive(item.href);
-            const hasSubmenu = "submenu" in item && (item as any).submenu?.length > 0;
+            const hasSubmenu = !!item.submenu?.length;
             const isExpanded = expandedMenu === item.name;
 
             return (
@@ -281,7 +312,7 @@ const handleLogout = async () => {
                       {item.badge && (
                         <span
                           className={`px-2 py-0.5 text-xs font-bold rounded-full ${
-                            active ? "bg-white/20 text-white" : `${(item as any).badgeColor || "bg-gray-600"} text-white`
+                            active ? "bg-white/20 text-white" : `${item.badgeColor || "bg-gray-600"} text-white`
                           }`}
                         >
                           {item.badge}
@@ -299,7 +330,7 @@ const handleLogout = async () => {
 
                 {hasSubmenu && isExpanded && sidebarOpen && (
                   <div className="mt-1 ml-6 pl-3 border-l border-gray-200 space-y-0.5">
-                    {(item as any).submenu.map((sub: any) => (
+                    {item.submenu?.map((sub) => (
                       <Link
                         key={sub.name}
                         href={sub.href}
@@ -318,11 +349,11 @@ const handleLogout = async () => {
             );
           })}
 
-          {sidebarOpen && (
+          {sidebarOpen && visibleSettings.length > 0 && (
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-[.1em] px-4 mt-6 mb-2">Settings</p>
           )}
 
-          {settingsItems.map((item) => {
+          {visibleSettings.map((item) => {
             const active = pathname === item.href;
             return (
               <Link
@@ -514,17 +545,45 @@ const handleLogout = async () => {
             {/* Profile */}
             <div className="flex items-center gap-3 rounded-full pl-1 pr-3 py-1">
               <div className="w-10 h-10 rounded-full bg-[var(--color-primary)] flex items-center justify-center text-[#F6F3EC] font-bold">
-                A
+                {(displayName || "A").charAt(0).toUpperCase()}
               </div>
               <div className="hidden sm:block">
-                <p className="text-sm font-semibold text-gray-800">Admin User</p>
-                <p className="text-xs text-gray-500">Super Admin</p>
+                <p className="text-sm font-semibold text-gray-800">{displayName || "…"}</p>
+                <p className="text-xs text-gray-500">{me ? roleLabel : ""}</p>
               </div>
             </div>
           </div>
         </header>
 
-        <main className="p-4 lg:p-8 min-h-[calc(100vh-4rem)]">{children}</main>
+        <main className="p-4 lg:p-8 min-h-[calc(100vh-4rem)]">
+          {meLoading ? (
+            <div className="py-24 text-center text-gray-400 animate-pulse">Loading...</div>
+          ) : pageAllowed ? (
+            children
+          ) : (
+            <div className="max-w-md mx-auto mt-16 bg-white border border-gray-200 rounded-3xl p-8 text-center">
+              <div className="w-14 h-14 mx-auto rounded-full bg-gray-100 flex items-center justify-center text-gray-500">
+                <FiLock size={24} />
+              </div>
+              <h2 className="mt-4 text-lg font-bold text-gray-900">
+                {meError ? "Couldn't load your account" : "You don't have access to this page"}
+              </h2>
+              <p className="mt-2 text-sm text-gray-500">
+                {meError
+                  ? "Please refresh the page or log in again."
+                  : "Ask the admin to add this section to your role."}
+              </p>
+              {!meError && firstPage && (
+                <Link
+                  href={firstPage}
+                  className="inline-flex mt-5 px-5 py-2.5 rounded-full bg-[var(--color-primary)] text-[#F6F3EC] text-sm font-semibold"
+                >
+                  Go to my pages
+                </Link>
+              )}
+            </div>
+          )}
+        </main>
       </div>
     </div>
   );

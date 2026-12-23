@@ -27,7 +27,7 @@ export async function proxy(req: NextRequest) {
       return NextResponse.redirect(loginUrl);
     }
 
-    if (pathname.startsWith("/dashboard/admin") && token.role !== "admin") {
+    if (pathname.startsWith("/dashboard/admin") && token.role !== "admin" && token.role !== "staff") {
       return NextResponse.redirect(new URL("/login?error=AccessDenied", req.url));
     }
   }
